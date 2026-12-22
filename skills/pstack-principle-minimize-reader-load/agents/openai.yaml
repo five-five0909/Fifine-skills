@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-minimize-reader-load"
+  short_description: "原则：最小化读者负担"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

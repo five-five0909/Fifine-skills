@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-reflect"
+  short_description: "把会话经验落实为 skill 编辑"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

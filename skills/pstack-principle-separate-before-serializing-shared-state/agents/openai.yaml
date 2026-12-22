@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-separate-before-serializing-shared-state"
+  short_description: "原则：先分离，再串行化共享状态"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

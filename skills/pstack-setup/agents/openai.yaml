@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-setup"
+  short_description: "配置各角色模型与推理预算"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: true

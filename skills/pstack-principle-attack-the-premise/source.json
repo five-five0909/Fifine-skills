@@ -1,0 +1,33 @@
+{
+  "name": "pstack-principle-attack-the-premise",
+  "repository_url": "https://github.com/cursor/plugins",
+  "upstream_path": "pstack/skills/principle-attack-the-premise",
+  "upstream_version": "0.15.51",
+  "commit": "559923e0c8236ab1ca43d0ccf56a634248053548",
+  "license": {
+    "declared": "MIT",
+    "path": "LICENSE",
+    "copyright": "Copyright (c) 2026 Lauren Tan"
+  },
+  "distribution_status": "publishable",
+  "components": [
+    {
+      "original": "pstack/LICENSE",
+      "local": "LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "translated": false
+    },
+    {
+      "original": "pstack/skills/principle-attack-the-premise/SKILL.md",
+      "local": "SKILL.md",
+      "sha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
+      "translated": true
+    }
+  ],
+  "excluded_upstream_paths": [],
+  "modifications": [
+    "说明文字译为简体中文，命令、标识符、模型 slug 与配置键保持原样。",
+    "skill 名称与互相引用统一改为 pstack- 前缀。",
+    "新增 agents/openai.yaml、source.json 和 LICENSE 副本。"
+  ]
+}

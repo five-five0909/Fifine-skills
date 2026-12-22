@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-technical-writing"
+  short_description: "分层的技术写作标准"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-build-the-lever"
+  short_description: "原则：先造杠杆"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

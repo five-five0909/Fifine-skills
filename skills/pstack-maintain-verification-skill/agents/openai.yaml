@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-maintain-verification-skill"
+  short_description: "维护验证 skill 与功能地图"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

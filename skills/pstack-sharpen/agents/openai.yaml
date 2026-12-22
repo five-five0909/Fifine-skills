@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-sharpen"
+  short_description: "把提示词改得更深而不是更大"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

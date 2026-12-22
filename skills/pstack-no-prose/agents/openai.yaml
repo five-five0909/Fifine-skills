@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-no-prose"
+  short_description: "用代码和检查替换 agent 文档"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

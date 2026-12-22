@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-no-comments"
+  short_description: "清理注释并修复其掩盖的问题"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

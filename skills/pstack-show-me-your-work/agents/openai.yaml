@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-show-me-your-work"
+  short_description: "保留可评审的决策日志"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

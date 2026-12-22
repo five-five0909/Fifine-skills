@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-benchmark-checklist"
+  short_description: "审查性能测量是否可信"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

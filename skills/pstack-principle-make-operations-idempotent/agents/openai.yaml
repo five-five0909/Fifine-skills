@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-make-operations-idempotent"
+  short_description: "原则：让操作幂等"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

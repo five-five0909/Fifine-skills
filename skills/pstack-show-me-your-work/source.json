@@ -1,0 +1,46 @@
+{
+  "name": "pstack-show-me-your-work",
+  "repository_url": "https://github.com/cursor/plugins",
+  "upstream_path": "pstack/skills/show-me-your-work",
+  "upstream_version": "0.15.51",
+  "commit": "559923e0c8236ab1ca43d0ccf56a634248053548",
+  "license": {
+    "declared": "MIT",
+    "path": "LICENSE",
+    "copyright": "Copyright (c) 2026 Lauren Tan"
+  },
+  "distribution_status": "publishable",
+  "components": [
+    {
+      "original": "pstack/LICENSE",
+      "local": "LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "translated": false
+    },
+    {
+      "original": "pstack/skills/show-me-your-work/SKILL.md",
+      "local": "SKILL.md",
+      "sha256": "ec29326ac20515f2941198205bec615320a55b21659692e19650530dbf217bde",
+      "translated": true
+    },
+    {
+      "original": "pstack/skills/show-me-your-work/references/decision-log-template.tsv",
+      "local": "references/decision-log-template.tsv",
+      "sha256": "6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76",
+      "translated": false
+    },
+    {
+      "original": "pstack/skills/show-me-your-work/scripts/log.sh",
+      "local": "scripts/log.sh",
+      "sha256": "a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e",
+      "translated": false
+    }
+  ],
+  "excluded_upstream_paths": [],
+  "modifications": [
+    "说明文字译为简体中文，命令、标识符、模型 slug 与配置键保持原样。",
+    "skill 名称与互相引用统一改为 pstack- 前缀。",
+    "新增 agents/openai.yaml、source.json 和 LICENSE 副本。",
+    "增加指向宿主映射表的说明。"
+  ]
+}

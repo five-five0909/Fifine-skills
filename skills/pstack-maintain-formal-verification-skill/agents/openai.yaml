@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-maintain-formal-verification-skill"
+  short_description: "让形式化验证与代码保持一致"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

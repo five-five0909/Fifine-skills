@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-in-your-own-words"
+  short_description: "复述用户的目标与问题"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

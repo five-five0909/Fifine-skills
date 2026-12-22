@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-create-verification-skill"
+  short_description: "生成驱动真实应用的验证 skill"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

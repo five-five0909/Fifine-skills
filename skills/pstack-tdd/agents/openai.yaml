@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-tdd"
+  short_description: "先写失败的测试再修 bug"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

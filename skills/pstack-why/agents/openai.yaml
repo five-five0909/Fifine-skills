@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-why"
+  short_description: "依据提交与 PR 记录解释原因"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

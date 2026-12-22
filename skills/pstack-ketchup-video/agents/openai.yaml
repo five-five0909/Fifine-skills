@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-ketchup-video"
+  short_description: "用字幕短视频让用户跟上进度"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

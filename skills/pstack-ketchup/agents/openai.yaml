@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-ketchup"
+  short_description: "让用户跟上本聊天的变化与待决事项"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

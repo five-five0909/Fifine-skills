@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-blast-radius"
+  short_description: "找出改动在 diff 之外会弄坏什么"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

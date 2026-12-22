@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-sequence-verifiable-units"
+  short_description: "原则：把工作排成可验证的单元"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

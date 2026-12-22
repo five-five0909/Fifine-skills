@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-teach"
+  short_description: "把一项工作讲明白"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

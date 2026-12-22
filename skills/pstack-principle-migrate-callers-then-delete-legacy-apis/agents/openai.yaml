@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-migrate-callers-then-delete-legacy-apis"
+  short_description: "原则：先迁移调用方，再删除旧 API"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

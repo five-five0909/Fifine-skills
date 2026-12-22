@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-poteto-mode"
+  short_description: "严谨执行任务的总入口"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

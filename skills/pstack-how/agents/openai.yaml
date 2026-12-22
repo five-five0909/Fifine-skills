@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-how"
+  short_description: "解释代码如何工作、该放哪里"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

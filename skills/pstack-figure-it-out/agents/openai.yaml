@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-figure-it-out"
+  short_description: "为没有现成流程的大任务设计 playbook"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

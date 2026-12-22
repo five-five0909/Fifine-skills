@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-unslop"
+  short_description: "去除文字中的 AI 痕迹"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

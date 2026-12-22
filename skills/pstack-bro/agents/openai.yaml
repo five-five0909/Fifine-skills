@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-bro"
+  short_description: "用大白话重述上一条消息"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

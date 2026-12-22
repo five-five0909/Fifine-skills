@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-interrogate"
+  short_description: "多模型对抗评审，只留已证明的发现"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

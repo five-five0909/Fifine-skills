@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-arena"
+  short_description: "多候选并行，择优并嫁接"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

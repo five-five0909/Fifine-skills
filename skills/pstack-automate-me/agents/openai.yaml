@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-automate-me"
+  short_description: "把个人工作习惯变成 mode skill"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

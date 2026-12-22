@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-statechart"
+  short_description: "把 TLA+ 模型或 Lean 4 证明画成图"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-test-behavior-not-implementation"
+  short_description: "原则：测试行为，而不是实现"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

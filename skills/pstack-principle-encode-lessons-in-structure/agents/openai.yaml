@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-principle-encode-lessons-in-structure"
+  short_description: "原则：把教训编码进结构"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false

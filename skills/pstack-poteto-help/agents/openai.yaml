@@ -1,0 +1,7 @@
+interface:
+  display_name: "pstack-poteto-help"
+  short_description: "pstack 使用指引与 skill 选择"
+  icon: "layers"
+  brand_color: "#CA8A04"
+policy:
+  allow_implicit_invocation: false
