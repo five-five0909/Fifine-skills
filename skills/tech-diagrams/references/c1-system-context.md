@@ -1,185 +1,185 @@
-# C1 — System Context Diagram
+# C1 — 系统上下文图（System Context Diagram）
 
-A comprehensive reference for building publication-quality System Context diagrams. Based on Simon Brown's C4 model (c4model.com), his GOTO 2024 talk on C4 misconceptions/misuses/mistakes, and practitioner field experience.
+构建出版质量系统上下文图的完整参考。依据 Simon Brown 的 C4 模型（c4model.com）、他在 GOTO 2024 关于 C4 误解/误用/错误的演讲，以及从业者的实战经验。
 
-## Purpose
+## 目的
 
-Show the system as a **single black box** surrounded by the people who use it and the external systems it directly depends on. Answer three questions:
+把系统展示为**单个黑盒**，周围是使用它的人和它直接依赖的外部系统。回答三个问题：
 
-1. What is this system?
-2. Who uses it?
-3. What does it depend on?
+1. 这个系统是什么？
+2. 谁在使用它？
+3. 它依赖什么？
 
-**Audience**: Everyone — stakeholders, PMs, executives, new team members, technical and non-technical alike.
+**受众**：所有人——利益相关者、PM、高管、团队新成员，技术人员与非技术人员皆可。
 
-**Quality bar**: Someone who has never seen this diagram understands it in under 60 seconds without anyone explaining it (the "stand-alone test").
+**质量标准**：从未见过这张图的人，无需任何人讲解，60 秒内就能看懂（“独立可读测试”，stand-alone test）。
 
-## Element Inventory
+## 元素清单
 
-A C1 diagram has exactly three kinds of elements:
+C1 图恰好包含三类元素：
 
-### 1. The System (focal point)
-Your system. ONE box. The largest element, placed at center. It is a **black box** — nothing inside it is visible at this level.
+### 1. 系统（焦点）
+你的系统。一个框。最大的元素，置于中心。它是一个**黑盒**——内部的任何东西在这一层都不可见。
 
-**Required labels:**
-- **Name**: The actual system name (e.g., "AI Insights PoC")
-- **Type**: `[Software System]`
-- **Description**: One sentence on what it does and why it exists
+**必需标签：**
+- **名称**：系统的真实名称（例如 "AI Insights PoC"）
+- **类型**：`[Software System]`
+- **描述**：一句话说明它做什么、为什么存在
 
-### 2. People (actors)
-The humans who interact with the system. Represented as person silhouettes or distinct person-shaped elements.
+### 2. 人（参与者）
+与系统交互的人。用人形剪影或明显的人形元素表示。
 
-**Required labels:**
-- **Name**: A role, never a named individual (e.g., "Business User", "Developer")
-- **Type**: `[Person]`
-- **Description**: One sentence on who they are and what they need
+**必需标签：**
+- **名称**：角色，绝不写具体个人的姓名（例如 "Business User"、"Developer"）
+- **类型**：`[Person]`
+- **描述**：一句话说明他们是谁、需要什么
 
-**Placement**: Top or left of the diagram (entry points to the architecture).
+**位置**：图的顶部或左侧（架构的入口）。
 
-### 3. External Software Systems
-Systems your system directly interacts with that are owned/operated by someone else. Represented as smaller boxes around the perimeter.
+### 3. 外部软件系统
+与你的系统直接交互、由他人拥有/运维的系统。用环绕四周的较小方框表示。
 
-**Required labels:**
-- **Name**: The actual system name (e.g., "MicroStrategy", "Azure OpenAI Service")
-- **Type**: `[Software System]`
-- **Description**: One sentence on what it provides to your system
+**必需标签：**
+- **名称**：系统的真实名称（例如 "MicroStrategy"、"Azure OpenAI Service"）
+- **类型**：`[Software System]`
+- **描述**：一句话说明它为你的系统提供什么
 
-## The Internal vs. External Boundary
+## 内部与外部的边界
 
-This is the hardest decision. Apply this rule:
+这是最难的判断。应用以下规则：
 
-**If your team builds it, deploys it, or is responsible for its operation → INTERNAL (invisible at C1).**
-**If another team owns it and you consume it as a service → EXTERNAL (shows on the diagram).**
+**如果由你的团队构建、部署或负责运维 → 内部（在 C1 不可见）。**
+**如果由其他团队拥有，而你把它当作服务使用 → 外部（显示在图上）。**
 
-### What is INTERNAL (do NOT show at C1)
+### 哪些属于内部（C1 中**不要**展示）
 
-| Element | Why It's Internal |
+| 元素 | 为什么属于内部 |
 |---|---|
-| Individual agents, bots, or microservices | Implementation detail — these are containers (C2) or components (C3) |
-| Agent frameworks (Google ADK, LangGraph, CrewAI) | Library/framework — goes in the subtitle of the container that uses it at C2 |
-| Hosting platforms (Azure Container Apps, GKE, EC2) | Deployment infrastructure — belongs in a Deployment diagram |
-| Internal databases, caches, queues | Internal containers — visible at C2 |
-| Routing logic, prompt engineering, RAG pipelines | Component-level detail — visible at C3 |
-| Model versions or LLM capabilities | Too granular for any architecture diagram |
+| 单个 agent、bot 或微服务 | 实现细节——它们是容器（C2）或组件（C3） |
+| agent 框架（Google ADK、LangGraph、CrewAI） | 库/框架——在 C2 中写入使用它的容器的副标题 |
+| 托管平台（Azure Container Apps、GKE、EC2） | 部署基础设施——属于部署图 |
+| 内部数据库、缓存、队列 | 内部容器——在 C2 可见 |
+| 路由逻辑、prompt 工程、RAG 流水线 | 组件级细节——在 C3 可见 |
+| 模型版本或 LLM 能力 | 对任何架构图来说都过于细碎 |
 
-### What is EXTERNAL (show on the diagram)
+### 哪些属于外部（展示在图上）
 
-| Element | Why It's External |
+| 元素 | 为什么属于外部 |
 |---|---|
-| Managed cloud AI services (Azure OpenAI, Vertex AI) | Separate SLA, availability, cost model; you don't own it |
-| Data platforms owned by other teams (MicroStrategy, Databricks, Snowflake) | You orchestrate access but don't own the data or platform |
-| Third-party APIs you consume | External dependency with independent lifecycle |
-| Identity providers (Azure AD, Okta) | Only if identity is a major story for the audience; otherwise defer to C2 |
+| 托管的云 AI 服务（Azure OpenAI、Vertex AI） | 有独立的 SLA、可用性和成本模型；不归你所有 |
+| 其他团队拥有的数据平台（MicroStrategy、Databricks、Snowflake） | 你编排访问，但不拥有数据或平台 |
+| 你使用的第三方 API | 生命周期独立的外部依赖 |
+| 身份提供方（Azure AD、Okta） | 仅当身份对受众是重要主题时才展示；否则推迟到 C2 |
 
-### The "first-degree" rule
-Only show systems your system **directly** interacts with. If your system talks to System A and System A talks to System B, System B does NOT appear on your C1. No second-degree dependencies.
+### “一度关系”规则
+只展示你的系统**直接**交互的系统。如果你的系统与 System A 通信，而 System A 与 System B 通信，则 System B **不**出现在你的 C1 上。不展示二度依赖。
 
-## Relationships (Arrows)
+## 关系（箭头）
 
-### Unidirectional only
-The C4 model does not use bidirectional arrows. A unidirectional arrow with a descriptive label implies the response. "Retrieves operational data from" tells you data comes back without needing a second arrow. Two-way arrows obscure which party initiates communication.
+### 仅限单向
+C4 模型不使用双向箭头。带有描述性标签的单向箭头已隐含响应。"Retrieves operational data from" 已经告诉你数据会返回，无需第二个箭头。双向箭头会掩盖由哪一方发起通信。
 
-### Labels start with a verb
-Every arrow label must begin with a verb describing the business-level interaction:
+### 标签以动词开头
+每个箭头标签都必须以动词开头，描述业务层面的交互：
 
-| Good | Bad |
+| 好 | 差 |
 |---|---|
 | "Asks natural language questions about restaurant operations" | "Uses" |
 | "Retrieves operational analytics and KPI data via specialized bots" | "Data" |
 | "Requests prescriptive recommendations from analytics models" | "Connects to" |
 | "Sends prompts for natural language understanding and response generation" | "API calls" |
 
-### Business-level, not technical
-At C1, describe *what* flows, not *how*. No protocols, no ports, no technology names in arrow labels.
+### 业务层面，而非技术层面
+在 C1，描述流动的是**什么**，而不是**如何**流动。箭头标签中不写协议、端口或技术名称。
 
-| Good (C1) | Bad (belongs at C2) |
+| 好（C1） | 差（属于 C2） |
 |---|---|
 | "Retrieves operational analytics" | "REST API call over HTTPS to /v1/cubes" |
 | "Sends prompts for inference" | "gRPC streaming to GPT-5.2 endpoint" |
 
-### One label per arrow
-Short phrase, not a sentence. If you need more than one clause, the arrow may be doing too much — consider splitting the interaction.
+### 每个箭头一个标签
+用短语，不用完整句子。如果需要不止一个分句，说明这个箭头可能承担过多——考虑拆分该交互。
 
-## Layout
+## 布局
 
-### Spatial arrangement
-- **Center**: The system (protagonist of the diagram)
-- **Top or left**: People/users (convention: humans at top or left)
-- **Surrounding perimeter**: External systems, distributed evenly (not all on one side)
-- **Primary flow**: Left-to-right — Users → System → Dependencies
+### 空间安排
+- **中心**：系统（图的主角）
+- **顶部或左侧**：人/用户（约定：人在顶部或左侧）
+- **四周**：外部系统，均匀分布（不要全在一侧）
+- **主流向**：从左到右——用户 → 系统 → 依赖
 
-### Sizing
-- Central system occupies ~30% of the diagram area
-- External systems are smaller and roughly equal in size to each other
-- Person elements are visually distinct from software systems (different shape)
+### 尺寸
+- 中心系统约占图面积的 30%
+- 外部系统更小，彼此大小大致相等
+- 人物元素在视觉上与软件系统明显不同（不同形状）
 
-### Arrow routing
-- **Orthogonal only** — horizontal and vertical segments, 90-degree turns, no diagonals, no curves
-- **No crossings** — if arrows cross, the layout needs rearranging
-- **Consistent direction** — primary flow left-to-right; avoid arrows flowing against the grain
+### 箭头走线
+- **仅限正交** — 水平和垂直线段，90 度转弯，无斜线，无曲线
+- **无交叉** — 如果箭头交叉，就需要重新排布布局
+- **方向一致** — 主流向从左到右；避免箭头逆流而行
 
-## Density
+## 密度
 
-### Hard limits
-- **Under 10 total elements** (1 system + people + external systems)
-- **4-6 external systems** maximum
-- If you have more, ask: "Does this system directly interact with mine, or is it mediated?" Only direct dependencies belong.
-- Group related external systems if they serve the same purpose (e.g., "Operational Data Sources" instead of listing 7 individual cubes)
+### 硬性上限
+- **元素总数少于 10 个**（1 个系统 + 人 + 外部系统）
+- 最多 **4-6 个外部系统**
+- 如果更多，问自己：“这个系统是与我的系统直接交互，还是经过中介？”只有直接依赖才应出现。
+- 把用途相同的外部系统归为一组（例如用 "Operational Data Sources"，而不是列出 7 个单独的 cube）
 
-### When it feels crowded
-Splitting a C1 into multiple diagrams is rare. If you're tempted to, you probably have scope leakage — containers or components sneaking into C1 that belong at C2.
+### 感觉拥挤时
+很少需要把一张 C1 拆成多张图。如果你想这么做，很可能是范围泄漏——本属于 C2 的容器或组件溜进了 C1。
 
-## Required Metadata
+## 必需的元信息
 
-Every C1 diagram must include:
+每张 C1 图必须包含：
 
-1. **Title**: "System Context diagram for [System Name]"
-2. **Legend**: Explain what colors, shapes, and line styles mean — even if they seem obvious. Simon Brown: "All diagrams should have a key/legend to make the notation explicit." People print diagrams in black-and-white, share them without context, and may be colorblind.
+1. **标题**："System Context diagram for [System Name]"
+2. **图例**：解释颜色、形状和线型的含义——即使看起来很明显。Simon Brown："All diagrams should have a key/legend to make the notation explicit."（所有图都应有图例，使标记含义明确。）人们会黑白打印图、脱离上下文分享，也可能是色盲。
 
-## Anti-Patterns Checklist
+## 反模式检查清单
 
-Verify none of these before finalizing:
+定稿前确认以下问题都不存在：
 
-| Anti-Pattern | What To Do Instead |
+| 反模式 | 应改为 |
 |---|---|
-| Arrows labeled "Uses" or "Connects to" | Verb-led description of what flows |
-| Bidirectional arrows | Unidirectional + descriptive label |
-| Boxes with name only (no type, no description) | Add `[Software System]` and one-line description |
-| A database or queue visible at C1 | Remove — it's a container, belongs at C2 |
-| Framework or library as a separate box | Remove — it's an implementation detail |
-| "Hosted on Azure" annotation | Remove — deployment detail |
-| Technology in arrow labels ("REST", "gRPC") | Replace with business-level description |
-| Second-degree dependencies shown | Remove — only direct connections |
-| Named individuals on diagram | Replace with role ("Business User") |
-| No legend | Add one |
-| No title | Add: "System Context diagram for [Name]" |
-| >10 elements total | Reduce — check for scope leakage |
-| Colors as only differentiator | Ensure shape/label/position also convey meaning |
+| 箭头标为 "Uses" 或 "Connects to" | 以动词开头，描述流动的内容 |
+| 双向箭头 | 单向 + 描述性标签 |
+| 方框只有名称（无类型、无描述） | 添加 `[Software System]` 和一行描述 |
+| C1 上出现数据库或队列 | 移除——它是容器，属于 C2 |
+| 框架或库作为独立方框 | 移除——它是实现细节 |
+| "Hosted on Azure" 标注 | 移除——部署细节 |
+| 箭头标签中的技术名称（"REST"、"gRPC"） | 替换为业务层面的描述 |
+| 展示了二度依赖 | 移除——只保留直接连接 |
+| 图上出现具体个人的姓名 | 替换为角色（"Business User"） |
+| 没有图例 | 添加图例 |
+| 没有标题 | 添加："System Context diagram for [Name]" |
+| 元素总数 >10 | 精简——检查范围泄漏 |
+| 颜色是唯一的区分手段 | 确保形状/标签/位置也传达含义 |
 
-## AI/ML System Considerations
+## AI/ML 系统的注意事项
 
-When the system being diagrammed uses AI, ML, or multi-agent orchestration:
+当所绘系统使用 AI、ML 或多 agent 编排时：
 
-- The entire agent topology, routing logic, prompt engineering, and model selection are **invisible at C1**. The system is "an AI-powered chatbot" — a single box.
-- The AI nature appears only in the **description** of the system box ("AI-powered prescriptive analytics chatbot that...").
-- The **external LLM service** (Azure OpenAI, Vertex AI) is a separate external system because it has its own SLA, availability, and cost model.
-- Individual agents, bots, or tools are NOT external systems — they are internal components of your system.
+- 整个 agent 拓扑、路由逻辑、prompt 工程和模型选择**在 C1 不可见**。系统就是“一个 AI 驱动的聊天机器人”——单个方框。
+- AI 属性只出现在系统方框的**描述**中（"AI-powered prescriptive analytics chatbot that..."）。
+- **外部 LLM 服务**（Azure OpenAI、Vertex AI）是独立的外部系统，因为它有自己的 SLA、可用性和成本模型。
+- 单个 agent、bot 或工具**不是**外部系统——它们是你系统的内部组件。
 
-## What Separates Mediocre from Excellent
+## 平庸与优秀的差别
 
-### Mediocre C1
-- System box with a name but no description
-- Arrows labeled "Uses"
-- No legend
-- Some containers leaking through (a database, an API)
-- Missing person elements
-- No title
+### 平庸的 C1
+- 系统方框有名称但没有描述
+- 箭头标为 "Uses"
+- 没有图例
+- 有些容器泄漏进来（一个数据库、一个 API）
+- 缺少人物元素
+- 没有标题
 
-### Excellent C1
-- **Immediately answers**: What is this? Who uses it? What does it depend on?
-- **Every box**: name + type + description — passes the stand-alone test
-- **Arrow labels tell a story**: reading them aloud produces a coherent narrative
-- **Ruthless scope**: only direct, first-degree dependencies
-- **Visual hierarchy**: system is prominent, external systems are subordinate
-- **Clear legend and title**: no guessing about notation
-- **Showable to a VP or a new hire**: both understand it in under 60 seconds
+### 优秀的 C1
+- **立即回答**：这是什么？谁在使用？它依赖什么？
+- **每个方框**：名称 + 类型 + 描述——通过独立可读测试
+- **箭头标签讲述故事**：把它们读出来就是一段连贯的叙述
+- **严格控制范围**：只有直接的一度依赖
+- **视觉层级**：系统突出，外部系统从属
+- **清晰的图例和标题**：无需猜测标记含义
+- **可以拿给 VP 或新员工看**：两者都能在 60 秒内看懂

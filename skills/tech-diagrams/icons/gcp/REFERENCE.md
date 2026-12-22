@@ -1,11 +1,11 @@
-# GCP Icon Reference
+# GCP 图标参考
 
-Quick reference for all Google Cloud Platform icons available in this library.
-Icons are matched automatically by name or alias when composing diagram prompts.
+本库中所有可用 Google Cloud Platform 图标的速查表。
+撰写图的 prompt 时，图标会按名称或别名自动匹配。
 
-## AI & Machine Learning
+## AI 与机器学习
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `ai_hub.png` | AI Hub |  |
 | `ai_platform.png` | AI Platform | CAIP |
@@ -37,9 +37,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `text-to-speech.png` | Text-to-Speech | TTS |
 | `vertexai.png` | Vertex AI | Vertex |
 
-## Compute
+## 计算
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `bare_metal_solutions.png` | Bare Metal Solutions | BMS |
 | `batch.png` | Batch | Cloud Batch |
@@ -48,9 +48,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `migrate_for_compute_engine.png` | Migrate for Compute Engine | Velostrata |
 | `vmware_engine.png` | VMware Engine | GCVE |
 
-## Containers & Serverless
+## 容器与无服务器
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `anthos.png` | Anthos |  |
 | `anthos_config_management.png` | Anthos Config Management | ACM Config |
@@ -65,9 +65,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `kuberun.png` | KubeRun |  |
 | `migrate_for_anthos.png` | Migrate for Anthos |  |
 
-## Data Analytics
+## 数据分析
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `api_analytics.png` | API Analytics |  |
 | `analytics_hub.png` | Analytics Hub |  |
@@ -81,9 +81,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `datashare.png` | Datashare |  |
 | `looker.png` | Looker |  |
 
-## Databases & Storage
+## 数据库与存储
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `bigtable.png` | Bigtable | Cloud Bigtable |
 | `cloud_sql.png` | Cloud SQL | CloudSQL |
@@ -98,9 +98,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `transfer.png` | Transfer | Storage Transfer Service |
 | `transfer_appliance.png` | Transfer Appliance |  |
 
-## Developer Tools
+## 开发者工具
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `api.png` | API | Cloud API |
 | `api_monetization.png` | API Monetization |  |
@@ -131,9 +131,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `video_intelligence_api.png` | Video Intelligence API |  |
 | `workflows.png` | Workflows | Cloud Workflows |
 
-## Management & Governance
+## 管理与治理
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `administration.png` | Administration | Admin |
 | `assured_workloads.png` | Assured Workloads |  |
@@ -151,9 +151,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `runtime_config.png` | Runtime Config |  |
 | `support.png` | Support | Cloud Support |
 
-## Networking
+## 网络
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `cloud_armor.png` | Cloud Armor | Google Cloud Armor |
 | `cloud_cdn.png` | Cloud CDN | CDN |
@@ -176,9 +176,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `standard_network_tier.png` | Standard Network Tier |  |
 | `traffic_director.png` | Traffic Director |  |
 
-## Security & Identity
+## 安全与身份
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `beyondcorp.png` | BeyondCorp | BeyondCorp Enterprise |
 | `certificate_authority_service.png` | Certificate Authority Service | CAS |
@@ -200,9 +200,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `web_security_scanner.png` | Web Security Scanner |  |
 | `workload_identity_pool.png` | Workload Identity Pool | WIP |
 
-## Operations & Monitoring
+## 运维与监控
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `cloud_logging.png` | Cloud Logging | Stackdriver Logging |
 | `cloud_monitoring.png` | Cloud Monitoring | Stackdriver Monitoring |
@@ -212,22 +212,22 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `stackdriver.png` | Stackdriver |  |
 | `trace.png` | Trace | Cloud Trace |
 
-## Integration & Messaging
+## 集成与消息
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `pubsub.png` | Pub/Sub | PubSub, Cloud Pub/Sub |
 
-## IoT
+## 物联网（IoT）
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `iot_core.png` | IoT Core | Cloud IoT |
 | `iot_edge.png` | IoT Edge |  |
 
-## Other
+## 其他
 
-| Icon File | Name | Aliases |
+| 图标文件 | 名称 | 别名 |
 |-----------|------|---------|
 | `access_context_manager.png` | Access Context Manager | ACM |
 | `advanced_agent_modeling.png` | Advanced Agent Modeling |  |
@@ -279,9 +279,9 @@ Icons are matched automatically by name or alias when composing diagram prompts.
 | `virtual_private_cloud.png` | Virtual Private Cloud | VPC |
 | `visual_inspection.png` | Visual Inspection | Visual Inspection AI |
 
-## Usage
+## 用法
 
-Icons are automatically matched when the prompt mentions a service name or alias.
-The `build-request.py` script scans the prompt text and embeds matching PNGs into the Gemini request.
+当 prompt 提到服务名称或别名时，图标会自动匹配。
+`build-request.py` 脚本扫描 prompt 文本，并把匹配的 PNG 嵌入 Gemini 请求。
 
-To force-include specific icons: `python3 scripts/build-request.py prompt.txt request.json --icons "Cloud Storage" "BigQuery"`
+强制包含特定图标：`python3 scripts/build-request.py prompt.txt request.json --icons "Cloud Storage" "BigQuery"`

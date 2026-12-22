@@ -1,19 +1,19 @@
-# Multi-Panel Figure Assets
+# 多 panel 图资产
 
-Place production multi-panel composition scripts and their 300dpi PNG previews here.
+在此放置多 panel 组合图的生产脚本及其 300dpi PNG 预览图。
 
-## Expected Variants
+## 预期变体
 
-- `fig1_2x2_gridspec.py` — 2×2 grid with shared legend and panel labels
-- `fig1_3x2_patchwork.R` — 3×2 layout with mixed panel types (R/patchwork)
-- `irregular_1large_2small.py` — Irregular layout: 1 large + 2 small panels
-- `cns_figure1_discovery.py` — Complete Figure 1: volcano + heatmap + boxplot + model
+- `fig1_2x2_gridspec.py` — 带共享图例和 panel 标签的 2×2 网格
+- `fig1_3x2_patchwork.R` — 混合 panel 类型的 3×2 布局（R/patchwork）
+- `irregular_1large_2small.py` — 不规则布局：1 大 + 2 小 panel
+- `cns_figure1_discovery.py` — 完整的 Figure 1：火山图 + 热图 + 箱线图 + 模型图
 
-## Pattern-Level Parameters to Preserve
+## 需要保留的模式级参数
 
-- gridspec width_ratios and height_ratios
-- wspace and hspace values
-- Panel label position (top-left corner offset) and font (bold 8-9pt)
-- Shared vs. independent colorbar placement
-- Overall figure dimension calculation (panel widths + gaps must fit journal limit)
-- Legend unification strategy (single external vs. shared per row)
+- gridspec 的 width_ratios 和 height_ratios
+- wspace 和 hspace 的值
+- panel 标签的位置（左上角偏移）和字体（粗体 8-9pt）
+- 共享或独立 colorbar 的位置
+- 整图尺寸的计算（panel 宽度 + 间隙必须符合期刊限制）
+- 图例统一策略（单个外置图例，或每行共享）

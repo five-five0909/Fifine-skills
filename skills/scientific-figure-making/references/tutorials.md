@@ -1,40 +1,40 @@
-# Tutorials: End-to-End Publication Figures
+# 教程：端到端制作发表级图表
 
-Implement the API described in [api.md](api.md) in your own code (constants, style, plot helpers, finalize). This repository does not currently ship a tracked shared Python module that defines `apply_publication_style`, `make_grouped_bar`, or the other helpers directly; their signatures and behavior are specified in [api.md](api.md) and should be implemented or adapted per project. For real-world scripts that follow this style, see [demos.md](demos.md) (links to the [figures4papers](https://github.com/ChenLiu-1996/figures4papers) `figure_*` folders).
+在你自己的代码中实现 [api.md](api.md) 描述的 API（常量、样式、绘图辅助函数、定稿）。本仓库目前没有附带受版本跟踪的共享 Python 模块来直接定义 `apply_publication_style`、`make_grouped_bar` 或其他辅助函数；它们的签名和行为在 [api.md](api.md) 中规定，应按项目实现或改写。遵循这一风格的真实脚本见 [demos.md](demos.md)（链接到 [figures4papers](https://github.com/ChenLiu-1996/figures4papers) 的 `figure_*` 文件夹）。
 
-If venue, approximate dimensions, or export formats are missing and they would change layout or DPI, ask before locking choices. For unattended scripts, set a non-interactive matplotlib backend (for example `matplotlib.use("Agg")`) before importing `pyplot`. Finish with `finalize_figure` as in [api.md](api.md).
+如果缺少投稿期刊/会议、大致尺寸或导出格式，且这些信息会影响布局或 DPI，先询问再确定选择。对于无人值守脚本，在导入 `pyplot` 之前设置非交互式 matplotlib 后端（例如 `matplotlib.use("Agg")`）。最后按 [api.md](api.md) 调用 `finalize_figure`。
 
 ---
 
-## Tutorial 1: Grouped bar chart
+## 教程 1：分组柱状图
 
-**Goal:** One grouped bar chart: several series compared on the same categorical x-axis (metrics, conditions, tasks, or similar), optional value annotations, and export via `finalize_figure`.
+**目标**：一张分组柱状图：在同一分类 x 轴（指标、条件、任务等）上比较若干系列，可选数值标注，并通过 `finalize_figure` 导出。
 
-**Checklist:**
+**检查清单：**
 
-- [ ] Load or define data: shared category list for the x-axis; one numeric array per series (each aligned with those categories); legend label per series.
-- [ ] Call `apply_publication_style` with a style (e.g. `FigureStyle(font_size=24, axes_linewidth=3)` for a large panel).
-- [ ] Create figure and one axis; widen `figsize` when there are many categories so ticks and labels stay readable.
-- [ ] Call `make_grouped_bar(ax, categories, series, labels, ylabel="...", annotate=True)` (or `annotate=False` and use `annotate_bars` separately per [api.md](api.md)).
-- [ ] Set y-limits to a range that fits the data (tighten when values sit in a narrow band).
-- [ ] Call `finalize_figure(fig, "output/comparison", formats=["png", "pdf"], dpi=300)`.
+- [ ] 加载或定义数据：x 轴共用的类别列表；每个系列一个数值数组（均与这些类别对齐）；每个系列一个图例标签。
+- [ ] 用某个样式调用 `apply_publication_style`（例如大型 panel 用 `FigureStyle(font_size=24, axes_linewidth=3)`）。
+- [ ] 创建图和一个坐标轴；类别较多时加宽 `figsize`，保证刻度和标签可读。
+- [ ] 调用 `make_grouped_bar(ax, categories, series, labels, ylabel="...", annotate=True)`（或设 `annotate=False`，按 [api.md](api.md) 单独使用 `annotate_bars`）。
+- [ ] 把 y 轴范围设为适合数据的区间（数值落在窄区间时收紧）。
+- [ ] 调用 `finalize_figure(fig, "output/comparison", formats=["png", "pdf"], dpi=300)`。
 
-**Example flow** (illustrative counts; implement helpers per [api.md](api.md)):
+**示例流程**（数量仅作示意；辅助函数按 [api.md](api.md) 实现）：
 
 ```python
 import matplotlib.pyplot as plt
 
-# Assume you have implemented: apply_publication_style, FigureStyle, make_grouped_bar, finalize_figure, PALETTE (see api.md)
+# 假设你已实现：apply_publication_style, FigureStyle, make_grouped_bar, finalize_figure, PALETTE（见 api.md）
 apply_publication_style(FigureStyle(font_size=24, axes_linewidth=3))
 fig, ax = plt.subplots(figsize=(16, 5))
 
-categories = ["Metric A", "Metric B", "Metric C", "Metric D"]  # length K
-series = [  # one list per series, each length K
+categories = ["Metric A", "Metric B", "Metric C", "Metric D"]  # 长度 K
+series = [  # 每个系列一个列表，长度均为 K
     [0.92, 0.88, 0.85, 0.90],
     [0.85, 0.82, 0.88, 0.84],
     [0.78, 0.80, 0.82, 0.79],
 ]
-labels = ["Ours", "Baseline X", "Baseline Y"]  # same length as series
+labels = ["Ours", "Baseline X", "Baseline Y"]  # 长度与 series 相同
 make_grouped_bar(
     ax, categories, series, labels,
     ylabel="Score", colors=[PALETTE["blue_main"], PALETTE["green_3"], PALETTE["red_strong"]],
@@ -46,19 +46,19 @@ finalize_figure(fig, "output/method_comparison", formats=["png", "pdf"], dpi=300
 
 ---
 
-## Tutorial 2: Multi-panel trend with shared legend
+## 教程 2：共用图例的多 panel 趋势图
 
-**Goal:** Two trend panels (e.g. train and validation curves) and a third panel used only for the legend.
+**目标**：两个趋势 panel（例如训练和验证曲线），外加第三个仅用于图例的 panel。
 
-**Checklist:**
+**检查清单：**
 
-- [ ] Apply style; create 1×3 subplots (or 2×2 with last axis for legend).
-- [ ] Plot trends on the first axes; collect legend handles/labels from one of them.
-- [ ] On the last axis, call `ax.set_axis_off()` and add a legend using the collected handles/labels.
-- [ ] Set y-limits and titles on data panels.
-- [ ] Call `finalize_figure`.
+- [ ] 应用样式；创建 1×3 子图（或 2×2，最后一个坐标轴放图例）。
+- [ ] 在前几个坐标轴上绘制趋势；从其中一个收集图例 handles/labels。
+- [ ] 在最后一个坐标轴上调用 `ax.set_axis_off()`，并用收集到的 handles/labels 添加图例。
+- [ ] 设置数据 panel 的 y 轴范围和标题。
+- [ ] 调用 `finalize_figure`。
 
-**Example flow** (implement helpers per [api.md](api.md)):
+**示例流程**（辅助函数按 [api.md](api.md) 实现）：
 
 ```python
 import numpy as np
@@ -75,7 +75,7 @@ axes[0].set_title("Training")
 make_trend(axes[1], x, [y1 * 1.1, y2 * 1.05], ["Model A", "Model B"], ylabel="Loss", xlabel="Step")
 axes[1].set_title("Validation")
 
-# Legend-only panel
+# 仅图例的 panel
 handles, labels = axes[0].get_legend_handles_labels()
 axes[2].set_axis_off()
 axes[2].legend(handles, labels, loc="center")
@@ -85,18 +85,18 @@ finalize_figure(fig, "output/trends", formats=["png", "pdf"], dpi=300)
 
 ---
 
-## Tutorial 3: Heatmap with labels and colorbar
+## 教程 3：带标签和 colorbar 的热图
 
-**Goal:** A correlation or score matrix with row/column labels and a colorbar.
+**目标**：带行/列标签和 colorbar 的相关性矩阵或得分矩阵。
 
-**Checklist:**
+**检查清单：**
 
-- [ ] Apply style; create one axis.
-- [ ] Prepare 2D matrix and optional x_labels, y_labels.
-- [ ] Call `make_heatmap(ax, matrix, x_labels=..., y_labels=..., cmap="magma", cbar_label="...")`.
-- [ ] Call `finalize_figure`.
+- [ ] 应用样式；创建一个坐标轴。
+- [ ] 准备 2D 矩阵和可选的 x_labels、y_labels。
+- [ ] 调用 `make_heatmap(ax, matrix, x_labels=..., y_labels=..., cmap="magma", cbar_label="...")`。
+- [ ] 调用 `finalize_figure`。
 
-**Example flow** (implement helpers per [api.md](api.md)):
+**示例流程**（辅助函数按 [api.md](api.md) 实现）：
 
 ```python
 import numpy as np
@@ -106,7 +106,7 @@ apply_publication_style(FigureStyle(font_size=12, axes_linewidth=2))
 fig, ax = plt.subplots(figsize=(8, 6))
 np.random.seed(42)
 matrix = np.random.rand(5, 5)
-matrix = (matrix + matrix.T) / 2  # symmetric
+matrix = (matrix + matrix.T) / 2  # 对称
 labels = [f"F{i+1}" for i in range(5)]
 make_heatmap(ax, matrix, x_labels=labels, y_labels=labels, cmap="magma", cbar_label="Correlation")
 finalize_figure(fig, "output/heatmap", formats=["png", "pdf"], dpi=300)
@@ -114,22 +114,22 @@ finalize_figure(fig, "output/heatmap", formats=["png", "pdf"], dpi=300)
 
 ---
 
-## Chart types beyond these walkthroughs
+## 这些演练之外的图表类型
 
-These tutorials cover grouped bars, multi-panel trends with a legend column, and heatmaps. For other house-style figures, open the closest match in [demos.md](demos.md), then align constants and `finalize_figure` with [api.md](api.md) and typography or export rules in [design-theory.md](design-theory.md).
+这些教程涵盖分组柱状图、带图例列的多 panel 趋势图和热图。其他本风格图表，先打开 [demos.md](demos.md) 中最接近的示例，再让常量和 `finalize_figure` 与 [api.md](api.md) 对齐，让字体排印或导出规则与 [design-theory.md](design-theory.md) 对齐。
 
-- **Radar or polar comparisons:** `figure_VIGIL` (for example `plot_comparison_radar.py`).
-- **Comparison or post-training line panels:** `figure_VIGIL`, `figure_ophthal_review`, or `figure_Cflows`, depending on layout.
-- **Scatter-heavy or schematic panels:** `figure_Dispersion` and `figure_VIGIL` concept plots are good starting points.
-- **Bar-style quantitative comparisons:** `figure_CellSpliceNet`, `figure_ImmunoStruct`, and `figure_Brainteaser`.
-- **Heatmap-focused examples:** `figure_RNAGenScape`.
+- **雷达图或极坐标比较**：`figure_VIGIL`（例如 `plot_comparison_radar.py`）。
+- **对比或 post-training 折线 panel**：`figure_VIGIL`、`figure_ophthal_review` 或 `figure_Cflows`，视布局而定。
+- **以散点为主或示意性 panel**：`figure_Dispersion` 和 `figure_VIGIL` 的概念图是不错的起点。
+- **柱状图式定量比较**：`figure_CellSpliceNet`、`figure_ImmunoStruct` 和 `figure_Brainteaser`。
+- **以热图为主的示例**：`figure_RNAGenScape`。
 
-For more layout ideas (ultra-wide panels, legend-only axes, print-safe bars), see [common-patterns.md](common-patterns.md).
+更多布局思路（超宽 panel、仅图例的坐标轴、印刷可辨的柱状图）见 [common-patterns.md](common-patterns.md)。
 
-## Related files
+## 相关文件
 
-- [SKILL.md](../SKILL.md) — When to load this skill
-- [api.md](api.md) — API this tutorial assumes
-- [demos.md](demos.md) — Production scripts in figures4papers
-- [common-patterns.md](common-patterns.md) — Layout and print-safe details
-- [design-theory.md](design-theory.md) — Why the style choices exist
+- [SKILL.md](../SKILL.md) — 何时加载本 skill
+- [api.md](api.md) — 本教程假定的 API
+- [demos.md](demos.md) — figures4papers 中的生产脚本
+- [common-patterns.md](common-patterns.md) — 布局与印刷可辨的细节
+- [design-theory.md](design-theory.md) — 这些风格选择的理由

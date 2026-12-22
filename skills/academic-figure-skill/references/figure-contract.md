@@ -1,93 +1,93 @@
-# Figure Contract
+# 图契约（Figure Contract）
 
-A publication-quality scientific figure is a visual argument, not an isolated plot. Before any code, color, or layout: articulate the scientific claim, map the evidence, and check for review risks. This contract must be established before Step 1 (Analyze the Request) in the Hub workflow.
+发表级科研图是一个视觉论证，而不是一张孤立的图。在写任何代码、选任何颜色或布局之前：明确陈述科学论断，梳理对应的证据，并检查审稿风险。本契约必须在 Hub 工作流的 Step 1（分析请求）之前确立。
 
-## The Five-Point Contract
+## 五点契约
 
-For every figure request, establish these five items before generating code:
+对每个作图请求，在生成代码之前确立以下五项：
 
-### 1. Core Conclusion
+### 1. 核心结论
 
-Write the **one-sentence claim** the figure must defend. This is the answer to: "If the reader looks at this figure for 3 seconds, what should they conclude?"
+写出这张图必须支撑的**一句话论断**。它回答的是：“如果读者只看这张图 3 秒，应该得出什么结论？”
 
-- Good: "Knockout of Gene X reduces tumor growth by 60% in the PDX model, and this effect is rescued by WT re-expression."
-- Bad: "This figure shows the results of the tumor growth experiment."
+- 好：“在 PDX 模型中，敲除 Gene X 使肿瘤生长减少 60%，且该效应可被 WT 重新表达挽救。”
+- 差：“本图展示了肿瘤生长实验的结果。”
 
-The conclusion determines what data is essential and what is noise. If you can't write the one-sentence conclusion, the figure isn't ready to be designed.
+结论决定哪些数据必不可少、哪些只是噪声。如果写不出这一句话结论，说明这张图还没到可以设计的时候。
 
-### 2. Evidence Chain
+### 2. 证据链
 
-Map each planned panel to its unique contribution to the core conclusion. **Drop any panel that does not carry unique evidence.**
+把每个计划中的 panel 对应到它对核心结论的独特贡献。**删除任何不提供独特证据的 panel。**
 
 ```
-Panel a: [what it shows] → contributes [what unique evidence] to the conclusion
-Panel b: [what it shows] → contributes [what unique evidence] to the conclusion
+Panel a: [展示什么] → 为结论贡献 [什么独特证据]
+Panel b: [展示什么] → 为结论贡献 [什么独特证据]
 ...
 ```
 
-If two panels show the same data in different forms (e.g., bar chart + pie chart of the same values), merge or drop one. Redundancy signals weak narrative design to reviewers.
+如果两个 panel 以不同形式展示同一份数据（例如同一组数值的柱状图 + 饼图），合并或删除其中一个。冗余会让审稿人认为叙事设计薄弱。
 
-### 3. Figure Archetype
+### 3. 图的原型
 
-Classify the figure into one of four archetypes. The archetype determines layout strategy, hero panel rules, and narrative rhythm:
+把图归入四种原型之一。原型决定布局策略、hero panel 规则和叙事节奏：
 
-| Archetype | Description | Typical Layout |
+| 原型 | 描述 | 典型布局 |
 |-----------|-------------|----------------|
-| `quantitative grid` | Regular grid of data panels (boxplots, bars, heatmaps) | Even grid, consistent panel size, shared axes |
-| `schematic-led composite` | A schematic/model panel leads, supported by data panels | Large schematic (1/3 width) + 2-3 data panels |
-| `image plate + quant` | Microscopy/images paired with quantification | Image panels (larger) + adjacent quantification panels |
-| `asymmetric mixed-modality` | Non-uniform layout mixing schematics, images, and data | Custom gridspec, variable panel sizes |
+| `quantitative grid` | 由数据 panel（箱线图、柱状图、热图）组成的规则网格 | 均匀网格、panel 尺寸一致、共享坐标轴 |
+| `schematic-led composite` | 以示意图/模型 panel 为主导，由数据 panel 支撑 | 大幅示意图（1/3 宽度）+ 2-3 个数据 panel |
+| `image plate + quant` | 显微图像/照片与定量结果配对 | 图像 panel（较大）+ 相邻的定量 panel |
+| `asymmetric mixed-modality` | 混合示意图、图像和数据的非均匀布局 | 自定义 gridspec、panel 尺寸不一 |
 
-If unsure, default to `quantitative grid`. Most CNS figures fall into this archetype.
+不确定时，默认使用 `quantitative grid`。大多数 CNS 图都属于这种原型。
 
-### 4. Journal / Export Contract
+### 4. 期刊 / 导出契约
 
-Set the target before styling:
-- **Target journal:** [journal name or "Nature-family standard"]
-- **Layout:** single-column (89mm) or double-column (183mm)
-- **Export format:** vector master (PDF/SVG) + 300dpi PNG preview
-- **Color mode:** RGB
-- **Font:** Arial/Helvetica, ≥5pt at print size
+在设置样式之前先确定目标：
+- **目标期刊：** [期刊名称或“Nature 系列标准”]
+- **布局：** 单栏（89mm）或双栏（183mm）
+- **导出格式：** 矢量主文件（PDF/SVG）+ 300dpi PNG 预览
+- **颜色模式：** RGB
+- **字体：** Arial/Helvetica，印刷尺寸下 ≥5pt
 
-### 5. Review Risk Assessment
+### 5. 审稿风险评估
 
-Identify what a reviewer might challenge before they see it:
+在审稿人看到图之前，先找出他们可能质疑的地方：
 
-- **Statistics:** Are statistical tests clearly defined? Are error bars labeled (SD/SEM/CI)? Are p-values reported with exact values?
-- **Sample size:** Is n clearly stated? Are individual data points visible for small n (<10)?
-- **Color accessibility:** Is the figure interpretable in greyscale? Are red-green only pairs avoided?
-- **Data traceability:** Can every data point be traced to source data?
-- **Image integrity:** For microscopy/blot images — are scale bars present? Are contrast adjustments documented?
+- **统计：** 统计检验是否有明确定义？误差线是否已标注（SD/SEM/CI）？p 值是否以精确值报告？
+- **样本量：** 是否清楚说明了 n？样本量较小（n <10）时，单个数据点是否可见？
+- **颜色无障碍：** 图在灰度下能否看懂？是否避免了仅靠红绿区分的配色？
+- **数据可追溯性：** 每个数据点能否追溯到源数据？
+- **图像完整性：** 对于显微图/印迹图，是否有比例尺？对比度调整是否有记录？
 
-Flag any risks explicitly. A flagged risk is a checklist item; an unflagged risk becomes a reviewer comment.
+明确标出所有风险。标出的风险是一个检查项；没有标出的风险会变成审稿意见。
 
-## Contract Establishment Protocol
+## 契约确立流程
 
-### When to Use the Contract
+### 何时使用契约
 
-- **Full contract (all 5 points):** New figure from scratch, major revision, or when the user says "I want to make a figure for my paper."
-- **Abbreviated contract (conclusion + evidence only):** Quick refinement of an existing figure, or when the user provides clear specifications.
-- **Skip contract:** The user explicitly asks for a quick cosmetic fix ("change the color of this bar to blue") — cosmetic-only changes don't need a new contract.
+- **完整契约（全部 5 点）：** 从零制作新图、大修，或用户说“我想为论文做一张图”时。
+- **简化契约（仅结论 + 证据）：** 对现有图做快速改进，或用户给出了明确规格时。
+- **跳过契约：** 用户明确要求快速修改外观（“把这根柱子改成蓝色”）。纯外观改动不需要新契约。
 
-### How to Present
+### 如何呈现
 
-When establishing the contract, present it conversationally, one point at a time if the user is unsure. For experienced users who know what they want, present all 5 points at once and ask for confirmation.
+确立契约时用对话方式呈现；如果用户不确定，一次只谈一点。对于清楚自己需求的有经验用户，一次给出全部 5 点并请其确认。
 
-### Relation to Hub Workflow
+### 与 Hub 工作流的关系
 
-The contract is established **before** Hub Step 1 (Analyze Request). After the contract is confirmed, proceed to the normal Hub workflow:
+契约在 Hub Step 1（分析请求）**之前**确立。契约确认后，进入正常的 Hub 工作流：
 
 ```
-Figure Contract (5 points)
+图契约（5 点）
     │
     ▼
-Hub Step 1: Analyze Request (figure type, tool, journal)
+Hub Step 1: 分析请求（图型、工具、期刊）
     │
     ▼
-Hub Step 2: Route or Handle
+Hub Step 2: 路由或直接处理
     │
     ▼
-... (continue normal workflow)
+...（继续正常工作流）
 ```
 
-The contract keeps the figure honest. The Hub workflow makes it beautiful. Both are needed.
+契约让图保持诚实，Hub 工作流让图变得美观。两者缺一不可。

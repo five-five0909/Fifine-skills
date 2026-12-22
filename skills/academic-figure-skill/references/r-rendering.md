@@ -1,46 +1,46 @@
-# R PNG Rendering Rules
+# R PNG 渲染规则
 
-Three non-negotiable rules. Skipping any produces poor-quality PNG output — the #1 recurring bug in Academic Figure Skill.
+三条强制规则。跳过任何一条都会产出低质量的 PNG，这是 Academic Figure Skill 中排名第一的反复出现的 bug。
 
-## 1. `png(type="cairo")` — NOT ggsave for PNG
+## 1. PNG 用 `png(type="cairo")`，不用 ggsave
 
-ggsave cannot pass `type="cairo"` to the underlying device. Always use:
+ggsave 无法把 `type="cairo"` 传给底层设备。始终使用：
 ```r
 png("output.png", width=2.559, height=2.559, units="in", res=300, type="cairo")
 print(plot)
 dev.off()
 ```
 
-For PDF, ggsave with cairo_pdf IS correct:
+PDF 则应当使用 ggsave 配合 cairo_pdf：
 ```r
 ggsave("output.pdf", plot, width=183, height=85, units="mm", device=cairo_pdf, dpi=300)
 ```
 
-## 2. Turn OFF showtext_auto() before png()
+## 2. 调用 png() 前关闭 showtext_auto()
 
-showtext converts text glyphs to vector paths. In PDF output (vector) this is fine — paths scale infinitely. In PNG output (raster), paths rasterized at 300dpi on a 183mm canvas produce jagged text edges. Cairo's native font renderer produces smooth anti-aliased glyphs.
+showtext 会把文本字形转换为矢量路径。在 PDF 输出（矢量）中这没有问题，因为路径可以无限缩放。在 PNG 输出（位图）中，路径在 183mm 画布上以 300dpi 栅格化，会产生锯齿状的文本边缘。Cairo 的原生字体渲染器能产生平滑的抗锯齿字形。
 
 ```r
 showtext_auto(FALSE)
 png("output.png", ..., type="cairo")
 print(plot)
 dev.off()
-showtext_auto(TRUE)  # re-enable for subsequent plots
+showtext_auto(TRUE)  # 为后续绘图重新启用
 ```
 
-If showtext_auto was never enabled in the script (no `showtext_auto()` call), skip the disable step. The key is: the `png(type="cairo")` call must NOT have showtext active.
+如果脚本中从未启用 showtext_auto（没有 `showtext_auto()` 调用），跳过禁用步骤。关键在于：调用 `png(type="cairo")` 时，showtext 绝不能处于启用状态。
 
-## 3. Spec-correct dimensions
+## 3. 尺寸与规格一致
 
-Never hardcode `width=4, height=4` in an R `png()` call. Width and height MUST match the panel spec from the composition engine. For a 65mm panel at 300dpi:
+绝不要在 R 的 `png()` 调用中硬编码 `width=4, height=4`。宽度和高度必须与组合引擎给出的 panel 规格一致。以 300dpi 的 65mm panel 为例：
 
 ```python
-# Python — compose.py provides this
+# Python — 由 compose.py 提供
 spec = {"width_mm": 65, "height_mm": 65, "dpi": 300}
 r_call = compose.r_png_device(spec, "panel_output.png")
 # → png("panel_output.png", width=2.559, height=2.559, units="in", res=300, type="cairo")
 ```
 
-## Why these three rules exist
+## 为什么有这三条规则
 
-R's default `png()` device on Windows uses the GDI rendering backend, which has no anti-aliasing for text at < 8pt. Cairo matches Python's FreeType/Agg text quality. The combination of (1) Cairo device + (2) native font rendering + (3) exact size matching ensures R panels render identically to Python panels in the final composition.
+在 Windows 上，R 默认的 `png()` 设备使用 GDI 渲染后端，对 < 8pt 的文本没有抗锯齿。Cairo 的文本质量与 Python 的 FreeType/Agg 相当。(1) Cairo 设备 + (2) 原生字体渲染 + (3) 尺寸精确匹配，三者结合可确保 R panel 与 Python panel 在最终组合图中的渲染效果一致。

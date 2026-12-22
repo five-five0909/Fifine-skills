@@ -1,5 +1,5 @@
 interface:
   display_name: "tech-diagrams"
-  short_description: "Generate professional technical architecture diagrams."
+  short_description: "生成专业的技术架构图。"
   icon: "network"
   brand_color: "#4285F4"

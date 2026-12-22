@@ -1,262 +1,252 @@
-# C2 — Container Diagram
+# C2 — 容器图（Container Diagram）
 
-A comprehensive reference for building publication-quality Container diagrams. Based on Simon Brown's C4 model (c4model.com), his GOTO 2024 talk on C4 misconceptions/misuses/mistakes, empirical readability research (Helen Purchase, Univ. of Queensland), and practitioner field experience.
+构建出版质量容器图的完整参考。依据 Simon Brown 的 C4 模型（c4model.com）、他在 GOTO 2024 关于 C4 误解/误用/错误的演讲、可读性实证研究（Helen Purchase，昆士兰大学），以及从业者的实战经验。
 
-## Purpose
+## 目的
 
-Zoom into the system box from C1. Show the major **deployable units** (containers) inside the system and how they communicate. Answer: "What are the big building blocks and how do they talk to each other?"
+放大 C1 中的系统方框。展示系统内部主要的**可部署单元**（容器）以及它们如何通信。回答：“有哪些大的构件，它们如何相互通信？”
 
-**Audience**: Technical people inside and outside the team — architects, developers, ops/support.
+**受众**：团队内外的技术人员——架构师、开发者、运维/支持人员。
 
-**Quality bar**: A technical reader can understand the high-level shape of the architecture, how responsibilities are distributed, and what major technology choices were made — without a verbal walkthrough (the stand-alone test).
+**质量标准**：技术读者无需口头讲解，就能理解架构的整体形态、职责如何分布，以及做了哪些主要技术选型（独立可读测试，stand-alone test）。
 
-## What Is a "Container" in C4?
+## C4 中的“容器（Container）”是什么？
 
-**"Container" does NOT mean Docker.** In C4, a container is a **runtime boundary around some code being executed or some data being stored.** It is a separately deployable/runnable unit.
+**“容器”不等于 Docker。** 在 C4 中，容器是**围绕某些被执行的代码或某些被存储的数据的运行时边界**。它是可独立部署/运行的单元。
 
-### Is a Container
-- Server-side web application (Python Flask, Node.js Express)
-- Proxy or gateway process (LiteLLM, Envoy, NGINX)
-- Background worker or batch job
-- Serverless function (Azure Function, Lambda)
-- Database schema you own
-- Blob/object store you own (Azure Blob Storage, S3)
-- Key vault or secret store you own (Azure Key Vault)
-- Mobile app, SPA, CLI tool
-- Message broker topic/queue (model individually, not the whole broker)
+### 是容器
+- 服务端 Web 应用（Python Flask、Node.js Express）
+- 代理或网关进程（LiteLLM、Envoy、NGINX）
+- 后台 worker 或批处理作业
+- Serverless 函数（Azure Function、Lambda）
+- 你拥有的数据库 schema
+- 你拥有的 blob/对象存储（Azure Blob Storage、S3）
+- 你拥有的密钥库或机密存储（Azure Key Vault）
+- 移动应用、SPA、CLI 工具
+- 消息中间件的 topic/queue（逐个建模，而不是把整个 broker 作为一个）
 
-### Is NOT a Container
-- JAR files, DLLs, Python packages — packaging mechanisms *within* a container
-- Classes, modules, interfaces — code-level, belongs at C3
-- Shared libraries — not independently deployable
-- Deployment infrastructure (Kubernetes, Azure Container Apps, load balancers) — belongs in a Deployment diagram
+### 不是容器
+- JAR 文件、DLL、Python 包——容器**内部**的打包机制
+- 类、模块、接口——代码级，属于 C3
+- 共享库——不能独立部署
+- 部署基础设施（Kubernetes、Azure Container Apps、负载均衡器）——属于部署图
 
-### The Litmus Test
-Can it be independently deployed or started/stopped? If yes → container. If it runs in the same process as other things and cannot be independently deployed → component (C3).
+### 试金石测试
+它能否独立部署或启动/停止？能 → 容器。如果它与其他东西运行在同一进程中且不能独立部署 → 组件（C3）。
 
-## Element Inventory
+## 元素清单
 
-A C2 diagram has these element types:
+C2 图包含以下元素类型：
 
-### 1. System Boundary
-A dashed or solid rectangle enclosing ALL containers that belong to your system.
+### 1. 系统边界
+一个虚线或实线矩形，包围属于你系统的**所有**容器。
 
-**Required labels:**
-- **Name**: The system name from C1 (e.g., "AI Insights PoC")
-- **Type**: `[Software System]`
+**必需标签：**
+- **名称**：C1 中的系统名称（例如 "AI Insights PoC"）
+- **类型**：`[Software System]`
 
-**Rules:**
-- Everything inside is something your team owns, builds, and deploys
-- Everything outside is a Person, an External Software System, or not part of your application logic
-- The boundary is the single most important visual element — it communicates ownership
+**规则：**
+- 边界内的一切都由你的团队拥有、构建和部署
+- 边界外的一切是人、外部软件系统，或不属于你应用逻辑的东西
+- 边界是最重要的视觉元素——它传达归属
 
-### 2. Containers (inside the boundary)
-The deployable units your team owns and operates.
+### 2. 容器（边界内）
+你的团队拥有并运维的可部署单元。
 
-**Required labels (three lines per card):**
-- **Name**: Actual name of the container
-- **Technology**: `[Container: Python / Google ADK]` or `[Container: Azure Blob Storage]`
-- **Description**: One sentence on its responsibility
+**必需标签（每张卡片三行）：**
+- **名称**：容器的真实名称
+- **技术**：`[Container: Python / Google ADK]` 或 `[Container: Azure Blob Storage]`
+- **描述**：一句话说明其职责
 
-### 3. People (outside the boundary)
-Reappear from C1 for context. Same treatment as C1 — role name, `[Person]`, description.
+### 3. 人（边界外）
+从 C1 沿用，提供上下文。处理方式与 C1 相同——角色名、`[Person]`、描述。
 
-### 4. External Software Systems (outside the boundary)
-Reappear from C1 for context. Same treatment as C1 — opaque boxes. Do NOT show their internal details.
+### 4. 外部软件系统（边界外）
+从 C1 沿用，提供上下文。处理方式与 C1 相同——不透明的方框。**不要**展示其内部细节。
 
-## The Ownership Boundary
+## 归属边界
 
-### What Goes Inside
+### 哪些放在内部
 
-If you **own the data or configuration** in a service, it is a container inside your boundary — even if the infrastructure is managed by a cloud provider.
+如果你在某服务中**拥有数据或配置**，它就是边界内的容器——即使基础设施由云厂商管理。
 
-> Simon Brown: "If you're building a software system that is using Amazon S3 for storing data, it's true that you don't run S3 yourself, but you do have ownership and responsibility for the buckets you are using. Similarly with Amazon RDS, you have complete control over any database schemas that you create. For this reason, treat them as containers."
+> Simon Brown："If you're building a software system that is using Amazon S3 for storing data, it's true that you don't run S3 yourself, but you do have ownership and responsibility for the buckets you are using. Similarly with Amazon RDS, you have complete control over any database schemas that you create. For this reason, treat them as containers."（如果你构建的软件系统使用 Amazon S3 存储数据，你确实不自己运行 S3，但你对所用的 bucket 拥有所有权并负有责任。Amazon RDS 同理，你完全控制自己创建的数据库 schema。因此，应把它们当作容器。）
 
-| Service | Inside or Outside? | Reasoning |
+| 服务 | 内部还是外部？ | 理由 |
 |---|---|---|
-| Your application processes | Inside | You build and deploy them |
-| Data stores you own (Blob Storage, databases) | Inside | You own the data/schemas |
-| Secret stores you own (Key Vault) | Inside | You own the configuration and secrets |
-| Proxy/gateway you deploy (LiteLLM) | Inside | Separately deployed process you manage |
+| 你的应用进程 | 内部 | 由你构建和部署 |
+| 你拥有的数据存储（Blob Storage、数据库） | 内部 | 你拥有数据/schema |
+| 你拥有的机密存储（Key Vault） | 内部 | 你拥有配置和机密 |
+| 你部署的代理/网关（LiteLLM） | 内部 | 由你管理的独立部署进程 |
 
-### What Goes Outside
+### 哪些放在外部
 
-| Service | Inside or Outside? | Reasoning |
+| 服务 | 内部还是外部？ | 理由 |
 |---|---|---|
-| Managed AI services (Azure OpenAI, Vertex AI) | Outside | You consume it, don't own it |
-| External data platforms (MicroStrategy, Databricks) | Outside | Another team owns the data and platform |
-| Third-party APIs | Outside | Independent lifecycle |
+| 托管 AI 服务（Azure OpenAI、Vertex AI） | 外部 | 你使用它，但不拥有它 |
+| 外部数据平台（MicroStrategy、Databricks） | 外部 | 数据和平台归其他团队所有 |
+| 第三方 API | 外部 | 独立的生命周期 |
 
-### What to Omit Entirely
+### 哪些完全省略
 
-| Service | Why Omit |
+| 服务 | 为什么省略 |
 |---|---|
-| Container Registry (ACR, ECR) | Deployment infrastructure — not a runtime participant. Belongs in Deployment diagram only. |
-| Application Insights / monitoring | Observability platform — does not participate in the functional architecture. Omit to reduce clutter, or show as external system if monitoring is architecturally significant. |
-| CI/CD pipelines (GitHub Actions) | Deployment concern, not runtime architecture. |
-| Load balancers, replicas, networking | Deployment details. Container diagram must be deployment-environment-independent. |
+| 容器镜像仓库（ACR、ECR） | 部署基础设施——不参与运行时。只属于部署图。 |
+| Application Insights / 监控 | 可观测性平台——不参与功能架构。省略以减少杂乱；如果监控在架构上重要，则作为外部系统展示。 |
+| CI/CD 流水线（GitHub Actions） | 部署关注点，不是运行时架构。 |
+| 负载均衡器、副本、网络 | 部署细节。容器图必须与部署环境无关。 |
 
-## Relationships (Arrows)
+## 关系（箭头）
 
-### Technology-specific at C2
-Unlike C1 (business-level labels), C2 arrows include **protocol and technology**:
+### C2 要写明技术
+与 C1（业务层面的标签）不同，C2 的箭头包含**协议和技术**：
 
-| Good (C2) | Bad |
+| 好（C2） | 差 |
 |---|---|
 | "Sends inference requests [HTTP/REST]" | "Uses" |
 | "Retrieves secrets [HTTPS, Managed Identity]" | "Connects to" |
 | "Queries BI reports [REST API]" | "Data" |
 | "Forwards to GPT-5.2 [HTTPS, API Key]" | "API calls" |
 
-Format: **verb phrase + [protocol, auth mechanism]**
+格式：**动词短语 + [协议, 认证机制]**
 
-### Unidirectional only
-Same rule as C1. If data flows both ways, pick the primary initiator direction and label accordingly.
+### 仅限单向
+规则与 C1 相同。如果数据双向流动，选择主要发起方的方向，并相应写标签。
 
-### One label per arrow
-Short phrase with protocol. If you need more, the relationship may be doing too much.
+### 每个箭头一个标签
+带协议的短语。如果需要更多内容，说明这个关系可能承担过多。
 
-### Auth mechanism on arrows (not as separate boxes)
-Do NOT draw managed identity, RBAC, or auth as separate containers. They are not running processes. Instead, annotate the auth mechanism on the relationship arrow:
+### 认证机制写在箭头上（不作为独立方框）
+**不要**把托管身份、RBAC 或认证画成独立容器。它们不是运行中的进程。应把认证机制标注在关系箭头上：
 
 ```
 ADK Agent Service --> Key Vault: "Retrieves secrets [HTTPS, Managed Identity]"
 LiteLLM Proxy --> Azure AI Foundry: "Forwards requests [HTTPS, API Key from Key Vault]"
 ```
 
-If the auth pattern is complex (multi-step token exchange), create a separate Dynamic/Sequence diagram rather than cluttering the container diagram.
+如果认证模式复杂（多步 token 交换），创建单独的动态图/时序图，不要让容器图变得杂乱。
 
-## Layout
+## 布局
 
-### Tier-based flow (left to right)
-- **Leftmost**: Users/Actors (outside boundary)
-- **Middle**: Your containers inside the system boundary (presentation → logic → data flow)
-- **Rightmost/bottom**: External systems and data stores
+### 分层流向（从左到右）
+- **最左侧**：用户/参与者（边界外）
+- **中间**：系统边界内的你的容器（表示层 → 逻辑层 → 数据流）
+- **最右侧/底部**：外部系统和数据存储
 
-### Edge crossings are the #1 readability killer
-Helen Purchase's empirical research: reducing edge crossings improves reader accuracy by 30-40%. For a diagram with fewer than 7 containers, **target zero crossings.**
+### 连线交叉是可读性的头号杀手
+Helen Purchase 的实证研究表明：减少连线交叉可使读者的准确率提高 30-40%。对于少于 7 个容器的图，**目标是零交叉。**
 
-### Visual weight and differentiation
-- **Primary containers** (your main application processes): Prominent, full-color treatment
-- **Data stores** (Blob Storage, Key Vault): Same color family but with a different icon or `[Data Store]` label to visually differentiate
-- **External systems**: Visually muted (gray) — they should recede so the reader's eye is drawn to what you control
-- **System boundary**: Subtle light background with dashed border
+### 视觉权重与区分
+- **主要容器**（你的主要应用进程）：突出，全彩处理
+- **数据存储**（Blob Storage、Key Vault）：同一色系，但用不同图标或 `[Data Store]` 标签在视觉上区分
+- **外部系统**：视觉上弱化（灰色）——应当后退，让读者的视线落在你掌控的部分
+- **系统边界**：淡淡的浅色背景配虚线边框
 
-### Deployment-agnostic
-Simon Brown (Aug 2025): "The container diagram should show a deployment environment independent view of the applications and data stores inside a software system boundary."
+### 与部署无关
+Simon Brown（2025 年 8 月）："The container diagram should show a deployment environment independent view of the applications and data stores inside a software system boundary."（容器图应展示软件系统边界内应用和数据存储的、与部署环境无关的视图。）
 
-Do NOT show:
-- Azure Container Apps, Kubernetes, EC2
-- Replicas, scaling, failover
-- Subnets, VNets, networking
-- Load balancers, traffic managers
+**不要**展示：
+- Azure Container Apps、Kubernetes、EC2
+- 副本、扩缩容、故障转移
+- 子网、VNet、网络
+- 负载均衡器、流量管理器
 
-## Density
+## 密度
 
-### Hard limits
-- **Maximum 8 containers per diagram**
-- If more, split by concern: "C2a — Compute & Data Flow", "C2b — Security & Identity"
-- Each split should be self-contained with its own legend and system boundary
+### 硬性上限
+- **每张图最多 8 个容器**
+- 如果更多，按关注点拆分："C2a — Compute & Data Flow"、"C2b — Security & Identity"
+- 每张拆分后的图都应自成一体，有自己的图例和系统边界
 
-### When to omit
-If a service doesn't participate in the functional architecture (monitoring, deployment tooling, CI/CD), omit it to reduce visual noise. Less is more.
+### 何时省略
+如果某服务不参与功能架构（监控、部署工具、CI/CD），省略它以减少视觉噪声。少即是多。
 
-## Required Metadata
+## 必需的元信息
 
-1. **Title**: "Container diagram for [System Name]"
-2. **Legend**: Explain card styles, colors, and line types — even if notation seems obvious
+1. **标题**："Container diagram for [System Name]"
+2. **图例**：解释卡片样式、颜色和线型——即使标记看起来很明显
 
-## Anti-Patterns Checklist
+## 反模式检查清单
 
-| Anti-Pattern | What To Do Instead |
+| 反模式 | 应改为 |
 |---|---|
-| Deployment details on the diagram (K8s, ACA, load balancers) | Remove — use a separate Deployment diagram |
-| Showing internals of external systems | Treat external systems as opaque boxes |
-| Container cards with no technology label | Add `[Container: Technology]` to every card |
-| Arrows with no protocol | Add `[HTTP/REST]`, `[gRPC]`, `[AMQP]`, etc. |
-| Arrows labeled "Uses" | Verb phrase + protocol |
-| Managed identity / RBAC as a separate box | Annotate on relationship arrows instead |
-| Container Registry on the diagram | Omit — deployment infrastructure |
-| Application Insights on the diagram | Omit or show as external system — observability, not functional |
-| Shared libraries as containers | Remove — they're components within a container |
-| Mixing C3 details (class names, endpoints) | Remove — belongs at C3 level |
-| No legend | Add one |
-| Edge crossings | Rearrange layout — zero crossings is the target |
-| Bidirectional arrows | Unidirectional + descriptive label |
+| 图上有部署细节（K8s、ACA、负载均衡器） | 移除——使用单独的部署图 |
+| 展示外部系统的内部结构 | 把外部系统当作不透明的方框 |
+| 容器卡片没有技术标签 | 给每张卡片加上 `[Container: Technology]` |
+| 箭头没有协议 | 添加 `[HTTP/REST]`、`[gRPC]`、`[AMQP]` 等 |
+| 箭头标为 "Uses" | 动词短语 + 协议 |
+| 托管身份 / RBAC 作为独立方框 | 改为标注在关系箭头上 |
+| 图上有容器镜像仓库 | 省略——部署基础设施 |
+| 图上有 Application Insights | 省略，或作为外部系统展示——属于可观测性，不属于功能 |
+| 共享库作为容器 | 移除——它们是容器内的组件 |
+| 混入 C3 细节（类名、端点） | 移除——属于 C3 层级 |
+| 没有图例 | 添加图例 |
+| 连线交叉 | 重新排布布局——目标是零交叉 |
+| 双向箭头 | 单向 + 描述性标签 |
 
-## Proxy/Gateway Pattern
+## 代理/网关模式
 
-When a proxy or gateway container sits between your application and an external service:
+当代理或网关容器位于你的应用与外部服务之间时：
 
-1. Model it as a **Container inside your boundary** — it is a separately deployed process you manage
-2. Show the inbound arrow: `App → Proxy: "Sends requests [HTTP/REST]"`
-3. Show the outbound arrow: `Proxy → External: "Forwards to endpoint [HTTPS, API Key]"`
-4. Do NOT collapse the proxy into the application just because it "only routes" — if it's separately deployed, it's architecturally significant
+1. 把它建模为**边界内的容器**——它是由你管理的独立部署进程
+2. 展示入向箭头：`App → Proxy: "Sends requests [HTTP/REST]"`
+3. 展示出向箭头：`Proxy → External: "Forwards to endpoint [HTTPS, API Key]"`
+4. **不要**因为代理“只做路由”就把它并入应用——如果它独立部署，它在架构上就是重要的
 
-## Executive / Input-Process-Output (IPO) Layout Variant
+## 高管版 / 输入-处理-输出（IPO）布局变体
 
-A **layout variant of C2** for an executive audience — not a new diagram type. It
-reads the same container diagram as a single-page **Inputs → Core → Outputs**
-(IPO / functional-block) story: what feeds the system, what it does, and what it
-produces, left to right. Prior art: the classic **Input-Process-Output** model,
-**functional block diagrams**, and **IDEF0** (inputs enter from the left, outputs
-leave to the right). It trades some C4 completeness for a clean one-slide read for
-sponsors and delivery leadership, while still obeying C2's ownership boundary,
-card grammar, and arrow rules.
+这是面向高管受众的 **C2 布局变体**——不是新的图类型。它把同一张容器图读作单页的
+**Inputs → Core → Outputs**（IPO / 功能框图）故事：从左到右依次是什么输入系统、系统
+做什么、产出什么。已有先例：经典的**输入-处理-输出（Input-Process-Output）**模型、
+**功能框图（functional block diagrams）**，以及 **IDEF0**（输入从左侧进入，输出从
+右侧离开）。它牺牲部分 C4 完整性，换来让发起人和交付负责人一页就能读懂的效果，同时
+仍遵守 C2 的归属边界、卡片语法和箭头规则。
 
-### What changes vs. a standard C2 (and what does not)
+### 与标准 C2 相比，哪些变、哪些不变
 
-- **Fixed three-zone layout**: `Inputs / Sources` (left) → `Core` (center, your
-  system boundary) → `Outputs / Consumers` (right). The Core zone is widest and
-  is the protagonist; the outer zones are visually subordinate.
-- **Ownership is conveyed by ZONE, not by card style.** Keep the **same white
-  product cards** everywhere (name + `[Technology]` + one-line description).
-  Do **not** introduce muted/grey/pink card fills or cylinder-only data-store
-  shapes to signal "external" or "store" — that fights the house style. The
-  Core-zone background (light blue) and boundary already communicate what you own;
-  a card's zone tells the reader whose it is. (Data stores may still carry a
-  `[Data Store]` label per C2's differentiation rule, but as the same card, not a
-  different shape.)
-- **Everything else is standard C2**: the ownership boundary decision, three-line
-  cards, verb-led unidirectional arrows with `[protocol, auth]`, deployment-
-  agnostic content, zero edge crossings, legend, and title all still apply.
+- **固定的三区布局**：`Inputs / Sources`（左）→ `Core`（中，你的系统边界）→
+  `Outputs / Consumers`（右）。Core 区最宽，是主角；两侧区域在视觉上从属。
+- **归属由区域（ZONE）传达，而不是卡片样式。** 各处都使用**相同的白色产品卡片**
+  （名称 + `[Technology]` + 一行描述）。**不要**引入弱化/灰色/粉色的卡片填充，或只用于
+  数据存储的圆柱形状来表示“外部”或“存储”——这与本风格相冲突。Core 区的背景（浅蓝）
+  和边界已经说明你拥有什么；卡片所在的区域告诉读者它归谁。（按 C2 的区分规则，数据
+  存储仍可带 `[Data Store]` 标签，但使用相同的卡片，不用不同形状。）
+- **其余一切都是标准 C2**：归属边界判定、三行卡片、以动词开头且带 `[protocol, auth]`
+  的单向箭头、与部署无关的内容、零连线交叉、图例和标题仍全部适用。
 
-### Collapse internal rosters (the density move)
+### 折叠内部成员清单（控制密度的手法）
 
-An exec overview cannot show a full internal roster and stay readable. Use the
-shared **Collapsed-subsystem card** primitive: represent an internal layer (e.g.
-an agent tier, a worker pool, a set of microservices) as **one card with a
-cardinality hint** — `Agent Layer [N specialist agents]` — sitting in the Core
-zone. A sibling **C3 roster/component diagram** explodes it. This is the primary
-technique that keeps the overview under its density ceiling. Never draw the full
-roster here.
+高管总览图无法既展示完整的内部成员清单，又保持可读。使用共享的**折叠子系统卡片
+（Collapsed-subsystem card）**原语：把一个内部层（例如 agent 层、worker 池、一组微
+服务）表示为**一张带数量提示的卡片**——`Agent Layer [N specialist agents]`——放在 Core
+区。由同级的 **C3 成员清单/组件图**展开它。这是让总览图不超出密度上限的主要技法。
+绝不在这里画出完整清单。
 
-### Scope / posture note
+### 范围 / 态势说明
 
-State the overview's thesis with the shared **Scope / posture callout** primitive
-(yellow `#FFF9C4` annotation box, one declarative line, bottom-center or a
-corner). It captures the one caveat an executive most needs — the current posture
-or scope boundary — in a single sentence. One per view, two max.
+用共享的**范围 / 态势标注（Scope / posture callout）**原语（黄色 `#FFF9C4` 标注框，一行
+陈述句，底部居中或某个角落）说明总览图的主旨。它用一句话概括高管最需要知道的那条
+保留性说明——当前态势或范围边界。每个视图一个，最多两个。
 
-### When to use this variant vs. C1 vs. Data Flow
+### 何时使用本变体，何时用 C1 或 Data Flow
 
-| Reader's question | Use |
+| 读者的问题 | 使用 |
 |---|---|
-| "What is this system, who uses it, what does it depend on?" — the core can stay a **black box** | **C1** |
-| "What are the deployable units and technologies, arranged as a one-slide inputs→core→outputs story for stakeholders?" — **technology / deployable units matter** | **C2 — this IPO variant** |
-| "What are the deployable units and how do they talk?" — pure architect/dev audience | **Standard C2** |
-| "How does data move through its lifecycle?" — the main question is **data movement/lifecycle**, not structure | **Data Flow** |
+| “这个系统是什么，谁使用它，它依赖什么？”——核心可以保持为**黑盒** | **C1** |
+| “有哪些可部署单元和技术，以一页 inputs→core→outputs 故事的形式呈现给利益相关者？”——**技术 / 可部署单元很重要** | **C2 — 本 IPO 变体** |
+| “有哪些可部署单元，它们如何通信？”——纯架构师/开发者受众 | **标准 C2** |
+| “数据如何走完其生命周期？”——主要问题是**数据流动/生命周期**，而不是结构 | **Data Flow** |
 
-### Density (exec overview)
+### 密度（高管总览）
 
-- **Recommended ~8–12 elements**; **hard ceiling 16** (tighter than standard C2's
-  container-only cap, because zones, sources, and consumers all count here).
-- Rough zone budget: 3–5 source cards · 3–5 Core containers + data stores · 2–4
-  consumer cards · exactly 3 zones · 1 posture callout.
-- If you're over, **collapse** (roster → one card) before you **split**. If you
-  must split, keep zones intact and divide the Core by concern.
+- **推荐约 8–12 个元素**；**硬性上限 16**（比标准 C2 只计容器的上限更严，因为区域、
+  来源和消费方在这里都计入）。
+- 大致的分区预算：3–5 张来源卡片 · 3–5 个 Core 容器 + 数据存储 · 2–4 张消费方卡片 ·
+  恰好 3 个区域 · 1 个态势标注。
+- 如果超限，先**折叠**（成员清单 → 一张卡片），再考虑**拆分**。如果必须拆分，保持
+  各区域完整，按关注点划分 Core。
 
-### ASCII skeleton (IPO layout)
+### ASCII 骨架（IPO 布局）
 
 ```
 +--------------+   +---------------------------+   +--------------+
@@ -275,27 +265,26 @@ or scope boundary — in a single sentence. One per view, two max.
      [ Scope/posture: one declarative line about current posture ]
 ```
 
-Sources feed **only** the Core; the Core feeds **only** Consumers — zero
-crossings. Every card keeps name + `[Technology]`; every arrow keeps verb +
-`[protocol, auth]`, exactly as standard C2.
+来源**只**流入 Core；Core **只**流向消费方——零交叉。每张卡片保留名称 +
+`[Technology]`；每个箭头保留动词 + `[protocol, auth]`，与标准 C2 完全一致。
 
-## What Separates Mediocre from Excellent
+## 平庸与优秀的差别
 
-### Mediocre C2
-- Container cards with name only (no technology, no description)
-- Arrows labeled "Uses" with no protocol
-- Deployment details mixed in (Kubernetes, load balancers, subnets)
-- Monitoring and CI/CD tools shown as containers
-- No system boundary or unclear boundary
-- No legend
-- Edge crossings everywhere
+### 平庸的 C2
+- 容器卡片只有名称（无技术、无描述）
+- 箭头标为 "Uses"，没有协议
+- 混入部署细节（Kubernetes、负载均衡器、子网）
+- 监控和 CI/CD 工具被展示为容器
+- 没有系统边界，或边界不清
+- 没有图例
+- 到处是连线交叉
 
-### Excellent C2
-- **Every container card**: name + technology + description — three lines
-- **Every arrow**: verb phrase + protocol + auth mechanism where relevant
-- **Clean ownership boundary**: what you own is inside, what you consume is outside
-- **Deployment-agnostic**: no infrastructure details
-- **Visually differentiated**: primary containers prominent, data stores distinct, externals muted
-- **Zero edge crossings**
-- **Omits non-functional services**: monitoring, deployment tooling left off to reduce noise
-- **Stand-alone test passes**: understandable without explanation
+### 优秀的 C2
+- **每张容器卡片**：名称 + 技术 + 描述——三行
+- **每个箭头**：动词短语 + 协议 + 相关处的认证机制
+- **干净的归属边界**：你拥有的在内，你使用的在外
+- **与部署无关**：没有基础设施细节
+- **视觉上有区分**：主要容器突出，数据存储有别，外部系统弱化
+- **零连线交叉**
+- **省略非功能性服务**：略去监控、部署工具以减少噪声
+- **通过独立可读测试**：无需解释即可理解

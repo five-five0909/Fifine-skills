@@ -1,6 +1,6 @@
-# Typography & Font Specifications
+# 字体与排版规范
 
-> **BASELINE — COPY VERBATIM:** The code block below must be copied into every generated script BEFORE any plotting code. It is the first thing that executes. Do not modify, do not omit lines, do not "write something similar".
+> **BASELINE — COPY VERBATIM（基线，逐字复制）：** 必须把下面的代码块复制到每个生成的脚本中，放在任何绘图代码之前。它最先执行。不要修改，不要遗漏行，也不要“写个类似的”。
 
 ```python
 # Academic Figure Skill Typography Baseline — COPY VERBATIM, place at TOP of script
@@ -44,15 +44,15 @@ theme_cns <- theme_bw(base_size = 8, base_family = "Arial") +
 
 ---
 
-## Font Family
+## 字体族
 
-Always sans-serif. **Preferred:** Arial, Helvetica. **Fallback:** Liberation Sans.
+始终使用无衬线字体。**首选：** Arial、Helvetica。**回退：** Liberation Sans。
 
-## Font Size Floor
+## 字号下限
 
-No text element below 5 pt at final print dimensions. Axis ticks: 5-6 pt. Labels: 6-7 pt. Panel labels: 8-9 pt bold.
+在最终印刷尺寸下，任何文本元素都不得小于 5 pt。坐标轴刻度：5-6 pt。标签：6-7 pt。Panel 标签：8-9 pt 加粗。
 
-## R ggplot2 Setup
+## R ggplot2 设置
 
 ```r
 library(ggplot2)
@@ -67,7 +67,7 @@ theme_cns <- theme_bw(base_size = 7, base_family = "Arial") +
   )
 ```
 
-## R ComplexHeatmap Setup
+## R ComplexHeatmap 设置
 
 ```r
 library(ComplexHeatmap)
@@ -81,10 +81,10 @@ ht_opt(
 )
 ```
 
-## Cross-platform Font Notes
+## 跨平台字体说明
 
-- Windows: Arial is installed by default
-- macOS: Helvetica is installed by default; Arial is also available
-- Linux: Neither Arial nor Helvetica is guaranteed. Use `Liberation Sans` or install `fonts-liberation` / `msttcorefonts`
-- For R on Linux: use `showtext` package to register and embed fonts; export with `cairo_pdf()` device
-- Always embed fonts in PDF output: `pdf.fonttype: 42` (matplotlib), `cairo_pdf()` (R)
+- Windows：默认安装 Arial
+- macOS：默认安装 Helvetica，也可使用 Arial
+- Linux：不保证有 Arial 或 Helvetica。使用 `Liberation Sans`，或安装 `fonts-liberation` / `msttcorefonts`
+- Linux 上的 R：用 `showtext` 包注册并嵌入字体；用 `cairo_pdf()` 设备导出
+- PDF 输出始终嵌入字体：`pdf.fonttype: 42`（matplotlib）、`cairo_pdf()`（R）

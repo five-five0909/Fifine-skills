@@ -1,20 +1,20 @@
-# Heatmap Assets
+# 热图资产
 
-Place production heatmap scripts and their 300dpi PNG previews here.
+在此放置热图的生产脚本及其 300dpi PNG 预览图。
 
-## Expected Variants
+## 预期变体
 
-- `expression_clustered.R` — Expression heatmap with row/column dendrograms (ComplexHeatmap)
-- `correlation_lower.py` / `.R` — Correlation matrix with lower-triangle mask
-- `multi_annotation.R` — Multi-annotation heatmap (pathway, p-value, condition bars)
-- `split_heatmap.R` — Heatmap with row_split and column_split
-- `snp_effects.R` — SNP effect matrix with diverging scale
+- `expression_clustered.R` — 带行/列树状图的表达热图（ComplexHeatmap）
+- `correlation_lower.py` / `.R` — 带下三角掩码的相关矩阵
+- `multi_annotation.R` — 多注释热图（通路、p 值、条件注释条）
+- `split_heatmap.R` — 使用 row_split 和 column_split 的热图
+- `snp_effects.R` — 使用发散色阶的 SNP 效应矩阵
 
-## Pattern-Level Parameters to Preserve
+## 需要保留的模式级参数
 
-- dendrogram width (6-8mm) and linewidth (0.5pt)
-- colorRamp2 breakpoints and color values
-- row/column name fontsize (5-6pt) and max visible labels (~50)
-- annotation bar width (2-3mm per bar)
-- legend merging (merge_legend = TRUE)
-- split gap width (2mm)
+- 树状图宽度（6-8mm）和线宽（0.5pt）
+- colorRamp2 断点和颜色值
+- 行/列名字号（5-6pt）和可见标签上限（约 50）
+- 注释条宽度（每条 2-3mm）
+- 图例合并（merge_legend = TRUE）
+- 分割间隙宽度（2mm）

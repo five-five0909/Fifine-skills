@@ -1,181 +1,177 @@
-# Roadmap / Milestone Timeline Diagram Reference
+# 路线图 / 里程碑时间线图参考
 
-> Deep reference for Roadmap and Milestone-Timeline diagrams (delivery journeys,
-> maturity paths, rollout plans, adoption programs). Supplements
-> `diagram-types.md` and assumes the shared rules in `references/best-practices.md`.
+> 路线图（Roadmap）和里程碑时间线（Milestone-Timeline）图的深度参考，适用于交付历程、
+> 成熟度路径、推广计划、采用计划。本文补充 `diagram-types.md`，并以
+> `references/best-practices.md` 中的共享规则为前提。
 >
-> **Sources**: SAFe roadmaps (framework.scaledagile.com/roadmap/), Atlassian
-> product-roadmap conventions, Now/Next/Later roadmaps, Mermaid `timeline` and
-> `gantt` (milestone-view) syntax.
+> **来源**：SAFe roadmaps（framework.scaledagile.com/roadmap/）、Atlassian
+> 产品路线图惯例、Now/Next/Later 路线图、Mermaid `timeline` 和
+> `gantt`（里程碑视图）语法。
 
-## What is a Roadmap Diagram?
+## 什么是路线图？
 
-A roadmap shows **a sequence of phases advancing toward a target state over
-time** — each phase moves the work closer to the destination, marked by the
-milestones that gate progress between them. It answers: "What is the journey from
-where we are to where we're going, and in what order?"
+路线图展示**随时间朝目标状态推进的一系列阶段**：每个阶段都让工作更接近终点，
+阶段之间由把关进度的里程碑标出。它回答的问题是：“从现在的位置到要去的地方，
+这段历程是什么，按什么顺序走？”
 
-- **Scope**: One delivery / adoption / maturity journey, start to target state
-- **Primary shape**: Horizontal phase bands (left = now, right = target) with milestone markers
-- **Audience**: Executives, steering committees, delivery leads, sponsors funding the work
-- **Key insight**: Time runs left-to-right and one-directional — a roadmap has a
-  beginning and a destination, and it never returns to start.
+- **范围**：一段交付 / 采用 / 成熟度历程，从起点到目标状态
+- **主要形状**：带里程碑标记的水平阶段带（左 = 现在，右 = 目标）
+- **受众**：高管、指导委员会、交付负责人、出资的发起人
+- **关键点**：时间从左到右单向流动。路线图有起点和终点，绝不回到起点。
 
-## When to Use
+## 何时使用
 
-- **Delivery journeys**: Pilot → scale → productionize → replicate
-- **Maturity / capability paths**: Read-only → assisted → selective automation → full automation
-- **Rollout waves**: Group A → Group B → Group C, expanding reach each wave
-- **Adoption programs**: Proof of value → limited GA → broad GA
-- **Any plan whose value is the SEQUENCE and the GATES between stages**
+- **交付历程**：试点 → 扩展 → 生产化 → 复制
+- **成熟度 / 能力路径**：只读 → 辅助 → 选择性自动化 → 全面自动化
+- **推广波次**：A 组 → B 组 → C 组，每一波扩大覆盖范围
+- **采用计划**：价值验证 → 有限 GA → 广泛 GA
+- **任何价值在于阶段之间的“顺序”和“关卡”的计划**
 
-**Do NOT use for** detailed task schedules or dependency-heavy Gantt charts — a
-roadmap is a phase-level summary, not a work breakdown or a critical-path plan.
-Related types:
+**不要用于**详细的任务排期或依赖关系密集的甘特图。路线图是阶段级摘要，
+不是工作分解，也不是关键路径计划。相关类型：
 
-- Repeating operational process → `cyclical-loop.md` (the opposite shape: a ring
-  that returns to start, not a line to a destination).
-- Two-state before/after → `comparison.md` (which points here when a change spans
-  more than three phases).
-- Question-driven selection → `decision-tree.md`.
+- 重复运行的流程 → `cyclical-loop.md`（形状正好相反：是回到起点的环，
+  不是通向终点的线）。
+- 两种状态的前后对比 → `comparison.md`（当变化跨越三个以上阶段时，
+  该文件会指回这里）。
+- 以问题驱动的选择 → `decision-tree.md`。
 
-## Core Elements
+## 核心元素
 
-| Element | Shape | Description |
+| 元素 | 形状 | 说明 |
 |---------|-------|-------------|
-| **Phase band** | Wide rounded rectangle / horizontal zone | One stage of the journey — carries a name, one progress signal, and 2–4 key activities |
-| **Milestone marker** | Small diamond or `Material: Flag` | A dated, verifiable event gating entry to the next phase — the **Milestone marker** primitive (see `styles/google-cloud.md`) |
-| **Time axis** | Horizontal ruler or implicit left-to-right ordering | Left = now, right = target. Absolute dates (if committed) or relative labels (Q1/Q2, Phase 1/2/3) |
-| **Swimlane** (optional) | Horizontal track spanning all phases | A workstream tracked across phases (e.g., "Compliance", "Automation") |
-| **Progress signal** | Figure or badge inside a phase | One concrete indicator of advancement in that phase — a status badge, a scope figure, or a capability turned ON |
-| **Current-position marker** | Vertical accent line + pin | The present point on the timeline — the **Current-position ("you are here") marker** primitive |
-| **Scope callout** | Yellow annotation box | Scope, posture, or caveat — the **Scope / posture callout** primitive |
+| **阶段带** | 宽圆角矩形 / 水平区域 | 历程中的一个阶段，包含名称、一个进展信号和 2–4 项关键活动 |
+| **里程碑标记** | 小菱形或 `Material: Flag` | 有日期、可验证的事件，把守进入下一阶段的关口，即**里程碑标记（Milestone marker）**原语（见 `styles/google-cloud.md`） |
+| **时间轴** | 水平标尺，或隐含的从左到右顺序 | 左 = 现在，右 = 目标。使用绝对日期（如已承诺）或相对标签（Q1/Q2、Phase 1/2/3） |
+| **泳道**（可选） | 横跨所有阶段的水平轨道 | 跨阶段跟踪的工作流（例如 "Compliance"、"Automation"） |
+| **进展信号** | 阶段内的数字或徽章 | 该阶段推进情况的一个具体指标：状态徽章、范围数字，或已启用（ON）的能力 |
+| **当前位置标记** | 垂直强调线 + 图钉 | 时间线上的当前时点，即**当前位置（Current-position，"you are here"）标记**原语 |
+| **范围标注** | 黄色注释框 | 范围、态势或保留性说明，即**范围 / 态势标注（Scope / posture callout）**原语 |
 
-Status colors, status badges, milestone markers, and the current-position marker
-are **shared primitives** — use them as defined in `styles/google-cloud.md` →
-Shared Visual Primitives; do not re-specify their colors or shapes here.
+状态颜色、状态徽章、里程碑标记和当前位置标记都是**共享原语**，按
+`styles/google-cloud.md` → 共享视觉原语（Shared Visual Primitives）中的定义使用；
+不要在这里重新规定它们的颜色或形状。
 
-## Composition Rules
+## 构图规则
 
-### Phase Design
-- **Phase name** as the band header (bold), with journey-stage semantics —
-  "Pilot", "Scale", "Automate", "Replicate" (not "Phase 1/2/3" alone).
-- **One concrete progress signal per phase** — a scope figure, a status badge, or
-  a capability that turns ON. This is what makes a roadmap concrete rather than a
-  list of labels. Keep the signal comparable across phases where it is a figure.
-- **2–4 key activities** per phase, no more — the phase is a summary.
-- Phases read strictly **left-to-right** and each must **advance toward the target
-  state** — never a reset. Cumulative growth (Phase N contains everything from
-  Phase N-1 plus more) applies **only when the journey itself is a rollout or
-  maturity path**; a plain delivery sequence advances without necessarily
-  accumulating volume.
+### 阶段设计
+- 用**阶段名称**作为阶段带标题（粗体），名称要体现历程阶段的语义，例如
+  "Pilot"、"Scale"、"Automate"、"Replicate"（不要只写 "Phase 1/2/3"）。
+- **每个阶段一个具体的进展信号**：范围数字、状态徽章，或变为启用（ON）的能力。
+  正是它让路线图具体起来，而不只是一串标签。如果信号是数字，
+  各阶段之间要保持可比。
+- 每个阶段 **2–4 项关键活动**，不能更多；阶段是摘要。
+- 各阶段严格按**从左到右**阅读，并且每个阶段都必须**朝目标状态推进**，
+  绝不重置。累积式增长（Phase N 包含 Phase N-1 的全部内容并有所增加）
+  **仅在历程本身是推广或成熟度路径时**适用；普通的交付序列会推进，
+  但不一定累积规模。
 
-### Milestones
-- Place milestone markers **on the boundary between phases** (the gate), or at a
-  dated point inside a phase.
-- Every milestone is **verifiable and named** — "Pilot exit: validated on initial
-  cohort", not "Milestone 1".
-- **1 milestone per phase boundary; usually 2–6 total.** A gating milestone states
-  its **exit criteria** — what "done" means to enter the next phase.
+### 里程碑
+- 把里程碑标记放在**阶段之间的边界上**（关口），或放在阶段内某个
+  有日期的时点上。
+- 每个里程碑都要**可验证且有名称**：写 "Pilot exit: validated on initial
+  cohort"，不要写 "Milestone 1"。
+- **每个阶段边界 1 个里程碑，总数通常为 2–6 个。**把关的里程碑要写明
+  **退出标准**，即进入下一阶段时“完成”的含义。
 
-### Swimlanes (optional — use only for 2–4 genuinely parallel tracks)
-- Each lane spans **all phases** left-to-right; the lane label sits on the far left.
-- Use lanes when distinct workstreams advance at different rates (e.g., one lane
-  ships early while another lights up only in a later phase).
-- Do NOT use lanes just to fit more boxes — a single journey (one lane) is the
-  common case.
+### 泳道（可选，仅用于 2–4 条真正并行的轨道）
+- 每条泳道从左到右横跨**所有阶段**；泳道标签放在最左侧。
+- 当不同工作流以不同速度推进时使用泳道（例如一条泳道较早交付，
+  另一条到后面的阶段才启动）。
+- 不要只为了多塞几个方框而使用泳道；单一历程（一条泳道）才是
+  常见情况。
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 推荐值 | 硬上限 |
 |--------|-------------|--------------|
-| Phases | 3–5 | 6 |
-| Swimlanes | 1 (single journey) or 2–3 | 4 |
-| Milestones total | 2–6 | 8 |
-| Key activities per phase | 2–4 | 5 |
-| Progress signals per phase | 1 | 2 |
-| Annotation callouts | 3–5 | 7 |
-| Text per activity line | 4–10 words | 15 words |
+| 阶段 | 3–5 | 6 |
+| 泳道 | 1（单一历程）或 2–3 | 4 |
+| 里程碑总数 | 2–6 | 8 |
+| 每阶段关键活动 | 2–4 | 5 |
+| 每阶段进展信号 | 1 | 2 |
+| 注释标注 | 3–5 | 7 |
+| 每行活动的文字 | 4–10 个词 | 15 个词 |
 
-If you exceed 6 phases, group into **epochs** (Near / Mid / Long term) as linked
-sub-roadmaps, or drop to a Now/Next/Later banding.
+如果超过 6 个阶段，按**时期**（近期 / 中期 / 远期）分组为相互链接的子路线图，
+或改用 Now/Next/Later 分带。
 
-## Layout
+## 布局
 
-Left-to-right phase columns/bands, with optional horizontal swimlanes crossing
-every phase. Current phase emphasized; target phase visually distinct.
+从左到右排列的阶段列/带，可选用横穿每个阶段的水平泳道。
+强调当前阶段；目标阶段在视觉上要有区分。
 
 ```
  PROJECT — Roadmap: <Journey Name>                        [ ▲ you are here ]
  ┌──────────┬──────────────┬──────────────┬──────────────┐
- │  PILOT   │    SCALE     │   AUTOMATE   │   REPLICATE   │   ← phase bands
+ │  PILOT   │    SCALE     │   AUTOMATE   │   REPLICATE   │   ← 阶段带
  │ (current)│              │              │  (target)     │
  │ signal   │ signal       │ signal       │ signal        │
  │ • act 1  │ • act 1      │ • act 1      │ • act 1       │
  │ • act 2  │ • act 2      │ • act 2      │ • act 2       │
  └────◆─────┴──────◆───────┴──────◆───────┴──────◆────────┘
-      gate         gate           gate           gate       ← milestones on boundaries
+      gate         gate           gate           gate       ← 位于边界上的里程碑
  ── time ───────────────────────────────────────────────►
-      (optional swimlanes span all phases below:)
+      （可选泳道，横跨下方所有阶段：）
  Compliance │····│··········│··············│···············│
  Automation │    │          │██████████████│███████████████│
                                                      [ Scope callout ]
 ```
 
-- **Direction**: strictly left-to-right. Time never flows right-to-left and never
-  loops. If the plan repeats, it is a cycle (`cyclical-loop.md`), not a roadmap.
-- **Phase bands** are the dominant element — full-width horizontal, generous
-  height, ≥40px whitespace between bands and around markers.
-- **Time axis**: optional thin ruler along top or bottom with phase boundaries
-  marked. Use absolute dates only if committed; otherwise relative labels, and
-  flag uncommitted dates "illustrative — TBD" (best-practices §4).
-- **Emphasis**: current phase in saturated blue (`#E8F0FE`); future phases in
-  lighter tints/grey; target/end-state phase can carry a distinct green accent
-  (`#E6F4EA`) to read as the destination. Never rely on color alone — pair with a
-  label (best-practices §5).
-- Align milestone markers to a common baseline; keep every label legible even for
-  a short phase.
+- **方向**：严格从左到右。时间绝不从右向左流动，也绝不循环。如果计划会重复，
+  那它是循环（`cyclical-loop.md`），不是路线图。
+- **阶段带**是主导元素：水平方向占满全宽，高度充裕，带与带之间以及标记周围
+  留出 ≥40px 的空白。
+- **时间轴**：可选，在顶部或底部放一条标出阶段边界的细标尺。只有已承诺时才用
+  绝对日期；否则使用相对标签，并把未承诺的日期标为
+  "illustrative — TBD"（best-practices §4）。
+- **强调**：当前阶段用饱和蓝（`#E8F0FE`）；未来阶段用更浅的色调/灰色；
+  目标/最终状态阶段可以用醒目的绿色强调（`#E6F4EA`），
+  让它读起来就是终点。绝不只依赖颜色，要配上
+  标签（best-practices §5）。
+- 里程碑标记对齐到同一条基线；即使阶段很短，也要保证每个标签
+  清晰可读。
 
-## Naming Conventions
+## 命名约定
 
-- **Phase names**: short noun/verb, journey-stage semantics — pair any number with
-  a name ("Phase 2 — Scale", not "Phase 2").
-- **Milestones**: dated, verifiable, outcome-worded — "Scale exit: broad-GA
-  readiness signed off".
-- **Progress signals**: concrete and comparable — a scope figure ("initial cohort
-  → all groups"), a status badge, or a capability ("selective auto-writes ON").
-- **Roles, never named individuals** on any lane or callout (best-practices §3).
+- **阶段名称**：简短的名词/动词，体现历程阶段的语义；数字要与名称搭配
+  （写 "Phase 2 — Scale"，不要只写 "Phase 2"）。
+- **里程碑**：有日期、可验证、以结果表述，例如 "Scale exit: broad-GA
+  readiness signed off"。
+- **进展信号**：具体且可比，可以是范围数字（"initial cohort
+  → all groups"）、状态徽章，或能力（"selective auto-writes ON"）。
+- 任何泳道或标注上都**写角色，绝不写具体人名**（best-practices §3）。
 
-## Title Format
+## 标题格式
 
 `PROJECT — Roadmap: [Journey Name]`
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正方法 |
 |-------------|-----|
-| Roadmap drawn as a cycle | Roadmaps are linear with a destination — left-to-right bands, not a ring (`cyclical-loop.md`) |
-| Used as a task schedule / dependency Gantt | Keep it phase-level; move task/dependency detail to a real Gantt |
-| Phases that don't advance | Every phase must move toward the target; show the progress signal |
-| "Phase 1/2/3" with no names | Name each phase by its journey stage; numbers alone say nothing |
-| No progress signal | Add one concrete signal per phase — a figure, badge, or capability |
-| Milestones with no exit criteria | Each gating milestone states what "done" means to enter the next phase |
-| Committed-looking dates that aren't | Mark uncommitted dates "illustrative — TBD"; never imply false precision |
-| >6 phases in one view | Group into epochs (Near/Mid/Long) or split into linked sub-roadmaps |
-| Swimlanes used to cram boxes | Use lanes only for genuinely parallel workstreams; default is one journey |
-| Reinventing badges/markers/colors | Reuse the shared primitives from `styles/google-cloud.md`; keep the status palette |
-| Missing legend | Include a legend for phase states, milestone states, and badge meanings |
+| 把路线图画成循环 | 路线图是有终点的线性图：用从左到右的阶段带，不用环（`cyclical-loop.md`） |
+| 当作任务排期 / 依赖甘特图使用 | 保持在阶段级；把任务/依赖细节移到真正的甘特图 |
+| 阶段没有推进 | 每个阶段都必须朝目标前进；展示进展信号 |
+| 只有 "Phase 1/2/3" 而没有名称 | 按历程阶段为每个阶段命名；只有数字说明不了任何问题 |
+| 没有进展信号 | 每个阶段加一个具体信号：数字、徽章或能力 |
+| 里程碑没有退出标准 | 每个把关的里程碑都要写明进入下一阶段时“完成”的含义 |
+| 日期看似已承诺，实际并未承诺 | 把未承诺的日期标为 "illustrative — TBD"；绝不暗示虚假的精确度 |
+| 一个视图中超过 6 个阶段 | 按时期（近/中/远期）分组，或拆成相互链接的子路线图 |
+| 用泳道硬塞方框 | 只对真正并行的工作流使用泳道；默认是一条历程 |
+| 重新发明徽章/标记/颜色 | 复用 `styles/google-cloud.md` 中的共享原语；保持状态配色 |
+| 缺少图例 | 加入说明阶段状态、里程碑状态和徽章含义的图例 |
 
-## Checklist
+## 检查清单
 
-- [ ] **Single journey** — one start, one destination, strictly left-to-right
-- [ ] **3–5 phases**, each with a name (not just a number)
-- [ ] **One concrete progress signal** per phase, advancing toward the target
-- [ ] **2–4 key activities** per phase, no work-breakdown clutter
-- [ ] **2–6 milestones**, 1 per phase boundary, each with exit criteria
-- [ ] **Current position marked** ("you are here") using the shared primitive
-- [ ] **Uncommitted dates/scope** flagged "illustrative — TBD"
-- [ ] **Emphasis** on current phase; target phase visually distinct
-- [ ] **Status colors, badges, milestone/position markers** reused from `styles/google-cloud.md`
-- [ ] **Legend included** for phase/milestone/badge conventions
-- [ ] **Title follows format**: `PROJECT — Roadmap: [Journey Name]`
+- [ ] **单一历程**：一个起点、一个终点，严格从左到右
+- [ ] **3–5 个阶段**，每个都有名称（不只是数字）
+- [ ] 每个阶段**一个具体的进展信号**，朝目标推进
+- [ ] 每个阶段 **2–4 项关键活动**，没有工作分解式的杂乱内容
+- [ ] **2–6 个里程碑**，每个阶段边界 1 个，且都有退出标准
+- [ ] 使用共享原语**标出当前位置**（"you are here"）
+- [ ] **未承诺的日期/范围**已标为 "illustrative — TBD"
+- [ ] **强调**当前阶段；目标阶段在视觉上有区分
+- [ ] **状态颜色、徽章、里程碑/位置标记**复用自 `styles/google-cloud.md`
+- [ ] **包含图例**，说明阶段/里程碑/徽章的约定
+- [ ] **标题符合格式**：`PROJECT — Roadmap: [Journey Name]`

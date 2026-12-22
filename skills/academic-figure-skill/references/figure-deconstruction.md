@@ -1,141 +1,141 @@
-# Published CNS Figure Deconstructions
+# 已发表 CNS 图的拆解
 
-Reverse analysis of published figures from Nature/Cell/Science — what makes them work and what techniques can be reused.
+对 Nature/Cell/Science 已发表图的逆向分析：它们为什么有效，哪些技巧可以复用。
 
-Each entry follows: **Source → Figure Type → Why It Works → Reusable Techniques → What to Avoid Copying**.
-
----
-
-## Deconstruction 1: Multi-Omics Heatmap with Annotations
-
-**Source:** Nature 2023, Vol. 619, "Multi-omics profiling of the tumor microenvironment" (representative example pattern)
-**Figure Type:** Complex heatmap with row/column annotations
-
-**Why It Works:**
-- The main heatmap body uses a diverging blue-white-red colormap with smooth transition
-- Row annotations (pathway membership, significance level) provide immediate biological context without reading the caption
-- Column annotations (sample group, batch) are visually subordinate to the data — narrow bars, muted colors
-- The dendrogram is compressed (narrow width allocation) so it doesn't compete with the data for space
-- Only 30-50 key genes are labeled by name; the rest are shown as rows without labels
-
-**Reusable Techniques:**
-1. `colorRamp2` with explicitly defined breakpoints for smooth color transitions
-2. Compressed dendrograms: `row_dend_width = unit(8, "mm")`
-3. Annotation bar hierarchy: biological annotations (wider, richer colors) > technical annotations (narrower, grey)
-4. Selective row labeling: label only genes of interest, not all
-5. Merged legend via `draw(ht, merge_legend = TRUE)`
-
-**What to Avoid Copying:**
-- Don't blindly use the same color scale for a completely different data type
-- The specific annotation layout is tailored to this dataset; adapt to your data structure
+每个条目遵循：**来源 → 图型 → 为什么有效 → 可复用技巧 → 避免照搬的内容**。
 
 ---
 
-## Deconstruction 2: Multi-Panel Figure 1 (Discovery Arc)
+## 拆解 1：带注释的多组学热图
 
-**Source:** Cell 2024, Vol. 187, "CRISPR screen identifies regulators of..." (representative example pattern)
-**Figure Type:** 6-panel composite: volcano (a) → heatmap (b) → validation scatter (c-d) → mechanism model (e) → clinical correlation (f)
+**来源：** Nature 2023, Vol. 619, "Multi-omics profiling of the tumor microenvironment"（代表性示例模式）
+**图型：** 带行/列注释的复杂热图
 
-**Why It Works:**
-- The 6 panels tell a complete story: discovery → validation → mechanism → relevance
-- Panel a (volcano) uses clean grey/blue/red color coding to establish the "hit" visual vocabulary used throughout the figure
-- Panels c-d share an identical y-axis scale, making cross-panel comparison effortless
-- Panel e (mechanism model) uses a simplified schematic with colors matching the data panels
-- Panel f (clinical) directly connects the discovery to translational relevance
+**为什么有效：**
+- 热图主体使用蓝-白-红发散型 colormap，过渡平滑
+- 行注释（通路归属、显著性水平）无需阅读图注即可直接提供生物学背景
+- 列注释（样本分组、批次）在视觉上从属于数据：条带窄、颜色柔和
+- 树状图经过压缩（分配的宽度较窄），不与数据争夺空间
+- 只标注 30-50 个关键基因的名称；其余只显示为行，不加标签
 
-**Reusable Techniques:**
-1. Consistent color coding across all panels (same color = same gene/pathway throughout)
-2. Shared axis scales between related data panels
-3. Panel layout follows reading direction (left-right, top-bottom narrative)
-4. Schematic colors echo data panel colors
-5. Panel labels (a-f) in consistent position with sufficient whitespace around each
+**可复用技巧：**
+1. 使用 `colorRamp2` 并显式定义断点，实现平滑的颜色过渡
+2. 压缩树状图：`row_dend_width = unit(8, "mm")`
+3. 注释条的层级：生物学注释（更宽、颜色更丰富）> 技术注释（更窄、灰色）
+4. 选择性行标签：只标注感兴趣的基因，而不是全部
+5. 通过 `draw(ht, merge_legend = TRUE)` 合并图例
 
-**What to Avoid Copying:**
-- Don't force a 6-panel format on a story that only needs 3-4 panels
-- The specific layout is driven by the biological narrative, not the other way around
-
----
-
-## Deconstruction 3: Single-Cell UMAP with Expression Overlay
-
-**Source:** Science 2023, Vol. 382, "Single-cell atlas of..." (representative example pattern)
-**Figure Type:** UMAP with cluster coloring (a) + feature expression overlay (b-d) + proportion bar charts (e)
-
-**Why It Works:**
-- Panel a establishes the cellular landscape with a discrete qualitative palette (8-12 clusters)
-- Panels b-d use a perceptually uniform sequential colormap (viridis or custom blue-yellow) for gene expression overlay
-- Point size is very small (s=0.5-1) with low alpha, so density patterns (not individual points) drive perception
-- Panel e translates the visual patterns into quantitative comparisons that can be cited in the text
-- The figure answers three questions in sequence: what cell types exist? what genes mark them? how do proportions differ?
-
-**Reusable Techniques:**
-1. Small point size (s=0.5-1) with transparency for >10K cells
-2. Discrete palette for clusters, sequential palette for expression — never mix these roles
-3. Quantitative summary panel (bar chart, boxplot) alongside visual exploration panels
-4. Cluster labels placed at centroid positions, not in a distant legend
-5. Consider `rasterized=True` for the scatter layer when point count exceeds 50K
-
-**What to Avoid Copying:**
-- The specific UMAP parameters are data-dependent; do not copy perplexity/n_neighbors blindly
-- Feature expression color scale max should be set per gene, not globally
+**避免照搬的内容：**
+- 不要盲目把同一色阶用于完全不同的数据类型
+- 具体的注释布局是为该数据集定制的；根据你的数据结构调整
 
 ---
 
-## Deconstruction 4: GWAS Manhattan Plot with Regional Zoom
+## 拆解 2：多 panel Figure 1（发现叙事弧）
 
-**Source:** Nature Genetics 2024, Vol. 56, "GWAS of..." (representative example pattern)
-**Figure Type:** Manhattan plot (a) + regional association plot / LocusZoom (b) + gene structure track (c)
+**来源：** Cell 2024, Vol. 187, "CRISPR screen identifies regulators of..."（代表性示例模式）
+**图型：** 6 panel 组合图：火山图（a）→ 热图（b）→ 验证散点图（c-d）→ 机制模型（e）→ 临床相关性（f）
 
-**Why It Works:**
-- Panel a uses alternating chromosome colors (dark blue / light blue, NOT rainbow) for genome-wide view
-- The significance threshold line (genome-wide p < 5e-8) is a distinct red dashed line, immediately visible
-- Top hits are annotated with the nearest gene name at an angle
-- Panel b zooms into the lead SNP region, showing LD structure (r² colors) and recombination rate overlay
-- Panel c adds functional context: which genes are in the region, their exon/intron structure
+**为什么有效：**
+- 6 个 panel 讲述了一个完整的故事：发现 → 验证 → 机制 → 相关意义
+- Panel a（火山图）使用清爽的灰/蓝/红颜色编码，确立了贯穿全图的“命中”视觉语汇
+- Panel c-d 使用完全相同的 y 轴刻度，跨 panel 比较毫不费力
+- Panel e（机制模型）使用简化示意图，颜色与数据 panel 一致
+- Panel f（临床）把发现与转化意义直接联系起来
 
-**Reusable Techniques:**
-1. Alternating two-color scheme for chromosomes (never rainbow)
-2. Red dashed significance threshold line, clearly labeled with p-value
-3. Gene labels rotated 45-60 degrees for readability or placed with leader lines
-4. Regional zoom panel with LD information (LocusZoom style)
-5. Three-tier information density: genome-wide overview → regional detail → functional annotation
+**可复用技巧：**
+1. 所有 panel 的颜色编码一致（同一颜色始终代表同一基因/通路）
+2. 相关数据 panel 之间共享坐标轴刻度
+3. Panel 布局遵循阅读方向（从左到右、从上到下的叙事）
+4. 示意图颜色呼应数据 panel 的颜色
+5. Panel 标签（a-f）位置一致，每个标签周围留有足够空白
 
-**What to Avoid Copying:**
-- The specific genomic region depends entirely on the data
-- Gene track panel may not be needed if no eQTL/functional data is available
-
----
-
-## Deconstruction 5: Protein Structure with Binding Interface Detail
-
-**Source:** Nature 2024, Vol. 628, "Cryo-EM structure of..." (representative example pattern)
-**Figure Type:** Overall structure (a) + binding interface zoom (b) + mutagenesis validation (c) + sequence alignment (d)
-
-**Why It Works:**
-- Panel a shows the overall structure in surface representation with each subunit in a distinct, muted color
-- Panel b zooms into the interface, switching to cartoon representation to show secondary structure, with key residues as sticks
-- Panel c validates the structural findings with functional mutagenesis data (bar chart)
-- Panel d provides evolutionary context with sequence conservation mapped onto the structure colors
-- A consistent color scheme ties all panels together: the same subunit colors appear in structure, interface, and alignment
-
-**Reusable Techniques:**
-1. Surface representation for overview (subunit coloring), cartoon for detail (secondary structure visible)
-2. Key residues shown as sticks with atom-colored heteroatoms (N blue, O red, S yellow)
-3. Mutagenesis validation panel positioned adjacent to the structural detail it validates
-4. Conservation coloring in alignment matches the subunit coloring in structure
-5. Figure answers: what does it look like? how do they interact? does it matter functionally? is it conserved?
-
-**What to Avoid Copying:**
-- Structure visualization requires PyMOL/ChimeraX expertise; the rendering parameters are tool-specific
-- The specific viewing angles are chosen to highlight this particular interface
+**避免照搬的内容：**
+- 不要把只需要 3-4 个 panel 的故事强行做成 6 panel
+- 具体布局由生物学叙事驱动，而不是反过来
 
 ---
 
-## Using These Deconstructions
+## 拆解 3：叠加表达量的单细胞 UMAP
 
-When a user requests a figure type that matches one of these patterns:
-1. Reference the relevant deconstruction for composition and technique guidance
-2. Adapt the reusable techniques to the user's specific data and narrative
-3. Warn about the "what to avoid" items specific to that figure type
+**来源：** Science 2023, Vol. 382, "Single-cell atlas of..."（代表性示例模式）
+**图型：** 按聚类着色的 UMAP（a）+ 特征表达叠加（b-d）+ 比例柱状图（e）
 
-When you encounter a particularly well-executed published figure worth deconstructing, add it using the same format.
+**为什么有效：**
+- Panel a 用离散的定性调色板（8-12 个聚类）确立细胞全景
+- Panel b-d 用感知均匀的顺序型 colormap（viridis 或自定义蓝-黄）叠加基因表达量
+- 点非常小（s=0.5-1）且 alpha 较低，因此主导感知的是密度模式，而不是单个点
+- Panel e 把视觉模式转化为可在正文中引用的定量比较
+- 该图依次回答三个问题：存在哪些细胞类型？哪些基因标记它们？比例有何不同？
+
+**可复用技巧：**
+1. 细胞数 >10K 时使用小点（s=0.5-1）并加透明度
+2. 聚类用离散调色板，表达量用顺序型调色板，绝不混用这两种角色
+3. 在视觉探索 panel 旁配上定量汇总 panel（柱状图、箱线图）
+4. 把聚类标签放在质心位置，而不是放在远处的图例中
+5. 点数超过 50K 时，考虑对散点图层使用 `rasterized=True`
+
+**避免照搬的内容：**
+- 具体的 UMAP 参数取决于数据；不要盲目照抄 perplexity/n_neighbors
+- 特征表达色阶的最大值应按基因分别设置，而不是全局设置
+
+---
+
+## 拆解 4：带区域放大的 GWAS Manhattan 图
+
+**来源：** Nature Genetics 2024, Vol. 56, "GWAS of..."（代表性示例模式）
+**图型：** Manhattan 图（a）+ 区域关联图 / LocusZoom（b）+ 基因结构轨道（c）
+
+**为什么有效：**
+- Panel a 用交替的染色体颜色（深蓝 / 浅蓝，不是彩虹色）呈现全基因组视图
+- 显著性阈值线（全基因组 p < 5e-8）是醒目的红色虚线，一眼可见
+- 最显著的命中位点以倾斜文字标注最近的基因名
+- Panel b 放大先导 SNP 区域，显示 LD 结构（r² 颜色）并叠加重组率
+- Panel c 补充功能背景：该区域有哪些基因，以及它们的外显子/内含子结构
+
+**可复用技巧：**
+1. 染色体使用交替的双色方案（绝不用彩虹色）
+2. 红色虚线表示显著性阈值，并清楚标注 p 值
+3. 基因标签旋转 45-60 度以提高可读性，或用引线放置
+4. 带 LD 信息的区域放大 panel（LocusZoom 风格）
+5. 三级信息密度：全基因组概览 → 区域细节 → 功能注释
+
+**避免照搬的内容：**
+- 具体的基因组区域完全取决于数据
+- 如果没有 eQTL/功能数据，可能不需要基因轨道 panel
+
+---
+
+## 拆解 5：带结合界面细节的蛋白质结构
+
+**来源：** Nature 2024, Vol. 628, "Cryo-EM structure of..."（代表性示例模式）
+**图型：** 整体结构（a）+ 结合界面放大（b）+ 突变验证（c）+ 序列比对（d）
+
+**为什么有效：**
+- Panel a 以表面表示法展示整体结构，每个亚基使用各不相同的柔和颜色
+- Panel b 放大界面，切换为 cartoon 表示法以展示二级结构，关键残基以 stick 显示
+- Panel c 用功能性突变数据（柱状图）验证结构发现
+- Panel d 把序列保守性映射到结构颜色上，提供进化背景
+- 一致的配色把所有 panel 联系在一起：结构、界面和比对中使用相同的亚基颜色
+
+**可复用技巧：**
+1. 概览用表面表示法（按亚基着色），细节用 cartoon（可见二级结构）
+2. 关键残基以 stick 显示，杂原子按元素着色（N 蓝、O 红、S 黄）
+3. 突变验证 panel 紧邻它所验证的结构细节
+4. 比对中的保守性着色与结构中的亚基着色一致
+5. 该图回答：它长什么样？它们如何相互作用？功能上重要吗？是否保守？
+
+**避免照搬的内容：**
+- 结构可视化需要 PyMOL/ChimeraX 专业技能；渲染参数因工具而异
+- 具体的观察角度是为突出这个特定界面而选的
+
+---
+
+## 如何使用这些拆解
+
+当用户请求的图型与上述某个模式匹配时：
+1. 参考相应拆解中的构图与技巧指导
+2. 根据用户的具体数据和叙事调整可复用技巧
+3. 提醒该图型对应的“避免照搬的内容”
+
+遇到特别出色、值得拆解的已发表图时，用同样的格式添加进来。

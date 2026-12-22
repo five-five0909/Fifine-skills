@@ -1,63 +1,63 @@
-# Journal Technical Specifications
+# 期刊技术规范
 
-Universal technical requirements shared across Nature/Cell/Science family journals.
+Nature/Cell/Science 系列期刊共同的通用技术要求。
 
-## Figure Dimensions
+## 图尺寸
 
-| Layout | Width | Max Height |
+| 布局 | 宽度 | 最大高度 |
 |--------|-------|------------|
-| Single column | 89 mm (3.5 in) | 247 mm (9.7 in) |
-| Double column | 183 mm (7.2 in) | 247 mm (9.7 in) |
+| 单栏 | 89 mm (3.5 in) | 247 mm (9.7 in) |
+| 双栏 | 183 mm (7.2 in) | 247 mm (9.7 in) |
 
-- Height limit includes the space before the figure caption
-- For multi-panel figures, the total width including panel spacing must fit within these bounds
-- Set figure dimensions at creation time — never scale down post-render. Fonts sized for a large canvas will become illegible when shrunk
+- 高度限制包含图注之前的空间
+- 多 panel 图的总宽度（含 panel 间距）必须在这些限制之内
+- 创建图时就设定尺寸，绝不要在渲染后缩小。为大画布设定的字号缩小后会难以辨认
 
 ### Python
 
 ```python
 mm_to_inch = 1 / 25.4
-fig, ax = plt.subplots(figsize=(89 * mm_to_inch, 70 * mm_to_inch))  # single-column
-fig, ax = plt.subplots(figsize=(183 * mm_to_inch, 120 * mm_to_inch)) # double-column
+fig, ax = plt.subplots(figsize=(89 * mm_to_inch, 70 * mm_to_inch))  # 单栏
+fig, ax = plt.subplots(figsize=(183 * mm_to_inch, 120 * mm_to_inch)) # 双栏
 ```
 
 ### R
 
 ```r
-# Single column
+# 单栏
 ggsave("figure.pdf", width = 89, height = 70, units = "mm")
 
-# Double column
+# 双栏
 ggsave("figure.pdf", width = 183, height = 120, units = "mm")
 ```
 
-## Color Mode
+## 颜色模式
 
-- **Use RGB** — online publication is the primary distribution channel for all major journals
-- Do NOT assume pure CMYK — journals may convert for print, but RGB output ensures faithful online rendering
-- If a journal specifically requests CMYK, convert only at final export (never work in CMYK during design)
+- **使用 RGB**：在线出版是所有主要期刊的首要传播渠道
+- 不要默认使用纯 CMYK：期刊可能会为印刷做转换，但 RGB 输出能保证在线呈现忠实
+- 如果期刊明确要求 CMYK，只在最终导出时转换（设计过程中绝不使用 CMYK）
 
-## Spines and Axes
+## Spine 与坐标轴
 
-- Remove top and right spines by default (clean, minimal look)
-- Keep left and bottom spines
-- Spine linewidth: 0.5-0.6 pt (thinner than data elements)
-- Tick direction: outward (`xtick.direction: out`, `ytick.direction: out`)
-- Gridlines: remove by default. If needed for reader guidance, use very light grey (`#E0E0E0`, `linewidth=0.3`, `alpha=0.5`)
+- 默认移除上、右 spine（干净、极简的外观）
+- 保留左、下 spine
+- Spine 线宽：0.5-0.6 pt（比数据元素细）
+- 刻度方向：朝外（`xtick.direction: out`、`ytick.direction: out`）
+- 网格线：默认移除。如果需要引导读者，使用很浅的灰色（`#E0E0E0`、`linewidth=0.3`、`alpha=0.5`）
 
-## Statistical Annotation
+## 统计标注
 
-- **Prefer exact p-values** over asterisks where space permits (e.g., `p = 0.032`)
-- If using asterisks, define thresholds in the figure caption:
-  - `*p < 0.05`, `**p < 0.01`, `***p < 0.001`
-- Place significance bars or brackets above the data, not overlapping
-- For boxplots/violin plots: use compact bracket notation with small font (5-6 pt)
+- 空间允许时，**优先使用精确 p 值**而非星号（如 `p = 0.032`）
+- 如果使用星号，在图注中定义阈值：
+  - `*p < 0.05`、`**p < 0.01`、`***p < 0.001`
+- 显著性横线或括号放在数据上方，不与数据重叠
+- 箱线图/小提琴图：使用紧凑的括号标记和小字号（5-6 pt）
 
-## Linetypes and Markers
+## 线型与标记
 
-| Element | Specification |
+| 元素 | 规范 |
 |---------|--------------|
-| Reference lines (diagonal for ROC/PR, baseline = 0) | Light grey dashed (`color="grey", linestyle="--", linewidth=0.5, alpha=0.5`) |
-| Trend lines (regression, loess) | Solid, thicker than data points, matching color scheme |
-| Confidence bands | Semi-transparent fill (`alpha=0.15-0.25`) preferred over dense error bars |
-| Data point markers | Avoid oversized markers; `s=10-20` for scatter, `ms=3-5` for line plots |
+| 参考线（ROC/PR 的对角线、基线 = 0） | 浅灰虚线（`color="grey", linestyle="--", linewidth=0.5, alpha=0.5`） |
+| 趋势线（回归、loess） | 实线，比数据点粗，与配色方案一致 |
+| 置信带 | 优先用半透明填充（`alpha=0.15-0.25`），而非密集的误差棒 |
+| 数据点标记 | 避免过大的标记；散点图用 `s=10-20`，折线图用 `ms=3-5` |

@@ -1,30 +1,30 @@
-# Real-World Demos and Figure Scripts
+# 真实演示与绘图脚本
 
-The design theory, patterns, and guidance in this skill are derived from the figure-making scripts in the [figures4papers](https://github.com/ChenLiu-1996/figures4papers) repository. Those scripts are the canonical demos for this skill.
+本 skill 的设计理论、模式和指导均提炼自 [figures4papers](https://github.com/ChenLiu-1996/figures4papers) 仓库中的绘图脚本。这些脚本是本 skill 的规范演示。
 
-**Repository:** [https://github.com/ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers)
+**仓库**：[https://github.com/ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers)
 
-## Project folders (demos)
+## 项目文件夹（演示）
 
-Each folder contains Python scripts and (in `figures/`) outputs that follow the skill's house style. Use them as references for bar charts, trend and line panels, heatmaps, radar or polar comparisons, and multi-panel layouts.
+每个文件夹都包含 Python 脚本和（位于 `figures/` 中的）输出，遵循本 skill 的统一风格。制作柱状图、趋势与折线 panel、热图、雷达图或极坐标比较以及多 panel 布局时，以它们为参考。
 
-| Project | Link | Notes |
+| 项目 | 链接 | 说明 |
 |--------|------|--------|
-| **figure_ImmunoStruct** | [figures4papers/figure_ImmunoStruct](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_ImmunoStruct) | Bar plots for quantitative comparison |
-| **figure_CellSpliceNet** | [figures4papers/figure_CellSpliceNet](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_CellSpliceNet) | Bar comparison, ablation |
-| **figure_Brainteaser** | [figures4papers/figure_Brainteaser](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_Brainteaser) | Bar composition breakdown |
-| **figure_VIGIL** | [figures4papers/figure_VIGIL](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_VIGIL) | Radar plots, line plots |
-| **figure_ophthal_review** | [figures4papers/figure_ophthal_review](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_ophthal_review) | Trend plots |
-| **figure_RNAGenScape** | [figures4papers/figure_RNAGenScape](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_RNAGenScape) | Heat maps |
-| **figure_Dispersion** | [figures4papers/figure_Dispersion](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_Dispersion) | 3D-style spheres, performance plots |
-| **figure_Cflows** | [figures4papers/figure_Cflows](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_Cflows) | Comparison, ablation, trajectory plots |
+| **figure_ImmunoStruct** | [figures4papers/figure_ImmunoStruct](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_ImmunoStruct) | 用于定量比较的柱状图 |
+| **figure_CellSpliceNet** | [figures4papers/figure_CellSpliceNet](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_CellSpliceNet) | 柱状图比较、消融 |
+| **figure_Brainteaser** | [figures4papers/figure_Brainteaser](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_Brainteaser) | 柱状图组成分解 |
+| **figure_VIGIL** | [figures4papers/figure_VIGIL](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_VIGIL) | 雷达图、折线图 |
+| **figure_ophthal_review** | [figures4papers/figure_ophthal_review](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_ophthal_review) | 趋势图 |
+| **figure_RNAGenScape** | [figures4papers/figure_RNAGenScape](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_RNAGenScape) | 热图 |
+| **figure_Dispersion** | [figures4papers/figure_Dispersion](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_Dispersion) | 3D 风格球体、性能图 |
+| **figure_Cflows** | [figures4papers/figure_Cflows](https://github.com/ChenLiu-1996/figures4papers/tree/main/figure_Cflows) | 比较、消融、轨迹图 |
 
-For full scripts, outputs, and data, clone or browse the repo. The figure_* folders are the canonical implementations of this skill's style.
+完整脚本、输出和数据，请克隆或浏览该仓库。figure_* 文件夹是本 skill 风格的规范实现。
 
-## Related files
+## 相关文件
 
-- [SKILL.md](../SKILL.md) — When to load this skill
-- [api.md](api.md) — Constants, helpers, validation
-- [common-patterns.md](common-patterns.md) — Layout and legend patterns
-- [design-theory.md](design-theory.md) — Style theory and reproduction rules
-- [tutorials.md](tutorials.md) — Step-by-step figure builds
+- [SKILL.md](../SKILL.md) — 何时加载本 skill
+- [api.md](api.md) — 常量、辅助函数、校验
+- [common-patterns.md](common-patterns.md) — 布局与图例模式
+- [design-theory.md](design-theory.md) — 风格理论与复现规则
+- [tutorials.md](tutorials.md) — 分步制作图表

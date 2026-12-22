@@ -1,17 +1,17 @@
-# Changelog
+# 更新日志
 
-All notable changes to this project will be documented in this file.
+本项目的所有重要变更都记录在此文件中。
 
 ## [Unreleased]
 
-### Added
+### 新增
 
-- **`scripts/generate.py`** — diagram image generation via `google.genai` with **Vertex ADC** (no API key) or optional `GEMINI_API_KEY` fallback; `generate.sh` delegates to it.
+- **`scripts/generate.py`** — 通过 `google.genai` 生成图表图像，使用 **Vertex ADC**（无需 API key），也可回退到可选的 `GEMINI_API_KEY`；`generate.sh` 委托给它执行。
 
-### Changed
+### 变更
 
-- **Gemini Enterprise agent** moved to private [66degrees/tech-diagrams-agent](https://github.com/66degrees/tech-diagrams-agent); this repo is skill + icons only.
+- **Gemini Enterprise agent** 已迁移到私有仓库 [66degrees/tech-diagrams-agent](https://github.com/66degrees/tech-diagrams-agent)；本仓库只保留 skill 和图标。
 
-### Removed
+### 移除
 
-- **`ge-agent/`** — GE hosting, Terraform, and CI now live in the private agent repository.
+- **`ge-agent/`** — GE 托管、Terraform 和 CI 现位于私有的 agent 仓库中。

@@ -1,30 +1,30 @@
-# Comparison / Split-Screen Diagram Reference
+# 对比图 / 分屏图参考（Comparison / Split-Screen）
 
-> Deep reference for Comparison diagrams (split-screen, before/after, side-by-side). Supplements `diagram-types.md` with guidance from visual comparison theory, consulting conventions, and cloud migration patterns.
+> 对比图（分屏、前/后、并排）的深度参考。补充 `diagram-types.md`，提供来自视觉比较理论、咨询行业惯例和云迁移模式的指引。
 >
-> **Sources**: Gleicher's taxonomy of visual comparison, Tufte's small multiples, McKinsey/Deloitte presentation conventions, Google Cloud Architecture Center, cognitive load research.
+> **来源**：Gleicher 的视觉比较分类法、Tufte 的 small multiples、McKinsey/Deloitte 演示惯例、Google Cloud Architecture Center、认知负荷研究。
 
-## What is a Comparison Diagram?
+## 什么是对比图？
 
-A comparison diagram shows **two or more states side-by-side** — current vs. future, option A vs. option B, or before vs. after migration. It answers: "What changes and what stays the same?"
+对比图**并排展示两个或更多状态**——当前与未来、方案 A 与方案 B，或迁移前与迁移后。它回答：“哪些变了，哪些保持不变？”
 
-- **Scope**: Two (or occasionally three) states of the same system or decision
-- **Primary technique**: Juxtaposition — placing states side by side with shared spatial structure
-- **Audience**: Executives, steering committees, decision-makers — anyone evaluating a change
-- **Key insight**: The diagram's value comes from what differs, not what's shown
+- **范围**：同一系统或决策的两个（偶尔三个）状态
+- **主要技法**：并置——以共享的空间结构把各状态并排放置
+- **受众**：高管、指导委员会、决策者——任何评估变更的人
+- **关键洞察**：图的价值来自差异，而不是展示了什么
 
-## When to Use
+## 何时使用
 
-- **Before/after migration**: Current architecture → target architecture
-- **Option comparison**: Two competing approaches for a decision
-- **Progress tracking**: Design-time vision vs. current implementation state
-- **Gap analysis**: What exists vs. what's needed
-- **Technology evaluation**: Incumbent stack vs. proposed replacement
+- **迁移前/后**：当前架构 → 目标架构
+- **方案对比**：一项决策的两种竞争方案
+- **进度跟踪**：设计时愿景与当前实现状态
+- **差距分析**：已有的与所需的
+- **技术评估**：现有技术栈与拟议的替代方案
 
-## Core Layout Patterns
+## 核心布局模式
 
-### Pattern 1: Side-by-Side Split-Screen
-Two panels separated by a vertical divider. Shared elements maintain position across panels.
+### 模式 1：并排分屏
+两个 panel 由垂直分隔线隔开。共享元素在各 panel 中保持位置不变。
 
 ```
 ┌─────────────────────┬─────────────────────┐
@@ -41,91 +41,91 @@ Two panels separated by a vertical divider. Shared elements maintain position ac
          ← shared vertical axis →
 ```
 
-### Pattern 2: Stacked (Top/Bottom)
-Current state on top, future state below. Better for wide architectures.
+### 模式 2：堆叠（上/下）
+当前状态在上，未来状态在下。更适合较宽的架构。
 
-### Pattern 3: Graduated Transition
-Three+ panels showing phases: Current → Phase 1 → Phase 2 → Target. Use sparingly — more than 3 panels dilutes impact.
+### 模式 3：渐进过渡
+三个以上的 panel 展示各阶段：Current → Phase 1 → Phase 2 → Target。谨慎使用——超过 3 个 panel 会削弱效果。
 
-## Composition Rules
+## 构图规则
 
-### Shared Structure Principle
-- **Identical spatial layout** for shared elements across both panels — same position, same size
-- Elements that exist in both states must occupy the **same coordinates** in each panel
-- This creates a visual "diff" — the eye naturally detects what moved, changed, or appeared
+### 共享结构原则
+- 共享元素在两个 panel 中采用**完全相同的空间布局**——相同位置、相同大小
+- 两种状态中都存在的元素，必须在每个 panel 中占据**相同坐标**
+- 这会形成视觉上的 “diff”——眼睛会自然察觉哪些移动、改变或出现了
 
-### Marking Changes
-- **New elements**: Highlight with accent color (green border, bold outline, or colored fill)
-- **Removed elements**: Show as ghosted/greyed-out in the "after" panel (don't just delete — the absence is the point)
-- **Modified elements**: Use a distinct color treatment (amber/yellow border) with the change annotated
-- **Unchanged elements**: Muted/grey treatment — present for context but not the focus
+### 标记变更
+- **新增元素**：用强调色突出（绿色边框、粗轮廓或彩色填充）
+- **移除元素**：在 "after" panel 中显示为幽灵/置灰状态（不要直接删掉——缺失本身就是重点）
+- **修改元素**：使用独特的颜色处理（琥珀/黄色边框），并标注变更
+- **未变元素**：弱化/灰色处理——提供上下文，但不是焦点
 
-### Change Summary
-- Include a **change callout panel** below or between the two states
-- List key differences as bullet points with directional indicators (→ changed to, + added, − removed)
-- Quantify where possible: "5 services → 3 services", "$65K/year → $9K/year"
+### 变更摘要
+- 在两个状态下方或之间包含一个**变更标注面板**
+- 用要点列出关键差异，并带方向指示符（→ 变为、+ 新增、− 移除）
+- 尽可能量化："5 services → 3 services"、"$65K/year → $9K/year"
 
-## Density Limits
+## 密度上限
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 推荐 | 硬性上限 |
 |--------|-------------|--------------|
-| Elements per panel | 5–7 | 9 |
-| Total elements (both panels) | 10–14 | 18 |
-| Arrows per panel | 5–8 | 12 |
-| Change annotations | 3–5 | 7 |
+| 每个 panel 的元素 | 5–7 | 9 |
+| 元素总数（两个 panel） | 10–14 | 18 |
+| 每个 panel 的箭头 | 5–8 | 12 |
+| 变更标注 | 3–5 | 7 |
 
-If either panel would exceed 9 elements, the diagram needs to be split into focused views (e.g., one comparison for compute, another for data tier).
+如果任一 panel 会超过 9 个元素，就需要把图拆成聚焦的视图（例如一张对比计算层，另一张对比数据层）。
 
-## Layout Rules
+## 布局规则
 
-### Panel Design
-- **Equal panel width** — never make one side bigger (implies preference or importance)
-- Clear **panel headers** at the top: "Current State" / "Target State" or "Option A" / "Option B"
-- Vertical divider line between panels — dashed grey, not bold
-- **Shared legend at bottom** (not duplicated in each panel)
+### panel 设计
+- **panel 等宽** — 绝不让一侧更大（会暗示偏好或重要性）
+- 顶部有清晰的 **panel 标题**："Current State" / "Target State" 或 "Option A" / "Option B"
+- panel 之间用垂直分隔线——灰色虚线，不加粗
+- **底部共享图例**（不在每个 panel 中重复）
 
-### Visual Weight
-- "After" or "recommended" panel can use slightly richer colors, but the structural layout must be identical
-- Never use the layout itself to argue for one option — let the content speak
+### 视觉权重
+- "After" 或“推荐”的 panel 可以使用略为丰富的颜色，但结构布局必须相同
+- 绝不用布局本身为某个方案辩护——让内容说话
 
-### Spatial Anchoring
-- Choose a spatial grammar from the existing diagram types (C2-style, network-style, data-flow-style) and apply it identically to both panels
-- External actors/systems at the same edges in both panels
-- Data stores in the same position in both panels
+### 空间锚定
+- 从现有图类型中选择一种空间语法（C2 风格、网络图风格、数据流风格），并一致地应用于两个 panel
+- 外部参与者/系统在两个 panel 中位于相同的边缘
+- 数据存储在两个 panel 中位于相同的位置
 
-## Color Conventions
+## 颜色约定
 
-| State | Color Treatment |
+| 状态 | 颜色处理 |
 |-------|----------------|
-| Unchanged element | Light grey fill (#F1F3F4), grey border (#9AA0A6) |
-| New/added element | Green border (#34A853), white or light green fill |
-| Removed element | Dashed border, greyed out (#E8EAED fill), strikethrough text |
-| Modified element | Amber/yellow border (#F29900), white fill |
-| Panel headers | Bold text, no background color (keep clean) |
-| Divider line | Dashed grey (#DADCE0) |
+| 未变元素 | 浅灰填充 (#F1F3F4)，灰色边框 (#9AA0A6) |
+| 新增元素 | 绿色边框 (#34A853)，白色或浅绿填充 |
+| 移除元素 | 虚线边框，置灰（#E8EAED 填充），文字加删除线 |
+| 修改元素 | 琥珀/黄色边框 (#F29900)，白色填充 |
+| panel 标题 | 粗体文字，无背景色（保持干净） |
+| 分隔线 | 灰色虚线 (#DADCE0) |
 
-## Arrow Conventions
+## 箭头约定
 
-- Use the **same arrow style** in both panels (solid for sync, dashed for async)
-- New connections: accent color (matches new element color)
-- Removed connections: greyed dashed line with strikethrough or omitted entirely
-- Label arrows only where the interaction changes — don't re-label unchanged arrows
+- 两个 panel 使用**相同的箭头样式**（同步用实线，异步用虚线）
+- 新增连接：强调色（与新增元素颜色一致）
+- 移除连接：带删除线的灰色虚线，或完全省略
+- 只在交互发生变化处为箭头加标签——不要重复标注未变的箭头
 
-## Title Format
+## 标题格式
 
 `PROJECT — Comparison: [Current/Future | Option A/Option B | Before/After]`
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正 |
 |-------------|-----|
-| Different layouts per panel | Use identical spatial structure — changes should be visible through content differences, not layout rearrangement |
-| All elements highlighted | Only mark what changed — if everything is different, you're comparing two different systems, not showing a migration |
-| No change summary | Always include a callout listing the key differences |
-| Panels with different element counts but no ghost elements | Show removed elements as ghosts so the viewer sees what disappeared |
-| More than 3 panels | Stick to 2 panels for before/after; use a roadmap diagram for multi-phase |
-| Biased panel sizing | Panels must be equal width regardless of content density |
-| Unlabeled divider | Always label what each panel represents |
-| Too many change annotations | Focus on 3–5 key changes, not every modification |
-| Color without redundant encoding | Don't rely on color alone — add labels like "NEW", "REMOVED", or border style changes |
-| Forgetting the legend | Include a legend explaining the color/border conventions for change types |
+| 各 panel 布局不同 | 使用相同的空间结构——变更应通过内容差异体现，而不是布局重排 |
+| 高亮所有元素 | 只标记变化的部分——如果一切都不同，那是在比较两个不同的系统，而不是展示迁移 |
+| 没有变更摘要 | 始终包含列出关键差异的标注 |
+| 各 panel 元素数量不同，却没有幽灵元素 | 把移除的元素显示为幽灵状态，让读者看到什么消失了 |
+| 超过 3 个 panel | 前/后对比坚持用 2 个 panel；多阶段使用路线图 |
+| panel 大小有偏向 | 无论内容密度如何，panel 都必须等宽 |
+| 分隔线没有标签 | 始终标明每个 panel 代表什么 |
+| 变更标注过多 | 聚焦 3–5 项关键变更，而不是每一处修改 |
+| 只有颜色、没有冗余编码 | 不要只依赖颜色——添加 "NEW"、"REMOVED" 等标签，或改变边框样式 |
+| 忘记图例 | 包含图例，解释各变更类型的颜色/边框约定 |

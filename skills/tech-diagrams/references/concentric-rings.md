@@ -1,130 +1,130 @@
-# Concentric Rings / Containment Diagram Reference
+# 同心环 / 包含图参考（Concentric Rings / Containment）
 
-> Deep reference for Concentric Ring diagrams showing layers of protection, isolation, or abstraction. Supplements `diagram-types.md` with guidance from defense-in-depth models, Clean Architecture, cloud blast radius patterns, Zero Trust, and AI agent containment architectures.
+> 展示防护、隔离或抽象层次的同心环图深度参考。补充 `diagram-types.md`，提供来自纵深防御模型、Clean Architecture、云爆炸半径模式、零信任（Zero Trust）和 AI agent 隔离架构的指引。
 >
-> **Sources**: Microsoft Azure defense-in-depth, Robert C. Martin's Clean Architecture, AWS fault isolation boundaries, CSA cloud blast radius, Zero Trust architecture, OWASP agentic application security, CPU protection rings (Ring 0–3), consulting bullseye diagrams.
+> **来源**：Microsoft Azure 纵深防御、Robert C. Martin 的 Clean Architecture、AWS 故障隔离边界、CSA 云爆炸半径、零信任架构、OWASP agentic 应用安全、CPU 保护环（Ring 0–3）、咨询行业的靶心图。
 
-## What is a Concentric Ring Diagram?
+## 什么是同心环图？
 
-A concentric ring diagram shows **layers radiating outward (or inward) from a central element**, where each layer represents a boundary of protection, abstraction, or containment. It answers: "What layers of protection/abstraction surround the core, and what does each layer provide?"
+同心环图展示**从中心元素向外（或向内）辐射的各层**，每一层代表一道防护、抽象或隔离边界。它回答：“核心周围有哪些防护/抽象层，每一层提供什么？”
 
-- **Scope**: Defense-in-depth, architectural layering, blast radius containment, or strategic prioritization
-- **Primary shape**: Concentric circles/rings with a distinct center element
-- **Audience**: Security teams, architects, executives — anyone assessing layered protection or abstraction
-- **Key insight**: Each ring is a boundary — breaching one ring doesn't mean breaching all
+- **范围**：纵深防御、架构分层、爆炸半径隔离或战略优先级
+- **主要形状**：带有独特中心元素的同心圆/环
+- **受众**：安全团队、架构师、高管——任何评估分层防护或抽象的人
+- **关键洞察**：每个环都是一道边界——突破一个环不等于突破所有环
 
-## When to Use
+## 何时使用
 
-- **Defense-in-depth**: Showing security control layers from perimeter to data
-- **Blast radius containment**: Showing what's affected if a component fails or is compromised
-- **Architectural layering**: Clean Architecture / Onion Architecture — dependency direction
-- **Agent containment**: Showing isolation layers around an AI agent's capabilities
-- **Strategic prioritization**: Core/adjacent/transformational rings (bullseye pattern)
-- **Trust boundaries**: Zero Trust architecture — verification gates at each ring
+- **纵深防御**：展示从外围到数据的安全控制层
+- **爆炸半径隔离**：展示某组件故障或被攻陷时会影响什么
+- **架构分层**：Clean Architecture / Onion Architecture——依赖方向
+- **agent 隔离**：展示围绕 AI agent 能力的隔离层
+- **战略优先级**：核心/邻近/转型环（靶心模式）
+- **信任边界**：零信任架构——每个环处的验证关卡
 
-## Core Elements
+## 核心元素
 
-| Element | Visual Treatment | Description |
+| 元素 | 视觉处理 | 说明 |
 |---------|-----------------|-------------|
-| **Center element** | Circle at the core, visually distinctive | The protected asset, core capability, or primary concern |
-| **Ring** | Concentric band around center | One layer of protection/abstraction/containment |
-| **Ring label** | Text on or inside the ring | What this layer provides or represents |
-| **Boundary gate** | Small icon on ring border | Verification checkpoint, API boundary, or security control |
-| **Breach/flow arrow** | Arrow crossing rings | Attack path, data flow, or dependency direction |
-| **Legend item** | Color swatch + label | Explains what each ring color means |
+| **中心元素** | 位于核心的圆，视觉上独特 | 受保护的资产、核心能力或首要关注点 |
+| **环** | 围绕中心的同心色带 | 一层防护/抽象/隔离 |
+| **环标签** | 环上或环内的文字 | 这一层提供或代表什么 |
+| **边界关卡** | 环边框上的小图标 | 验证检查点、API 边界或安全控制 |
+| **突破/流向箭头** | 穿过各环的箭头 | 攻击路径、数据流或依赖方向 |
+| **图例项** | 色块 + 标签 | 解释每种环颜色的含义 |
 
-## Composition Rules
+## 构图规则
 
-### Ring Count
-| Count | Character | Best For |
+### 环数
+| 数量 | 特点 | 最适合 |
 |-------|-----------|----------|
-| 3 | Simplest effective model | Executive summaries, strategic bullseyes (Core/Adjacent/Transformational) |
-| 4 | Clean Architecture standard | Onion Architecture, basic defense-in-depth |
-| 5 | Balanced detail | Security layers, agent containment models |
-| 6–7 | Maximum detail | Full defense-in-depth (Physical → Identity → Perimeter → Network → Compute → Application → Data) |
-| 8+ | Almost never | Decompose or use nested rectangles instead |
+| 3 | 最简单的有效模型 | 高管摘要、战略靶心图（核心/邻近/转型） |
+| 4 | Clean Architecture 标准 | Onion Architecture、基础纵深防御 |
+| 5 | 细节均衡 | 安全层、agent 隔离模型 |
+| 6–7 | 最大细节 | 完整纵深防御（Physical → Identity → Perimeter → Network → Compute → Application → Data） |
+| 8+ | 几乎从不使用 | 分解，或改用嵌套矩形 |
 
-### Center Element Design
-The center must be the **most visually distinctive element**:
-- Largest text or icon in the diagram
-- Strongest color saturation
-- Clear label: what is being protected, contained, or prioritized
-- For security: the protected asset (data, agent runtime)
-- For architecture: the core domain/business logic
-- For strategy: the core offering or competency
+### 中心元素设计
+中心必须是**视觉上最独特的元素**：
+- 图中最大的文字或图标
+- 最强的颜色饱和度
+- 清晰的标签：受保护、被隔离或被优先考虑的是什么
+- 用于安全：受保护的资产（数据、agent 运行时）
+- 用于架构：核心领域/业务逻辑
+- 用于战略：核心产品或能力
 
-### Direction Convention
-Two valid directions — choose one and be explicit:
-| Convention | Center Meaning | Outer Meaning | Use When |
+### 方向约定
+两种有效方向——选择一种并明确说明：
+| 约定 | 中心含义 | 外层含义 | 适用场景 |
 |------------|---------------|---------------|----------|
-| **Protect inward** | Most protected/valuable | First line of defense | Defense-in-depth, blast radius |
-| **Depend inward** | Most abstract/stable | Most concrete/volatile | Clean Architecture, dependency inversion |
+| **向内保护** | 最受保护/最有价值 | 第一道防线 | 纵深防御、爆炸半径 |
+| **向内依赖** | 最抽象/最稳定 | 最具体/最易变 | Clean Architecture、依赖倒置 |
 
-### Boundary Emphasis
-Ring boundaries are where the action happens — where verification, translation, or protection occurs:
-- Show boundaries as **thick lines** (thicker than ring fill)
-- Add **gate icons** (lock, shield, checkpoint) at boundaries where verification occurs
-- Label boundaries with what happens there: "Authentication", "Input validation", "Sandboxing"
+### 强调边界
+环的边界是关键所在——验证、转换或防护都发生在这里：
+- 用**粗线**表示边界（比环填充更醒目）
+- 在发生验证的边界处添加**关卡图标**（锁、盾牌、检查点）
+- 标注边界处发生的事情："Authentication"、"Input validation"、"Sandboxing"
 
-## Density Limits
+## 密度上限
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 推荐 | 硬性上限 |
 |--------|-------------|--------------|
-| Rings | 3–5 | 7 |
-| Labels per ring | 2–4 | 6 |
-| Breach/flow arrows | 1–2 | 4 |
-| Boundary gate annotations | 3–5 | 8 |
-| Total text elements | 15–20 | 30 |
+| 环 | 3–5 | 7 |
+| 每个环的标签 | 2–4 | 6 |
+| 突破/流向箭头 | 1–2 | 4 |
+| 边界关卡标注 | 3–5 | 8 |
+| 文本元素总数 | 15–20 | 30 |
 
-## Layout Rules
+## 布局规则
 
-### Ring Sizing
-- **Equal ring width** — each ring should be approximately the same radial thickness
-- Don't let inner rings be proportionally tiny — this distorts visual importance
-- Center element radius ≈ smallest ring width
+### 环的尺寸
+- **环等宽** — 每个环的径向厚度应大致相同
+- 不要让内环按比例变得极小——这会扭曲视觉重要性
+- 中心元素半径 ≈ 最小环宽
 
-### Reading Order
-- Label rings from **inside out** or **outside in** — pick one and be consistent
-- If numbered, number from center outward (Ring 0 = center, Ring 1 = first layer, etc.)
-- Or number from outside in if showing an attack path (attacker starts outside)
+### 阅读顺序
+- 环标签**从内到外**或**从外到内** — 选择一种并保持一致
+- 如果编号，从中心向外编号（Ring 0 = 中心，Ring 1 = 第一层，依此类推）
+- 如果展示攻击路径，也可从外向内编号（攻击者从外部开始）
 
-### Text Placement
-- **Inside the ring**: Short labels, curved or straight along the band
-- **Outside with leader lines**: For detailed annotations — keeps rings clean
-- **Avoid crossing text over ring boundaries** — text belongs clearly to one ring
+### 文字放置
+- **环内**：简短标签，沿色带弯曲或平直排列
+- **环外加引线**：用于详细标注——保持环的干净
+- **避免文字跨越环边界** — 文字应明确属于某一个环
 
-### Quadrant Annotations
-For detailed rings, divide into quadrants or sectors:
-- Top-right: Primary capability/control for this layer
-- Bottom-right: Monitoring/detection at this layer
-- Bottom-left: Response/recovery at this layer
-- Top-left: Prevention/hardening at this layer
+### 象限标注
+对于细节较多的环，划分为象限或扇区：
+- 右上：该层的主要能力/控制
+- 右下：该层的监控/检测
+- 左下：该层的响应/恢复
+- 左上：该层的预防/加固
 
-## Color Conventions
+## 颜色约定
 
-### Warm-to-Cool Gradient (Defense-in-Depth)
-- **Red/warm center**: Highest value, needs most protection
-- **Orange → Yellow → Green → Blue outward**: Decreasing proximity to the core
-- Creates visual urgency toward the center
+### 暖到冷渐变（纵深防御）
+- **红色/暖色中心**：价值最高，最需要保护
+- **向外依次为橙 → 黄 → 绿 → 蓝**：离核心越来越远
+- 营造朝向中心的视觉紧迫感
 
-### Cool-to-Warm Gradient (Blast Radius)
-- **Blue/cool center**: The source of the blast
-- **Green → Yellow → Orange → Red outward**: Increasing blast damage
-- Shows impact expanding outward
+### 冷到暖渐变（爆炸半径）
+- **蓝色/冷色中心**：爆炸源
+- **向外依次为绿 → 黄 → 橙 → 红**：爆炸损害递增
+- 展示影响向外扩散
 
-### Distinct Hues (Clean Architecture / Strategic)
-- Each ring gets its own color from a harmonious palette
-- Ensures clear visual separation between layers
-- Works best with 3–4 rings
+### 不同色相（Clean Architecture / 战略）
+- 每个环从和谐的调色板中取一种专属颜色
+- 确保各层之间视觉分离清晰
+- 最适合 3–4 个环
 
-### Breach Visualization
-- **Attack arrow**: Red arrow cutting through rings from outside to inside
-- **Swiss Cheese overlay**: Gaps in ring boundaries showing where controls have holes
-- **Cascade failure shading**: Progressive darkening of rings as a failure propagates
+### 突破的可视化
+- **攻击箭头**：从外到内穿过各环的红色箭头
+- **瑞士奶酪叠加（Swiss Cheese overlay）**：环边界上的缺口，表示控制措施存在漏洞之处
+- **级联故障着色**：随着故障传播，环逐渐变暗
 
-## Specific Pattern: Agent Blast Radius
+## 具体模式：agent 爆炸半径
 
-For AI agent containment (the primary ADF use case):
+用于 AI agent 隔离（ADF 的主要用例）：
 
 ```
 Ring 5 (outermost): External Systems / Data Sources
@@ -134,37 +134,37 @@ Ring 2: Memory & State (context, long-term memory)
 Ring 1 (center): Model Inference (LLM core)
 ```
 
-**Unique duality**: The agent is both the **protected asset** (center needs defense from external threats) AND the **potential source of harm** (agent actions need containment from spreading outward). Show this with bidirectional arrows or dual-color boundary treatment.
+**独特的双重性**：agent 既是**受保护的资产**（中心需要抵御外部威胁），**又**是**潜在的危害来源**（需要防止 agent 的动作向外扩散）。用双向箭头或双色边界处理来展示这一点。
 
-**Boundary gates**: Model Armor (Ring 1→2), guardrails (Ring 2→3), sandboxing (Ring 3→4), auth/RBAC (Ring 4→5)
+**边界关卡**：Model Armor（Ring 1→2）、guardrails（Ring 2→3）、sandboxing（Ring 3→4）、auth/RBAC（Ring 4→5）
 
-## Concentric Rings vs. Nested Rectangles
+## 同心环与嵌套矩形
 
-| Rings | Rectangles |
+| 环 | 矩形 |
 |-------|-----------|
-| Conceptual symmetry — all directions equally protected | Asymmetric detail — different edges can show different aspects |
-| Better for abstract/strategic communication | Better for implementation detail |
-| Works with 3–5 layers | Works with any number of layers |
-| Harder to annotate densely | Easier to add detailed labels and sub-components |
-| Immediate visual "protection" metaphor | Better for showing actual deployment structure |
+| 概念上对称——所有方向受到同等保护 | 细节不对称——不同边可以展示不同方面 |
+| 更适合抽象/战略沟通 | 更适合实现细节 |
+| 适用于 3–5 层 | 适用于任意层数 |
+| 难以密集标注 | 更容易添加详细标签和子组件 |
+| 直观的视觉“防护”隐喻 | 更适合展示实际部署结构 |
 
-**Rule of thumb**: Use rings for conceptual/strategic diagrams, rectangles for implementation detail.
+**经验法则**：概念/战略图用环，实现细节用矩形。
 
-## Title Format
+## 标题格式
 
 `PROJECT — [Containment Model | Blast Radius | Architecture Layers]: [Focus]`
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正 |
 |-------------|-----|
-| Too many rings (8+) | Consolidate related layers or use nested rectangles instead |
-| Area distortion (tiny inner rings) | Use equal ring widths so all layers have comparable visual weight |
-| No reading order indicated | Number rings or clearly label inside-out vs. outside-in |
-| Cluttered annotations inside rings | Move detailed text to external callouts with leader lines |
-| Missing boundary labels | Show what happens at each ring boundary (the verification/control) |
-| Center element too small | The center should be the most visually prominent element |
-| Color without meaning | Every color must map to a documented meaning in the legend |
-| No legend | Include a legend mapping rings to their purpose and colors to their meaning |
-| Mixing abstraction levels | All rings should be at the same conceptual level (all security controls, or all architectural layers, not mixed) |
-| Showing only defense, no threat | Include at least one breach/attack arrow to show what the rings protect against |
+| 环太多（8+） | 合并相关层，或改用嵌套矩形 |
+| 面积失真（内环极小） | 使用等宽环，使所有层的视觉权重相当 |
+| 未指明阅读顺序 | 给环编号，或清楚标明从内到外还是从外到内 |
+| 环内标注杂乱 | 把详细文字移到带引线的外部标注 |
+| 缺少边界标签 | 展示每个环边界处发生什么（验证/控制） |
+| 中心元素太小 | 中心应是视觉上最突出的元素 |
+| 颜色没有含义 | 每种颜色都必须对应图例中写明的含义 |
+| 没有图例 | 包含图例，把环对应到其用途，把颜色对应到其含义 |
+| 混用抽象层级 | 所有环应处于同一概念层级（全是安全控制，或全是架构层，不混用） |
+| 只展示防御，没有威胁 | 至少包含一个突破/攻击箭头，展示这些环在防范什么 |

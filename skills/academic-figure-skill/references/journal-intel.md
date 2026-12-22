@@ -1,89 +1,89 @@
-# Journal-Specific Unwritten Preferences
+# 各期刊的不成文偏好
 
-This file captures tacit editorial and reviewer preferences — things that are NOT in the official author guidelines but that experienced authors learn through submission and revision. Content is structured by journal.
+本文件收录编辑和审稿人的隐性偏好，即官方作者指南中没有写明、但有经验的作者会在投稿和修改中逐渐了解的内容。内容按期刊组织。
 
 ---
 
 ## Nature Genetics
 
-**Overall Figure Style:**
-- Strong preference for multi-panel, information-dense figures (Nature Genetics readers expect comprehensive genetic evidence per figure)
-- Each main figure typically tells one complete genetic story arc: discovery → validation → mechanism → clinical relevance
-- Panel labels (a, b, c...) should follow a clear reading order — the narrative line between panels should be obvious without reading the caption
+**整体图风格：**
+- 强烈偏好多 panel、信息密集的图（Nature Genetics 的读者期望每张图都提供全面的遗传学证据）
+- 每张主图通常讲述一条完整的遗传学叙事弧：发现 → 验证 → 机制 → 临床相关性
+- Panel 标签（a、b、c...）应遵循清晰的阅读顺序：不读图注也应能看出 panel 之间的叙事线
 
-**Color Preferences:**
-- Favor cool-toned palettes (blues, teals, purples) for primary data. Warm colors (red, orange) reserved for emphasis
-- Manhattans: prefer dark blue alternating chromosomes, never rainbow chromosomes
-- GWAS/heatmap: use diverging blue-white-red (RdBu or custom equivalent), but the red extreme should be muted (not pure #FF0000)
+**颜色偏好：**
+- 主要数据偏向冷色调（蓝、青、紫）。暖色（红、橙）留作强调
+- Manhattan 图：偏好深蓝色交替的染色体，绝不用彩虹色染色体
+- GWAS/热图：使用蓝-白-红发散型配色（RdBu 或等效自定义配色），但红色端应柔和（不用纯 #FF0000）
 
-**Figure Caption Expectations:**
-- More technical detail expected than other Nature journals. Define every abbreviation, every statistical test used, every data transformation
+**图注要求：**
+- 比其他 Nature 期刊要求更多技术细节。定义每个缩写、使用的每种统计检验和每种数据变换
 
-**Common Desk Reject Triggers:**
-- Figures that tell multiple unrelated stories in one composite (sign of weak narrative focus)
-- Manhattan plots without clear significance threshold line and annotation of top hits
-- Heatmaps where row/column labels are illegible from overcrowding
+**常见直接拒稿（desk reject）诱因：**
+- 在一张组合图中讲述多个互不相关的故事（叙事焦点薄弱的表现）
+- Manhattan 图没有清晰的显著性阈值线，也没有标注最显著的命中位点
+- 热图的行/列标签因过于拥挤而无法辨认
 
 ---
 
 ## Nature Plants
 
-**Overall Figure Style:**
-- Photographic panels (plant phenotypes, micrographs, tissue sections) must share visual language with data panels
-- If a figure mixes photos and data plots, the photo panels typically come first (left to right, top to bottom), establishing the biological context before the quantitative analysis
+**整体图风格：**
+- 照片类 panel（植物表型、显微照片、组织切片）必须与数据 panel 共享同一视觉语言
+- 如果一张图混合了照片和数据图，照片 panel 通常排在前面（从左到右、从上到下），先确立生物学背景，再给出定量分析
 
-**Unwritten Rules for Micrographs:**
-- Scale bars: minimum length of ~10% of the image width; white or black depending on background; always described in caption
-- Magnification must be stated in caption, not just scale bar length
-- Fluorescence merge panels: always include individual channel panels alongside the merge (not just the merge in main figure and channels in supplement)
+**显微照片的不成文规则：**
+- 比例尺：最小长度约为图像宽度的 10%；根据背景选用白色或黑色；始终在图注中说明
+- 图注中必须写明放大倍数，而不仅是比例尺长度
+- 荧光合并 panel：始终在合并图旁附上各单通道 panel（不能只在主图放合并图、把各通道放进补充材料）
 
-**Figure Caption Expectation:**
-- Similar technical rigor to Nature Genetics, but emphasis on describing the biological material (genotype, growth conditions, developmental stage)
+**图注要求：**
+- 技术严谨程度与 Nature Genetics 相近，但更强调描述生物材料（基因型、生长条件、发育阶段）
 
-**Common Desk Reject Triggers:**
-- Microscopy images without scale bars (instant rejection from reviewers)
-- Data plots using default Excel/Prism styling (Nature Plants expects polished, custom-styled figures)
-- Inconsistent color mapping for the same treatment across different panels
+**常见直接拒稿（desk reject）诱因：**
+- 显微图像没有比例尺（会被审稿人立即拒稿）
+- 数据图使用 Excel/Prism 默认样式（Nature Plants 期望精致的、自定义样式的图）
+- 同一处理在不同 panel 中的颜色映射不一致
 
 ---
 
 ## Cell Systems
 
-**Overall Figure Style:**
-- Computation/modeling-focused journal — figures must communicate both biological insight AND computational methodology clearly
-- Cartoon/schematic diagrams are expected and encouraged (unlike Nature Genetics where they're secondary)
-- Schematic panels typically use muted non-data colors (greys, light blues) distinct from data panel colors
+**整体图风格：**
+- 以计算/建模为重点的期刊：图必须同时清楚传达生物学洞见和计算方法
+- 期望并鼓励使用卡通/示意图（不同于 Nature Genetics，在那里它们是次要的）
+- 示意图 panel 通常使用柔和的非数据颜色（灰色、浅蓝色），与数据 panel 的颜色区分开
 
-**Unwritten Rules:**
-- Network and interactome diagrams: node size and edge thickness must be mapped to quantitative properties (never arbitrary), with the mapping explained in caption
-- t-SNE/UMAP figures: color scales must be perceptually uniform; label clusters with biologically meaningful names, not numbers
-- Model performance plots (ROC, PR curves): include AUROC/AUPR values on the plot; show both training and test set performance
+**不成文规则：**
+- 网络图和相互作用组图：节点大小和边的粗细必须映射到定量属性（绝不能随意设定），并在图注中解释映射方式
+- t-SNE/UMAP 图：色阶必须感知均匀；用有生物学意义的名称标注聚类，而不是用编号
+- 模型性能图（ROC、PR 曲线）：在图上标出 AUROC/AUPR 值；同时显示训练集和测试集的性能
 
-**Common Desk Reject Triggers:**
-- Figure overload — trying to cram data + schematic + model diagram into one undersized panel set
-- Default R plotting aesthetics (base R plot() output clearly visible)
-- Missing statistical details in methods/models described in figures
+**常见直接拒稿（desk reject）诱因：**
+- 图过载：试图把数据 + 示意图 + 模型图塞进一组过小的 panel
+- 默认的 R 绘图外观（明显能看出是 base R plot() 的输出）
+- 图中描述的方法/模型缺少统计细节
 
 ---
 
-## Adding New Journals
+## 添加新期刊
 
-When adding a new journal entry, follow this template:
+添加新的期刊条目时，遵循以下模板：
 
 ```markdown
-## [Journal Name]
+## [期刊名称]
 
-**Overall Figure Style:**
-[2-3 sentences about what characterizes this journal's visual style]
+**整体图风格：**
+[用 2-3 句话概括该期刊视觉风格的特点]
 
-**Unwritten Rules:**
-- [Specific rule with rationale]
+**不成文规则：**
+- [具体规则及理由]
 
-**Common Desk Reject Triggers:**
-- [Trigger item]
+**常见直接拒稿（desk reject）诱因：**
+- [诱因条目]
 
-**Figure Caption Expectation:**
-[Any special expectations for captions]
+**图注要求：**
+[对图注的任何特殊要求]
 ```
 
-Sources: accumulated from published papers, editorial guidelines, and author experiences. Update as new patterns emerge from revision cases (see `revision-cases.md`).
+来源：从已发表论文、编辑指南和作者经验中积累。随着修改案例中出现新模式而更新（见 `revision-cases.md`）。

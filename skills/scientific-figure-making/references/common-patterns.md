@@ -1,74 +1,74 @@
-# Common Patterns for Publication Figures
+# 发表级图表的常用模式
 
-These patterns are used across the repository for consistent, publication-ready figures. Apply them when building bar charts, multi-panel layouts, and print-safe graphics. Step-by-step flows that use many of these ideas are in [tutorials.md](tutorials.md); for chart types not covered there, use the closing section of that file and [demos.md](demos.md).
-
----
-
-## Ultra-wide aspect for multi-metric panels
-
-For 3-4 metrics or many categories in a single row, use a wide canvas so bars/labels don't crowd vertically.
-
-- **Example:** `figsize=(45, 12)` or `(28, 6)`.
-- **Rule:** Width often 3-4× height for comparison bars.
-- **Why:** Lets the reader scan left-to-right without squinting; keeps y-axis and legend readable.
+整个仓库都使用这些模式来保证图表一致、达到发表级水准。制作柱状图、多 panel 布局和印刷可辨的图形时应用它们。用到其中许多思路的分步流程见 [tutorials.md](tutorials.md)；那里未涵盖的图表类型，参阅该文件的最后部分和 [demos.md](demos.md)。
 
 ---
 
-## Dedicated legend panel
+## 多指标 panel 使用超宽画幅
 
-When multiple curves or groups make the legend large, put it in its own subplot so it doesn't cover data.
+一行内有 3-4 个指标或许多类别时，使用宽画布，避免柱/标签在纵向上拥挤。
 
-- **Steps:**
-  1. Create one extra subplot (e.g. last in the grid).
-  2. Call `ax.set_axis_off()` on that axis.
-  3. Build the legend on that axis (e.g. gather handles/labels from other axes and call `ax.legend(handles, labels)` there), or use a single legend that you place in the extra axis.
-- **Result:** Data panels stay clean; legend is fully visible.
+- **示例**：`figsize=(45, 12)` 或 `(28, 6)`。
+- **规则**：对比柱状图的宽度通常为高度的 3-4 倍。
+- **原因**：读者可以从左到右浏览而不必费力辨认；y 轴和图例保持可读。
 
 ---
 
-## Categorical bars without x-tick labels
+## 专用图例 panel
 
-When the x-axis is "method" or "condition" and the legend already identifies them, hide x ticks and rely on the legend/title.
+多条曲线或多个组使图例变大时，把图例放进单独的子图，避免遮挡数据。
 
-- **Code:** `ax.set_xticks([])` or set tick labels to empty.
-- **Use when:** Many methods across multiple metrics; names are in the legend or panel title.
-
----
-
-## Dynamic y-axis scaling
-
-Tighten y-limits to the relevant range so differences are visible instead of squashed.
-
-- **Idea:** Use something like `data.min() - margin` to `data.max() + margin` (e.g. margin = small fraction of range or one std).
-- **Avoid:** Fixed 0-100 when all values are in 85-95; use e.g. 80-100 instead.
+- **步骤**：
+  1. 创建一个额外子图（例如网格中的最后一个）。
+  2. 在该坐标轴上调用 `ax.set_axis_off()`。
+  3. 在该坐标轴上构建图例（例如从其他坐标轴收集 handles/labels，并在此处调用 `ax.legend(handles, labels)`），或使用放在这个额外坐标轴中的单个图例。
+- **结果**：数据 panel 保持干净；图例完整可见。
 
 ---
 
-## Bar edge and hatch for print-safe separation
+## 不带 x 刻度标签的分类柱状图
 
-Bars that differ only by fill can blur in grayscale. Use edges and optional hatching.
+x 轴是“方法”或“条件”且图例已经标明时，隐藏 x 刻度，依靠图例/标题。
 
-- **Edges:** `edgecolor='black'`, `linewidth=1.5`-`3` for clear separation.
-- **Hatch:** Same color with different hatch (e.g. `'/'`, `'\\'`, `'.'`) for ablation or subgroups so they remain distinct in print.
+- **代码**：`ax.set_xticks([])`，或把刻度标签设为空。
+- **适用情况**：在多个指标上比较许多方法；名称已在图例或 panel 标题中。
 
 ---
 
-## Semantic color mapping
+## 动态 y 轴缩放
 
-Stick to the skill palette so "proposed vs baseline" is consistent across figures.
+把 y 轴范围收紧到相关区间，让差异清晰可见，而不是被压扁。
 
-- **Blues:** Proposed method / key result.
-- **Greens:** Improvements / positive variants.
-- **Reds:** Baselines / contrasts / alternatives.
-- **Neutral:** Reference or background categories.
-- **Highlight:** Single callout only.
+- **思路**：使用类似 `data.min() - margin` 到 `data.max() + margin` 的范围（例如 margin = 数据范围的一小部分或一个标准差）。
+- **避免**：所有数值都在 85-95 时使用固定的 0-100；应改用例如 80-100。
 
-See [design-theory.md](design-theory.md) for the full palette and [api.md](api.md) for `PALETTE` and `DEFAULT_COLORS`.
+---
 
-## Related files
+## 用柱边框和 hatch 保证印刷可辨
 
-- [SKILL.md](../SKILL.md) — When to load this skill
-- [api.md](api.md) — `PALETTE`, helpers, validation
-- [demos.md](demos.md) — Real scripts mirroring these patterns
-- [design-theory.md](design-theory.md) — Visual and color theory
-- [tutorials.md](tutorials.md) — Walkthroughs that apply these patterns
+仅靠填充色区分的柱在灰度下可能混在一起。使用边框和可选的 hatch 填充纹理。
+
+- **边框**：`edgecolor='black'`、`linewidth=1.5`-`3`，得到清晰分隔。
+- **Hatch**：消融或子组使用相同颜色、不同 hatch（例如 `'/'`、`'\\'`、`'.'`），使其在印刷时仍可区分。
+
+---
+
+## 语义颜色映射
+
+坚持使用本 skill 的配色，让“所提方法 vs baseline”在各图之间保持一致。
+
+- **蓝色**：所提方法 / 关键结果。
+- **绿色**：提升 / 正向变体。
+- **红色**：baseline / 对比 / 替代方案。
+- **中性色**：参考或背景类别。
+- **高亮色**：仅用于单个重点标注。
+
+完整配色见 [design-theory.md](design-theory.md)，`PALETTE` 和 `DEFAULT_COLORS` 见 [api.md](api.md)。
+
+## 相关文件
+
+- [SKILL.md](../SKILL.md) — 何时加载本 skill
+- [api.md](api.md) — `PALETTE`、辅助函数、校验
+- [demos.md](demos.md) — 体现这些模式的真实脚本
+- [design-theory.md](design-theory.md) — 视觉与色彩理论
+- [tutorials.md](tutorials.md) — 应用这些模式的演练

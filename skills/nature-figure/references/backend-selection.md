@@ -1,100 +1,77 @@
-# Backend Selection
+# 后端选择
 
-At the start of a figure task, ask the user to choose **Python or R** if they have
-not already specified a backend. This is a blocking gate: stop after asking and wait
-for the user's answer. Do not infer Python just because the task involves simulation,
-NumPy-like data, or custom layout, and do not infer R just because the task is biological
-or omics-adjacent.
+开始绘图任务时，如果用户尚未指定后端，请用户选择 **Python 或 R**。这是阻塞性关卡：提问后停下，等待用户回答。不要仅因为任务涉及模拟、类 NumPy 数据或自定义布局就推断用 Python，也不要仅因为任务与生物学或组学相关就推断用 R。
 
-Use the decision table only in either of these cases:
+只在以下任一情况下使用决策表：
 
-- the user explicitly asks you to recommend or choose the backend;
-- the user provides an unambiguous language-specific workflow or file, such as an `.R`
-  script, RDS object, Python notebook, or existing Python plotting code.
+- 用户明确要求你推荐或选择后端；
+- 用户提供了明确属于某种语言的工作流或文件，例如 `.R` 脚本、RDS 对象、Python notebook 或已有的 Python 绘图代码。
 
-## Quick decision table
+## 快速决策表
 
-| Recommend R when | Recommend Python when |
+| 推荐 R 的情况 | 推荐 Python 的情况 |
 |---|---|
-| The user brings R scripts, RData/RDS, Seurat objects, DESeq2/limma outputs, survival models, or ggplot templates | The data pipeline is already Python, NumPy/Pandas arrays, PyTorch/TensorFlow outputs, image arrays, or simulation output |
-| The target plot is `ggplot2`, `patchwork`, `ComplexHeatmap`, `ggtree`, `circlize`, `survminer`, `maftools`, or Seurat/UMAP-heavy | The target plot needs low-level custom layout, Matplotlib patches, image plates, subplot mosaics, or custom drawing primitives |
-| The user provides an R template collection or an existing R plotting workflow | The user wants a self-contained script with matplotlib/seaborn/statsmodels and no R dependency |
-| Heatmap annotations are biologically rich and multi-layered | Image panels and quantitative panels need tight pixel/axis control |
+| 用户带来 R 脚本、RData/RDS、Seurat 对象、DESeq2/limma 输出、生存模型或 ggplot 模板 | 数据管线已经是 Python、NumPy/Pandas 数组、PyTorch/TensorFlow 输出、图像数组或模拟输出 |
+| 目标图以 `ggplot2`、`patchwork`、`ComplexHeatmap`、`ggtree`、`circlize`、`survminer`、`maftools` 或 Seurat/UMAP 为主 | 目标图需要底层自定义布局、Matplotlib patches、图像版、子图 mosaic 或自定义绘图图元 |
+| 用户提供了 R 模板集或已有的 R 绘图工作流 | 用户想要使用 matplotlib/seaborn/statsmodels 且不依赖 R 的自包含脚本 |
+| 热图注释的生物学信息丰富且有多层 | 图像 panel 和定量 panel 需要精细的像素/坐标轴控制 |
 
-If either backend can do the job, honor the user's preference. Do not switch
-backends for aesthetics alone.
+如果两种后端都能胜任，尊重用户的偏好。不要只为美观而切换后端。
 
-## Backend exclusivity rule
+## 后端独占规则
 
-Backend choice is not just a syntax preference; it defines the graphics engine for
-the entire deliverable. Once Python or R has been selected, use that backend for
-all of the following:
+后端选择不只是语法偏好，它决定了整个交付物的图形引擎。选定 Python 或 R 之后，以下所有工作都使用该后端：
 
-- plotting scripts;
-- mock/simulated data examples that include plotting;
-- preview PNG/TIFF files;
-- SVG/PDF/TIFF exports;
-- visual QA renders and final layout checks.
+- 绘图脚本；
+- 包含绘图的模拟数据示例；
+- PNG/TIFF 预览文件；
+- SVG/PDF/TIFF 导出；
+- 视觉 QA 渲染和最终布局检查。
 
-Do not generate a substitute preview or export with the non-selected backend. For
-example, if the user selected R and `Rscript` is missing, do not use Python/matplotlib
-to approximate the figure. If the user selected Python and `matplotlib` or another
-required Python plotting package is missing, do not use R/ggplot2/ComplexHeatmap to
-approximate the figure. Stop, report the selected-backend blocker, and provide the
-selected-backend script plus install/run instructions or request permission to install
-the selected-backend dependencies.
+不要用未选中的后端生成替代预览或导出。例如，用户选了 R 而缺少 `Rscript` 时，不要用 Python/matplotlib 近似这张图。用户选了 Python 而缺少 `matplotlib` 或其他必需的 Python 绘图包时，不要用 R/ggplot2/ComplexHeatmap 近似这张图。停下，报告所选后端的阻塞原因，并提供所选后端的脚本及安装/运行说明，或请求安装所选后端依赖的许可。
 
-The non-selected language is allowed only for non-visual utility work, such as
-listing files, checking CSV dimensions, decompressing an archive, or converting a
-data file before the selected backend draws the figure. It must not import plotting
-libraries, open graphics devices, save image/vector files, or decide visual layout.
+未选中的语言只允许用于非视觉的辅助工作，例如在所选后端绘图之前列出文件、检查 CSV 维度、解压归档或转换数据文件。它不得导入绘图库、打开图形设备、保存图像/矢量文件或决定视觉布局。
 
-## Default stacks
+## 默认技术栈
 
 ### R
 
-- Core plotting: `ggplot2`
-- Multi-panel assembly: `patchwork`
-- Heatmaps: `ComplexHeatmap`, `circlize`
-- Direct labels: `ggrepel`
-- Survival/clinical: `survival`, `survminer`, `forestplot`, `ggplot2`
-- Single-cell/omics: `Seurat`, `SingleCellExperiment`, `ComplexHeatmap`, `ggtree`
-- Export: `svglite`, `grDevices::cairo_pdf`, `ragg`
+- 核心绘图：`ggplot2`
+- 多 panel 组装：`patchwork`
+- 热图：`ComplexHeatmap`、`circlize`
+- 直接标注：`ggrepel`
+- 生存/临床：`survival`、`survminer`、`forestplot`、`ggplot2`
+- 单细胞/组学：`Seurat`、`SingleCellExperiment`、`ComplexHeatmap`、`ggtree`
+- 导出：`svglite`、`grDevices::cairo_pdf`、`ragg`
 
 ### Python
 
-- Core plotting: `matplotlib`
-- Statistical plots: `seaborn`
-- Layout: `subplot_mosaic`, `GridSpec`
-- Tables/model output: `pandas`, `numpy`, `statsmodels`
-- Images: `matplotlib.imshow`, `skimage`, `tifffile` when needed
-- Export: `fig.savefig(... .svg/.pdf/.tiff)`, `svg.fonttype='none'`,
-  `pdf.fonttype=42`
+- 核心绘图：`matplotlib`
+- 统计图：`seaborn`
+- 布局：`subplot_mosaic`、`GridSpec`
+- 表格/模型输出：`pandas`、`numpy`、`statsmodels`
+- 图像：`matplotlib.imshow`、`skimage`，需要时使用 `tifffile`
+- 导出：`fig.savefig(... .svg/.pdf/.tiff)`、`svg.fonttype='none'`、`pdf.fonttype=42`
 
-## Mixed workflow rule
+## 混合工作流规则
 
-Use the selected plotting backend for final assembly and all visual output. A mixed
-workflow is reasonable only when the non-selected language performs non-visual data
-preparation and the selected backend assembles the figure. In that case:
+最终组装和所有视觉输出都使用选定的绘图后端。只有当未选中的语言负责非视觉的数据准备、由选定后端组装图时，混合工作流才是合理的。此时：
 
-1. Export clean source data as CSV/TSV with stable column names.
-2. Assemble the final figure in the selected backend.
-3. Keep the source-data file next to the plotting script.
-4. Do not stitch, preview, QA-render, or export final image/vector outputs from the
-   non-selected backend unless the user explicitly changes the selected backend.
+1. 把干净的源数据导出为列名稳定的 CSV/TSV。
+2. 在选定后端中组装最终图。
+3. 把源数据文件放在绘图脚本旁边。
+4. 除非用户明确更改选定的后端，否则不要用未选中的后端拼接、预览、做 QA 渲染或导出最终图像/矢量输出。
 
-## Recommendation language
+## 推荐措辞
 
-Use direct language:
+措辞要直接：
 
 ```text
-For this figure I recommend R because the main burden is ComplexHeatmap-style
-omics annotation and patchwork assembly. I will still keep the export contract
-SVG/PDF/TIFF with editable text.
+这张图我推荐用 R，因为主要工作量在于 ComplexHeatmap 式的组学注释和
+patchwork 组装。导出契约仍保持 SVG/PDF/TIFF，且文本可编辑。
 ```
 
 ```text
-For this figure I recommend Python because the key panel is a custom image plate
-with quantitative overlays and a subplot_mosaic layout. Matplotlib gives tighter
-control over the raster and vector layers.
+这张图我推荐用 Python，因为关键 panel 是带定量叠加层的自定义图像版，
+并采用 subplot_mosaic 布局。Matplotlib 对栅格层和矢量层的控制更精细。
 ```

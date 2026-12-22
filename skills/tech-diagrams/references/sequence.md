@@ -1,197 +1,197 @@
-# Sequence Diagram Reference
+# 时序图参考
 
-> Deep reference for Sequence diagrams. Supplements `diagram-types.md` with guidance from UML best practices, C4 dynamic diagrams, Google Cloud Architecture patterns, and multi-agent system conventions.
+> 时序（Sequence）图的深度参考。本文补充 `diagram-types.md`，内容取自 UML 最佳实践、C4 动态图、Google Cloud Architecture 模式和多 agent 系统惯例。
 >
-> **Sources**: ZenUML, c4model.com (Simon Brown), CodeAnt AI, Creately, AWS multi-agent patterns, Google Cloud Architecture Center conventions.
+> **来源**：ZenUML、c4model.com（Simon Brown）、CodeAnt AI、Creately、AWS 多 agent 模式、Google Cloud Architecture Center 惯例。
 
-## What is a Sequence Diagram?
+## 什么是时序图？
 
-A sequence diagram shows **how elements collaborate at runtime** to implement a specific scenario, use case, or feature. Time flows top-to-bottom. Participants are arranged left-to-right across the top with vertical lifelines. Horizontal arrows between lifelines show interactions in temporal order.
+时序图展示**各元素在运行时如何协作**，以实现特定的场景、用例或功能。时间自上而下流动。参与者在顶部从左到右排列，各有一条垂直生命线。生命线之间的水平箭头按时间顺序表示交互。
 
-- **Scope**: One scenario, one user journey, one feature flow
-- **Primary elements**: Participants (components, services, agents, external systems, people)
-- **Audience**: Developers, architects, technical leads
-- **C4 alignment**: Equivalent to a C4 "Dynamic Diagram" in sequence style
+- **范围**：一个场景、一段用户历程、一个功能流程
+- **主要元素**：参与者（组件、服务、agent、外部系统、人员）
+- **受众**：开发者、架构师、技术负责人
+- **与 C4 的对应**：相当于以时序形式呈现的 C4 “动态图”（Dynamic Diagram）
 
-## When to Use
+## 何时使用
 
-Use sequence diagrams **sparingly** — only for flows that are hard to understand from static diagrams (C1/C2/C3) alone. Good candidates:
-- Multi-step orchestration with non-obvious ordering
-- Flows involving delegation chains (agent → sub-agent → external system)
-- Scenarios where the temporal ordering matters (e.g., "data must be fetched before prediction can run")
-- Request-response lifecycles that cross multiple system boundaries
+**少量使用**时序图，只用于仅凭静态图（C1/C2/C3）难以理解的流程。适合的情况：
+- 顺序不明显的多步编排
+- 涉及委派链的流程（agent → 子 agent → 外部系统）
+- 时间顺序很重要的场景（例如“必须先取得数据，才能运行预测”）
+- 跨越多个系统边界的请求-响应生命周期
 
-## Density Limits
+## 密度限制
 
-| Element | Limit | Notes |
+| 元素 | 限制 | 说明 |
 |---------|-------|-------|
-| Participants | **6–9 max** | 7 ± 2 sweet spot (Miller's Law). Fewer is better. |
-| Messages | **15–20 max** | Beyond ~20, vertical length kills comprehension |
-| Fragment nesting | **1–2 levels max** | More than 2 nested alt/loop/par → split diagrams |
-| Return arrows | **Always show** | Omitting returns creates sync/async ambiguity |
+| 参与者 | **最多 6–9 个** | 最佳范围是 7 ± 2（米勒定律）。越少越好。 |
+| 消息 | **最多 15–20 条** | 超过约 20 条时，纵向长度会让图难以理解 |
+| 片段嵌套 | **最多 1–2 层** | 嵌套的 alt/loop/par 超过 2 层 → 拆图 |
+| 返回箭头 | **始终展示** | 省略返回会造成同步/异步歧义 |
 
-If over limits, split by: sub-scenario, phase, or use `ref` fragments to point to sub-sequences.
+如果超出限制，按以下方式拆分：按子场景、按阶段，或用 `ref` 片段指向子时序。
 
-## Participant Ordering
+## 参与者排序
 
-1. **Initiator (person/client) on the far left**
-2. **Remaining participants left-to-right by first appearance** in the flow
-3. **Terminal systems (databases, external APIs) on the far right**
-4. This ordering minimizes arrow crossing — arrows mostly flow left-to-right
+1. **发起者（人员/客户端）放在最左侧**
+2. **其余参与者按在流程中首次出现的顺序从左到右排列**
+3. **终端系统（数据库、外部 API）放在最右侧**
+4. 这种排序可以尽量减少箭头交叉，箭头大多从左向右流动
 
-## Labeling Convention
+## 标签约定
 
-### Participants
-- **Short, role-based names**: "Root Agent", "Databricks", "Business User" — not instance names or class names
-- **Must match C4 static model**: Use the exact same names from your C1/C2/C3 diagrams
-- **Include technology subtitle**: Same two-line card format as static diagrams (name + technology/role)
+### 参与者
+- **简短、基于角色的名称**："Root Agent"、"Databricks"、"Business User"，不用实例名或类名
+- **必须与 C4 静态模型一致**：使用与 C1/C2/C3 图中完全相同的名称
+- **包含技术副标题**：采用与静态图相同的两行卡片格式（名称 + 技术/角色）
 
-### Messages (Arrow Labels)
-- **Every arrow MUST have a label** — never leave arrows unlabeled
-- **Verb-phrase format**: "Delegates prescriptive question", "Queries bot APIs", "Returns prediction"
-- **Consistent abstraction level**: Don't mix HTTP-level detail (`POST /api/v2/predict`) with conceptual labels (`Send prediction request`) in the same diagram. Pick one level.
-- **Short labels preferred**: 2–6 words. Put protocol details in a legend if needed.
+### 消息（箭头标签）
+- **每个箭头都必须有标签**，绝不留下没有标签的箭头
+- **动词短语格式**："Delegates prescriptive question"、"Queries bot APIs"、"Returns prediction"
+- **抽象级别一致**：不要在同一张图中混用 HTTP 级细节（`POST /api/v2/predict`）和概念性标签（`Send prediction request`）。选定一个级别。
+- **优先使用短标签**：2–6 个词。必要时把协议细节放进图例。
 
-### Numbered Steps
-- **Number every interaction** — use filled blue circles (#4285F4) with white numbers (Google Cloud pattern)
-- Numbers follow **temporal order** for the specific scenario
-- Place numbers ON or adjacent to the arrow they describe
-- Return arrows get their own number (don't skip them)
+### 步骤编号
+- **给每次交互编号**：使用蓝色实心圆（#4285F4）配白色数字（Google Cloud 模式）
+- 编号遵循该特定场景的**时间顺序**
+- 把编号放在其描述的箭头上，或紧邻该箭头
+- 返回箭头有自己的编号（不要跳过）
 
-## Arrow Styles
+## 箭头样式
 
-| Arrow Style | Meaning | When to Use |
+| 箭头样式 | 含义 | 何时使用 |
 |-------------|---------|-------------|
-| Solid line, filled arrowhead | Synchronous call / direct invocation | External API calls, tool invocations |
-| Dashed line, open arrowhead | Return / response | Every response to a synchronous call |
-| Dashed line, filled arrowhead | Asynchronous message / delegation | Agent delegation, event publishing |
-| Self-arrow (loop back) | Internal processing | LLM reasoning, local computation |
+| 实线，实心箭头 | 同步调用 / 直接调用 | 外部 API 调用、工具调用 |
+| 虚线，开放箭头 | 返回 / 响应 | 对同步调用的每次响应 |
+| 虚线，实心箭头 | 异步消息 / 委派 | agent 委派、事件发布 |
+| 自箭头（回到自身） | 内部处理 | LLM 推理、本地计算 |
 
-## Activation Bars
+## 激活条
 
-- Thin rectangles on lifelines during the period when a participant is actively processing
-- Show them for **synchronous blocking calls** — the caller's bar stays active while waiting
-- Helps readers see which participants are "busy" at any point in time
-- Optional but recommended for clarity in multi-step flows
+- 参与者正在处理时，在其生命线上画出细长矩形
+- 为**同步阻塞调用**展示激活条：等待期间调用方的激活条保持激活
+- 帮助读者看出任意时刻哪些参与者处于“忙碌”状态
+- 可选，但在多步流程中建议使用，以提高清晰度
 
-## Fragment Usage
+## 片段用法
 
-Use fragments sparingly:
+谨慎使用片段：
 
-| Fragment | Purpose | Example |
+| 片段 | 用途 | 示例 |
 |----------|---------|---------|
-| `alt` | Conditional branching | "If prescriptive question / else data query" |
-| `opt` | Optional step | "If cache miss, fetch from API" |
-| `loop` | Repeated interaction | "Retry up to 3 times" |
-| `par` | Parallel execution | "Fetch data from Source A and Source B simultaneously" |
-| `ref` | Sub-sequence reference | "See: Authentication Flow diagram" |
+| `alt` | 条件分支 | "If prescriptive question / else data query" |
+| `opt` | 可选步骤 | "If cache miss, fetch from API" |
+| `loop` | 重复交互 | "Retry up to 3 times" |
+| `par` | 并行执行 | "Fetch data from Source A and Source B simultaneously" |
+| `ref` | 引用子时序 | "See: Authentication Flow diagram" |
 
-**Rules:**
-- Max 1–2 nesting levels
-- Prefer **separate diagrams per scenario** over complex alt fragments
-- Use `ref` to extract reusable sub-sequences
-- Label every fragment with a clear guard condition
+**规则：**
+- 最多嵌套 1–2 层
+- 优先**为每个场景单独画图**，不用复杂的 alt 片段
+- 用 `ref` 抽取可复用的子时序
+- 为每个片段标注清晰的守卫条件
 
-## Agent-Specific Conventions
+## agent 专用约定
 
-When diagramming multi-agent AI systems:
+绘制多 agent AI 系统时：
 
-### Participant Types
-| Participant | Visual Treatment | Position |
+### 参与者类型
+| 参与者 | 视觉处理 | 位置 |
 |-------------|-----------------|----------|
-| User / Client | Person card (tinted background) | Far left |
-| Orchestrator Agent | Agent card (head-cogwheel icon) | Left-center |
-| Sub-Agent | Agent card (same icon, different name) | Center |
-| External System | System card (provider icon) | Right |
-| LLM Endpoint | System card | Far right (or shown as infrastructure) |
-| Shared Infrastructure | Horizontal band or note | Bottom |
+| 用户 / 客户端 | 人员卡片（浅色背景） | 最左侧 |
+| 编排 agent | agent 卡片（头部齿轮图标） | 中间偏左 |
+| 子 agent | agent 卡片（图标相同，名称不同） | 中间 |
+| 外部系统 | 系统卡片（服务商图标） | 右侧 |
+| LLM 端点 | 系统卡片 | 最右侧（或作为基础设施展示） |
+| 共享基础设施 | 水平带或注释 | 底部 |
 
-### Delegation Patterns
+### 委派模式
 
-**Hierarchical delegation** (most common):
+**层级委派**（最常见）：
 ```
 User → Orchestrator → Sub-Agent → External System
                    ← results ←
          ← response ←
 ```
-- Dashed arrows for internal delegation (orchestrator → sub-agent)
-- Solid arrows for external calls (agent → API)
-- Return arrows trace back through the chain
+- 内部委派用虚线箭头（编排器 → 子 agent）
+- 外部调用用实线箭头（agent → API）
+- 返回箭头沿调用链原路返回
 
-**Two-step orchestration** (agent coordinates multiple calls):
+**两步编排**（agent 协调多次调用）：
 ```
 User → Orchestrator → Sub-Agent A → External A (Step 1: get data)
                     → External B (Step 2: process data)
        ← response ←
 ```
-- Label steps explicitly: "Step 1: Data request", "Step 2: Predict"
-- Show the temporal dependency clearly (Step 2 depends on Step 1's result)
+- 明确标注步骤："Step 1: Data request"、"Step 2: Predict"
+- 清楚展示时间依赖（Step 2 依赖 Step 1 的结果）
 
-### LLM Inference
-- If LLM calls are the **focus** of the diagram → show LLM as a participant with explicit prompt/completion arrows
-- If LLM calls are **infrastructure** (every agent uses it) → show as a note or unnumbered infrastructure band at the bottom
-- Don't show every internal LLM reasoning step unless that's the diagram's purpose
+### LLM 推理
+- 如果 LLM 调用是图的**焦点** → 把 LLM 展示为参与者，并画出明确的 prompt/completion 箭头
+- 如果 LLM 调用是**基础设施**（每个 agent 都使用） → 展示为注释，或底部不编号的基础设施带
+- 除非这就是该图的目的，否则不要展示每个 LLM 内部推理步骤
 
-### Self-Messages
-Use self-arrows (arrow from participant back to itself) for:
-- Internal LLM reasoning / prompt composition
-- Result assembly / formatting
-- Decision logic ("classify intent")
-Keep these to 1–2 per diagram — too many clutters the flow.
+### 自消息
+自箭头（从参与者指回自身的箭头）用于：
+- LLM 内部推理 / prompt 组装
+- 结果汇总 / 格式化
+- 决策逻辑（"classify intent"）
+每张图只保留 1–2 个，过多会让流程变得杂乱。
 
-## Layout Rules
+## 布局规则
 
-### Spatial Arrangement
-- **Participants across the top** as cards with lifelines dropping down
-- **Messages horizontal** between lifelines, flowing left-to-right for requests
-- **Return arrows below** their corresponding request (parallel, slight vertical gap)
-- **Time flows top-to-bottom** — later interactions are lower on the diagram
-- **Consistent vertical spacing** between messages (compressed areas imply "unimportant")
+### 空间排布
+- **参与者横排在顶部**，呈卡片形式，生命线向下延伸
+- **消息水平**画在生命线之间，请求从左向右流动
+- **返回箭头位于**对应请求的**下方**（平行，略留垂直间隙）
+- **时间自上而下流动**，越晚的交互在图中越靠下
+- 消息之间**垂直间距一致**（压缩的区域会暗示“不重要”）
 
-### Whitespace and Grouping
-- **Group related interactions visually** — leave vertical gaps between logically distinct phases
-- Phase labels as notes on the left margin (e.g., "Phase 1: Data Retrieval", "Phase 2: Analysis")
-- Minimum 40px between elements for readability
+### 留白与分组
+- **在视觉上把相关交互分组**：在逻辑上不同的阶段之间留出垂直间隙
+- 在左侧页边用注释标出阶段（例如 "Phase 1: Data Retrieval"、"Phase 2: Analysis"）
+- 元素之间至少留 40px，保证可读性
 
-### Infrastructure
-- **Shared infrastructure** (LLM proxy, auth middleware) can be shown as:
-  - A participant (if interactions with it are important)
-  - A horizontal band at the bottom (if it's background context)
-  - A note annotation (if it's purely informational)
-- **Unnumbered** if it's not part of the primary flow
+### 基础设施
+- **共享基础设施**（LLM 代理、认证中间件）可以展示为：
+  - 参与者（如果与它的交互很重要）
+  - 底部的水平带（如果它是背景上下文）
+  - 注释标注（如果它纯粹提供信息）
+- 如果不属于主流程，则**不编号**
 
-## Common Anti-Patterns
+## 常见反模式
 
-| Anti-Pattern | Why It's Bad | Fix |
+| 反模式 | 为什么不好 | 修正方法 |
 |---|---|---|
-| **"God diagram"** — entire system in one sequence | Unreadable, unmaintainable | One diagram per scenario/use case |
-| **Unlabeled messages** | Readers guess at meaning | Always label with verb phrase |
-| **Missing return arrows** | Ambiguous: sync vs async? fire-and-forget? | Always show returns (dashed) |
-| **Too many nested fragments** | Cognitive overload | Split into separate diagrams |
-| **Inconsistent abstraction** | Mixing HTTP verbs with business concepts | Pick one level per diagram |
-| **Participant ordering by alphabet** | Creates unnecessary arrow crossing | Order by flow sequence |
-| **Showing every error path inline** | Clutters the happy path | Separate diagrams for error flows |
-| **Numbering across branches** | Implies single sequence when paths are optional | Separate diagrams per path (multi-view) |
+| **“上帝图”**：把整个系统放进一张时序图 | 不可读、不可维护 | 每个场景/用例一张图 |
+| **消息没有标签** | 读者只能猜测含义 | 始终用动词短语标注 |
+| **缺少返回箭头** | 有歧义：同步还是异步？发出后不管？ | 始终展示返回（虚线） |
+| **嵌套片段过多** | 认知过载 | 拆成多张图 |
+| **抽象级别不一致** | 把 HTTP 动词和业务概念混在一起 | 每张图选定一个级别 |
+| **按字母顺序排列参与者** | 造成不必要的箭头交叉 | 按流程顺序排列 |
+| **内联展示每条错误路径** | 让正常路径变得杂乱 | 为错误流程单独画图 |
+| **跨分支编号** | 路径本是可选的，却暗示成单一序列 | 每条路径单独画图（多视图） |
 
-## Relationship to C4 Static Diagrams
+## 与 C4 静态图的关系
 
-- **Participants MUST match elements from your C4 model** — same names, same types
-- A sequence diagram is a **runtime view** of a C4 static model
-- Use sequence diagrams to **complement** C3 component diagrams — the C3 shows all components spatially, the sequence shows one flow temporally
-- When you have **branching paths** (multiple alternative flows through the same components), use the **multi-view approach**: one sequence per path, consistent participant cards across the set
+- **参与者必须与 C4 模型中的元素一致**：名称相同、类型相同
+- 时序图是 C4 静态模型的**运行时视图**
+- 用时序图**补充** C3 组件图：C3 在空间上展示所有组件，时序图在时间上展示一条流程
+- 当存在**分支路径**（多条备选流程经过相同组件）时，使用**多视图方法**：每条路径一张时序图，整套图中参与者卡片保持一致
 
-## Checklist
+## 检查清单
 
-Before finalizing a sequence diagram, verify:
+定稿时序图之前，确认：
 
-- [ ] **Single scenario** — diagram tells one story, not multiple
-- [ ] **Participants match C4 model** — same names from C1/C2/C3
-- [ ] **≤9 participants**, ≤20 messages
-- [ ] **Every arrow labeled** with verb phrase
-- [ ] **Every interaction numbered** with blue circles
-- [ ] **Return arrows shown** (dashed) for every synchronous call
-- [ ] **Participants ordered** left-to-right by first appearance
-- [ ] **Consistent abstraction level** across all labels
-- [ ] **Fragments used sparingly** (≤2 nesting levels)
-- [ ] **Legend included** if custom notation is used
-- [ ] **Title follows format**: `PROJECT — Sequence: [Scenario Name]`
+- [ ] **单一场景**：图只讲一个故事，不讲多个
+- [ ] **参与者与 C4 模型一致**：名称与 C1/C2/C3 相同
+- [ ] **≤9 个参与者**，≤20 条消息
+- [ ] **每个箭头都有标签**，使用动词短语
+- [ ] **每次交互都有编号**，使用蓝色圆圈
+- [ ] 每个同步调用都**展示返回箭头**（虚线）
+- [ ] **参与者**按首次出现的顺序从左到右**排列**
+- [ ] 所有标签的**抽象级别一致**
+- [ ] **谨慎使用片段**（嵌套 ≤2 层）
+- [ ] 如果使用自定义记法，**包含图例**
+- [ ] **标题符合格式**：`PROJECT — Sequence: [Scenario Name]`

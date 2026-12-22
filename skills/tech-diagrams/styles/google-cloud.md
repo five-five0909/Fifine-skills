@@ -1,12 +1,12 @@
-# Google Cloud Architecture Style
+# Google Cloud 架构风格
 
-This style follows the official Google Cloud Architecture visual design system as documented in the GCP Official Icons and Solution Architectures guide and published reference architectures at cloud.google.com/architecture. Use it for GCP architectures, multi-cloud diagrams, or any diagram where clean Google-style aesthetics are desired.
+本风格遵循官方 Google Cloud Architecture 视觉设计系统，依据为 GCP 官方图标与解决方案架构指南（GCP Official Icons and Solution Architectures guide），以及 cloud.google.com/architecture 上发布的参考架构。用于 GCP 架构、多云图，或任何需要简洁 Google 风格美感的图。
 
-**Official icon source**: https://cloud.google.com/icons (SVG + PNG, 2025 icon system)
+**官方图标来源**：https://cloud.google.com/icons（SVG + PNG，2025 图标系统）
 
-## Design System Block
+## 设计系统块（Design System Block）
 
-Prepend this to every prompt when using the Google Cloud style:
+使用 Google Cloud 风格时，把以下内容放在每个 prompt 的最前面：
 
 ```
 Create a professional, publication-quality architecture diagram following the official Google Cloud Architecture visual design system. Apply these strict rules:
@@ -130,124 +130,118 @@ GENERAL:
 - All text must be crisp, legible, and correctly spelled
 ```
 
-## Official GCP Icon System (2025)
+## 官方 GCP 图标系统（2025）
 
-In 2025 Google overhauled all product icons, reducing from 250+ unique icons to ~40. Two tiers:
+2025 年 Google 全面改版了所有产品图标，从 250 多个独立图标精简到约 40 个。分为两级：
 
-### Core Product Icons (4-color, unique shape per product)
-These use the full Google brand 4-color palette with distinctive shapes:
+### 核心产品图标（4 色，每个产品形状独特）
+这些图标使用完整的 Google 品牌四色调色板，形状各具特色：
 
 AlloyDB, Anthos, Apigee, BigQuery, Cloud Run, Cloud SQL, Cloud Storage, Compute Engine, GKE, Google Distributed Cloud, Google Security Operations, Hyperdisk, Looker, Mandiant, Operations, Security Command Center, Spanner, Vertex AI, AI Hypercomputer, Google Threat Intelligence
 
-### Category Icons (2-color, shared across products in same category)
-All other products use a 2-color category icon:
+### 类别图标（2 色，同类别产品共用）
+其他所有产品使用 2 色类别图标：
 
 AI/ML, Business Intelligence, Compute, Containers, Data Analytics, Databases, Developer Tools, DevOps, Hybrid & Multicloud, Integration Services, Management Tools, Networking, Observability, Security and Identity, Serverless, Storage
 
-**Important**: Legacy 2-tone blue console icons are deprecated. Use the 2025 icon system.
+**重要**：旧版双色调蓝色控制台图标已弃用。使用 2025 图标系统。
 
-**Download**: https://cloud.google.com/icons (SVG and PNG ZIP)
+**下载**：https://cloud.google.com/icons（SVG 和 PNG ZIP）
 
-## When to Use This Style
+## 何时使用本风格
 
-- Google Cloud Platform (GCP) architectures
-- Multi-cloud or cloud-agnostic diagrams (neutral professional look)
-- Azure or AWS diagrams when no provider-specific style is available yet
-- Any diagram where clean, minimal, Google-style aesthetics are desired
+- Google Cloud Platform (GCP) 架构
+- 多云或云无关的图（中性、专业的外观）
+- 尚无对应厂商专用风格时的 Azure 或 AWS 图
+- 任何需要简洁、极简、Google 风格美感的图
 
-## What Makes It Look "Google"
+## 是什么让它看起来“像 Google”
 
-1. **White product cards with icon-left layout** — no colored header bars. Icon on left, name + technology on right. Thin gray border. Every card looks the same.
-2. **Colored zones communicate boundaries** — light blue for internal, yellow for sub-groups, pink for external/consumers, green for alternate domains. The zone background — not the card style — tells you where something belongs.
-3. **White canvas** — always white background
-4. **Official icons** — every GCP product uses its official monochrome blue icon; non-GCP services get an icon from the icon library
-5. **Blue as the dominant accent** — #4285F4 ties everything together: connector lines, icons, step numbers, zone labels
-6. **Generous whitespace** — elements breathe, never cramped
-7. **Orthogonal connectors in blue** — straight blue lines with 90-degree turns only
-8. **Numbered flow steps** — blue circles with white numbers, explanatory legend
-9. **Dashed borders for infrastructure** — regions and zones use dashed lines for a lighter feel
-10. **Sans-serif typography** — Google Sans / Open Sans / Roboto
-11. **Color restraint** — palette is gray + white + blue + subtle zone tints. Clean and flat.
-12. **Hierarchical containment** — nested zones communicate topology through visual nesting
-13. **No decoration** — no patterns, watermarks, textures, gradients, shadows, or ornamental elements
+1. **图标在左的白色产品卡片**——没有彩色标题栏。图标在左，名称 + 技术在右。细灰边框。每张卡片看起来都一样。
+2. **彩色区域传达边界**——浅蓝表示内部，黄色表示子分组，粉色表示外部/消费方，绿色表示其他领域。说明某个元素归属何处的是区域背景，而不是卡片样式。
+3. **白色画布**——始终使用白色背景
+4. **官方图标**——每个 GCP 产品都使用其官方单色蓝图标；非 GCP 服务从图标库取图标
+5. **蓝色作为主导强调色**——#4285F4 把一切串联起来：连接线、图标、步骤编号、区域标签
+6. **充足的留白**——元素有呼吸空间，绝不拥挤
+7. **蓝色正交连接线**——只用 90 度转弯的蓝色直线
+8. **编号流程步骤**——带白色数字的蓝色圆圈，配解释性图例
+9. **基础设施用虚线边框**——区域（region）和可用区（zone）用虚线，观感更轻
+10. **无衬线字体**——Google Sans / Open Sans / Roboto
+11. **克制用色**——调色板为灰 + 白 + 蓝 + 淡淡的区域底色。干净、扁平。
+12. **层级包含**——嵌套区域通过视觉嵌套传达拓扑
+13. **无装饰**——没有图案、水印、纹理、渐变、阴影或装饰元素
 
-## Color Quick Reference
+## 颜色速查
 
-| Color | Hex | Usage |
+| 颜色 | Hex | 用途 |
 |-------|-----|---------|
-| Google Blue | #4285F4 | Primary accent, icons, connectors, step numbers |
-| Blue 100 | #D2E3FC | Light blue zone fills |
-| Blue 50 | #E8F0FE | System boundary zone background |
-| Yellow 50 | #FEF7E0 | Sub-grouping zone fills |
-| Pink 50 | #FCE8E6 | External/consumer zone fills |
-| Green 50 | #E6F4EA | Alternative domain zone fills |
-| Gray 900 | #202124 | Primary text, card names |
-| Gray 700 | #5F6368 | Secondary text, product names, descriptions |
-| Gray 500 | #9AA0A6 | Tertiary text, disabled |
-| Gray 300 | #DADCE0 | Card borders, dividers |
-| Gray 200 | #E8EAED | Person card background |
-| Gray 50 | #F8F9FA | Default zone fill |
-| White | #FFFFFF | Canvas, card backgrounds |
-| Google Red | #EA4335 | In product icons only |
-| Google Yellow | #FBBC04 | In product icons only |
-| Google Green | #34A853 | In product icons only |
-| Yellow | #FFF9C4 | Annotation/caveat boxes |
+| Google Blue | #4285F4 | 主强调色、图标、连接线、步骤编号 |
+| Blue 100 | #D2E3FC | 浅蓝区域填充 |
+| Blue 50 | #E8F0FE | 系统边界区域背景 |
+| Yellow 50 | #FEF7E0 | 子分组区域填充 |
+| Pink 50 | #FCE8E6 | 外部/消费方区域填充 |
+| Green 50 | #E6F4EA | 其他领域区域填充 |
+| Gray 900 | #202124 | 主要文字、卡片名称 |
+| Gray 700 | #5F6368 | 次要文字、产品名称、描述 |
+| Gray 500 | #9AA0A6 | 三级文字、禁用状态 |
+| Gray 300 | #DADCE0 | 卡片边框、分隔线 |
+| Gray 200 | #E8EAED | 人物卡片背景 |
+| Gray 50 | #F8F9FA | 默认区域填充 |
+| White | #FFFFFF | 画布、卡片背景 |
+| Google Red | #EA4335 | 仅用于产品图标 |
+| Google Yellow | #FBBC04 | 仅用于产品图标 |
+| Google Green | #34A853 | 仅用于产品图标 |
+| Yellow | #FFF9C4 | 标注/保留性说明框 |
 
-## Shared Visual Primitives
+## 共享视觉原语（Shared Visual Primitives）
 
-Reusable building blocks used across multiple diagram types. Define once here;
-reference by name from the per-type references rather than re-specifying. (See
-`references/best-practices.md` §7.)
+跨多种图类型使用的可复用构件。在此统一定义一次；各类型的参考按名称引用，不要重新
+规定。（见 `references/best-practices.md` §7。）
 
-### Status badge + standardized status colors
+### 状态徽章 + 标准化状态颜色（Status badge）
 
-A small pill/badge attached to a card to convey its status. **One color set for
-the whole skill** — never invent a per-diagram green/amber/red meaning; if a type
-needs a domain mapping, state it in that diagram's legend and keep the palette.
+附在卡片上的小型胶囊/徽章，用于传达其状态。**整个 skill 只用一套颜色**——绝不为单张
+图另行发明绿/琥珀/红的含义；如果某类型需要领域映射，在该图的图例中说明，并保持
+调色板不变。
 
-- Green `#34A853` — on-track / complete / net-new (BUILD) / matched
-- Amber `#F29900` — at-risk / in-progress / needs-attention
-- Red `#EA4335` — blocked / error / non-compliant
-- Grey `#9AA0A6` — external / existing / not-in-scope / n-a
-- Blue `#4285F4` — informational / current
+- 绿色 `#34A853` — 按计划 / 已完成 / 全新构建（BUILD）/ 已匹配
+- 琥珀色 `#F29900` — 有风险 / 进行中 / 需要关注
+- 红色 `#EA4335` — 受阻 / 错误 / 不合规
+- 灰色 `#9AA0A6` — 外部 / 已有 / 不在范围内 / 不适用
+- 蓝色 `#4285F4` — 信息性 / 当前
 
-Two common label families ride on this palette: **lifecycle** (`NEW` / `BUILD` /
-`EXISTING` / `EXTERNAL`) and **RAG** (`On track` / `At risk` / `Blocked`). Badge:
-small rounded pill, colored border + light fill of the same hue, 8–9pt label.
-Always pair with a legend row — color alone is never the sole signal.
+有两组常用标签使用这套调色板：**生命周期**（`NEW` / `BUILD` / `EXISTING` /
+`EXTERNAL`）和 **RAG**（`On track` / `At risk` / `Blocked`）。徽章样式：小型圆角胶囊，
+彩色边框 + 同色相浅色填充，8–9pt 标签。始终配一行图例——颜色绝不能是唯一的信号。
 
-### Stat / KPI callout card
+### 统计 / KPI 标注卡片（Stat / KPI callout card）
 
-A tile that states one number prominently. Used in exec/overview contexts and any
-diagram summarizing outcomes.
+突出陈述一个数字的磁贴。用于高管/总览场景，以及任何汇总成果的图。
 
-- One **big number** (24–44pt, Google Blue or status color) + a short label
-  (≤4 words) + optional delta arrow (▲▼) and/or a benefit icon.
-- Prefer **contrast pairs** ("40 hrs → 4 hrs") or **deltas** ("−90%") over bare
-  figures — a number needs a baseline.
-- **Provenance is mandatory** (best-practices §4): every stat is sourced or
-  visibly labeled `illustrative` / `target` / `projected`.
-- Keep to **3–4 per view**; a wall of numbers reads as noise.
+- 一个**大号数字**（24–44pt，Google Blue 或状态色）+ 简短标签（≤4 个词）+ 可选的
+  变化箭头（▲▼）和/或收益图标。
+- 优先使用**对比数对**（"40 hrs → 4 hrs"）或**变化量**（"−90%"），而不是孤立的
+  数字——数字需要基线。
+- **必须注明来源**（best-practices §4）：每个统计数字都要有出处，或明显标注
+  `illustrative` / `target` / `projected`。
+- 每个视图控制在 **3–4 个**；满屏数字读起来就是噪声。
 
-### Milestone & current-position markers
+### 里程碑与当前位置标记（Milestone & current-position markers）
 
-- **Milestone marker** — a small diamond or `Material: Flag` on a
-  boundary/timeline point; green if achieved, blue if upcoming. Always named and
-  (where relevant) dated.
-- **Current-position ("you are here") marker** — a vertical `#4285F4` accent line
-  + pin label indicating the present point on a timeline/progression.
+- **里程碑标记（Milestone marker）** — 边界/时间线节点上的小菱形或 `Material: Flag`；
+  已达成为绿色，即将到来为蓝色。始终命名，并（在相关时）标注日期。
+- **当前位置标记（Current-position / "you are here" marker）** — 一条垂直的 `#4285F4`
+  强调线 + 图钉标签，指示时间线/进程上的当前点。
 
-### Collapsed-subsystem card
+### 折叠子系统卡片（Collapsed-subsystem card）
 
-A single card standing in for N hidden internal elements, used to respect density
-limits (best-practices §2). Label it with the subsystem name + a cardinality hint
-(e.g., "Agent Layer [6 specialist agents]"). A sibling diagram may explode it.
-Uses the standard product-card grammar — not a new card style.
+用一张卡片代表 N 个隐藏的内部元素，以遵守密度上限（best-practices §2）。标签写子系统
+名称 + 数量提示（例如 "Agent Layer [6 specialist agents]"）。可由另一张同级图展开。
+使用标准产品卡片语法——不是新的卡片样式。
 
-### Scope / posture callout
+### 范围 / 态势标注（Scope / posture callout）
 
-A labeled use of the existing **annotation callout** (yellow `#FFF9C4` rounded
-box, dark text) that states a diagram's scope, posture, or caveat in one
-declarative line (e.g., "Recommendations-only today; extensible to action";
-"Pilot scope — Great Lakes East"). Place bottom-center or a corner. One per view,
-two max.
+对现有**标注框（annotation callout）**（黄色 `#FFF9C4` 圆角框，深色文字）的一种带标签
+用法，用一行陈述句说明图的范围、态势（当前定位）或保留性说明（例如
+"Recommendations-only today; extensible to action"、"Pilot scope — Great Lakes East"）。
+放在底部居中或某个角落。每个视图一个，最多两个。

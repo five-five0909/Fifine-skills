@@ -2,7 +2,7 @@
 # frontmatter 的客户端发现。触发规则、模式选择、降级链的权威定义仍在 SKILL.md，本文件只是元数据清单。
 interface:
   display_name: "fifine-trans-criptase"
-  short_description: "Search indexed local session transcripts, code, and documents using exact, semantic, or hybrid retrieval."
+  short_description: "用精确、语义或混合检索，搜索已索引的本地会话转录、代码和文档。"
 
 skill:
   name: trans

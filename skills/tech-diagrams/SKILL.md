@@ -1,170 +1,171 @@
 ---
 name: tech-diagrams
-description: Generate professional technical diagrams for architecture, C4 models, networks, data flows, sequences, use cases, and cloud-style visual representations.
+description: 生成专业技术图，涵盖架构图、C4 模型、网络图、数据流图、时序图、用例图和云厂商风格的可视化图示。触发词：/tech-diagrams、technical diagram、architecture diagram、C4 model、network diagram、data flow、sequence diagram、use case、cloud-style、技术图、架构图、网络图、数据流图、时序图、用例图。
 ---
 
 
-# Technical Diagram Generator
+# 技术图生成器
 
-Generate publication-quality technical diagrams via Gemini 3.1 Flash image generation. Supports multiple visual styles and diagram types.
+通过 Gemini 3.1 Flash 图像生成，产出达到出版质量的技术图。支持多种视觉风格和图类型。
 
-## Requirements
+## 环境要求
 
-**Auth (pick one):**
+**认证（任选其一）：**
 
-- **Vertex + ADC (recommended for GCP / Cloud Run):** `GOOGLE_GENAI_USE_VERTEXAI=1`, `GOOGLE_CLOUD_PROJECT`, optional `GOOGLE_CLOUD_LOCATION`. Uses Application Default Credentials — no API key.
-- **API key (local / AI Studio):** `GEMINI_API_KEY` (https://aistudio.google.com/apikey)
+- **Vertex + ADC（GCP / Cloud Run 推荐）：** `GOOGLE_GENAI_USE_VERTEXAI=1`、`GOOGLE_CLOUD_PROJECT`，可选 `GOOGLE_CLOUD_LOCATION`。使用 Application Default Credentials，无需 API key。
+- **API key（本地 / AI Studio）：** `GEMINI_API_KEY`（https://aistudio.google.com/apikey）
 
-- Production model: `gemini-3.1-flash-image-preview` (fall back to `gemini-2.5-flash-image` for quick drafts)
-- Fast rough-option model: `gemini-3.1-flash-lite-image` at 1K. When using it, read `references/flash-lite-rough-options.md` and follow its option-set, text-budget, manifest, and QA rules.
-- `scripts/generate.py` (or `generate.sh`, which delegates to it) for image generation
+- 正式出图模型：`gemini-3.1-flash-image-preview`（快速草稿可回退到 `gemini-2.5-flash-image`）
+- 快速草案模型：`gemini-3.1-flash-lite-image`，1K 分辨率。使用时先读 `references/flash-lite-rough-options.md`，并遵守其中关于方案组、文本预算、manifest 和 QA 的规则。
+- 用 `scripts/generate.py`（或委托给它的 `generate.sh`）生成图像
 
-## Icon Library
+## 图标库（Icon Library）
 
-The skill maintains a library of verified brand icons in `icons/` to ensure visual consistency across diagrams.
+本 skill 在 `icons/` 中维护一套经过核实的品牌图标库，确保各图之间视觉一致。
 
-**Structure:**
-- `icons/registry.json` — manifest mapping system/service names (+ aliases) to icon PNG files
-- `icons/*.png` — 256x256 transparent PNG icons
+**结构：**
+- `icons/registry.json` — 清单，把系统/服务名称（及别名）映射到图标 PNG 文件
+- `icons/*.png` — 256x256 透明 PNG 图标
 
-**How it works:**
-- When building a request, `scripts/build-request.py` scans the prompt for system names matching the registry
-- Matching icons are automatically embedded as inline image parts in the Gemini request
-- The prompt is auto-appended with instructions telling Gemini to use the provided icons faithfully
-- This ensures logos stay consistent across regenerations instead of being hallucinated differently each time
+**工作方式：**
+- 构建请求时，`scripts/build-request.py` 扫描 prompt，查找与注册表匹配的系统名称
+- 匹配到的图标会自动作为内联图像部分嵌入 Gemini 请求
+- prompt 末尾会自动追加说明，要求 Gemini 忠实使用所提供的图标
+- 这样多次重新生成时 logo 保持一致，不会每次都臆造出不同的样子
 
-**Provider filtering (IMPORTANT):**
-- Use `--provider gcp` (or `azure`, `aws`) to restrict icon matching to a single cloud provider
-- This prevents cross-provider contamination (e.g., Azure Security icon injected into a GCP diagram)
-- Icons are organized by provider prefix in their file paths: `gcp/`, `azure/`, `aws/`, `material/`
-- Material Design icons are always included as universal fallbacks regardless of provider filter
+**按云厂商过滤（重要）：**
+- 使用 `--provider gcp`（或 `azure`、`aws`）把图标匹配限制在单一云厂商
+- 这可以防止跨厂商污染（例如把 Azure Security 图标注入 GCP 图）
+- 图标按文件路径中的厂商前缀组织：`gcp/`、`azure/`、`aws/`、`material/`
+- 无论厂商过滤器如何设置，Material Design 图标始终作为通用回退包含在内
 
-**Every card must have an icon.** If no cloud-provider-specific icon exists for a service:
-1. Check if a Material Design icon in `icons/google/material/` matches (monochrome, #4285F4 blue for GCP)
-2. If not, download a Material Design icon from [fonts.google.com/icons](https://fonts.google.com/icons) in the matching style color
-3. Save to `icons/google/material/` and register it — Material Design icons work across all providers
+**每张卡片都必须有图标。** 如果某服务没有对应云厂商的专用图标：
+1. 检查 `icons/google/material/` 中是否有匹配的 Material Design 图标（单色，GCP 用 #4285F4 蓝）
+2. 如果没有，从 [fonts.google.com/icons](https://fonts.google.com/icons) 下载与风格颜色匹配的 Material Design 图标
+3. 保存到 `icons/google/material/` 并注册——Material Design 图标适用于所有厂商
 
-**Adding new icons:**
-1. Find or download a clean icon PNG (icon-sized, no wordmark, transparent background, ~256x256)
-2. Save it to the appropriate provider directory: `icons/gcp/`, `icons/azure/`, `icons/aws/`, or `icons/material/`
-3. Add an entry to `icons/registry.json` with name, aliases, file, and description
-4. The icon will automatically be injected into any future diagram that mentions that system
+**添加新图标：**
+1. 找到或下载干净的图标 PNG（图标尺寸、无文字标识、透明背景、约 256x256）
+2. 保存到相应的厂商目录：`icons/gcp/`、`icons/azure/`、`icons/aws/` 或 `icons/material/`
+3. 在 `icons/registry.json` 中添加条目，包含 name、aliases、file 和 description
+4. 此后任何提到该系统的图都会自动注入该图标
 
-## Workflow
+## 工作流
 
-### 1. Determine Diagram Type and Style
+### 1. 确定图类型和风格
 
-Ask the user or infer from context:
+询问用户，或从上下文推断：
 
-**Diagram Types:**
-- **C1 System Context** — system + external actors/systems
-- **C2 Container** — internal deployable units grouped by concern
-- **C3 Component** — internals of a single container
-- **Network & Security** — access paths, trust boundaries, private endpoints
-- **Data Flow** — end-to-end request lifecycle with numbered steps
-- **Sequence** — temporal orchestration between components (numbered interactions)
-- **Use Case Map** — feature/capability matrix showing scope coverage
-- **Comparison / Split-Screen** — before/after, current/future, or option A vs. B side-by-side
-- **Roadmap / Milestone Timeline** — phased delivery journey / rollout plan with milestones over time
-- **Layered Ecosystem Map** — product positioning within a technology stack (horizontal layers)
-- **Cyclical / Measurement Loop** — continuous process cycles (DevOps, FinOps, tokconomics)
-- **Decision Tree / Flowchart** — question-driven selection leading to recommended outcomes
-- **Deployment Topology** — where software runs on infrastructure (nested containment)
-- **Concentric Rings / Containment** — layered protection, blast radius, or abstraction rings
-- **Threat Model / Attack Surface** — attack vectors, threat categories, and mitigations
+**图类型：**
+- **C1 System Context（系统上下文图）** — 系统 + 外部参与者/系统
+- **C2 Container（容器图）** — 按关注点分组的内部可部署单元
+- **C3 Component（组件图）** — 单个容器的内部结构
+- **Network & Security（网络与安全图）** — 访问路径、信任边界、私有端点
+- **Data Flow（数据流图）** — 带编号步骤的端到端请求生命周期
+- **Sequence（时序图）** — 组件之间的时间编排（带编号的交互）
+- **Use Case Map（用例图）** — 展示范围覆盖情况的功能/能力矩阵
+- **Comparison / Split-Screen（对比图 / 分屏图）** — 并排展示前/后、当前/未来或方案 A 与方案 B
+- **Roadmap / Milestone Timeline（路线图 / 里程碑时间线）** — 分阶段交付历程 / 上线计划，带随时间推进的里程碑
+- **Layered Ecosystem Map（分层生态图）** — 产品在技术栈中的定位（水平分层）
+- **Cyclical / Measurement Loop（循环 / 度量闭环图）** — 持续的流程循环（DevOps、FinOps、tokconomics）
+- **Decision Tree / Flowchart（决策树 / 流程图）** — 由问题驱动选择，导向推荐结果
+- **Deployment Topology（部署拓扑图）** — 软件运行在哪些基础设施上（嵌套包含）
+- **Concentric Rings / Containment（同心环 / 包含图）** — 分层防护、爆炸半径或抽象环
+- **Threat Model / Attack Surface（威胁模型 / 攻击面图）** — 攻击向量、威胁类别和缓解措施
 
-Read `references/best-practices.md` (shared cross-type rules — labeling, scope, honesty/provenance, and the reusable primitives) and `references/diagram-types.md` (summary of all types), then load the deep reference for the specific type:
-- `references/best-practices.md` — cross-type rules + pointer to the Shared Visual Primitives in `styles/google-cloud.md`
-- `references/c1-system-context.md` — comprehensive C1 rules, boundary decisions, labeling, anti-patterns
-- `references/c2-container.md` — comprehensive C2 rules, container definition, ownership boundary, protocol labels
-- `references/c3-component.md` — comprehensive C3 rules, component granularity, agent-specific patterns, layout checklist
-- `references/sequence.md` — comprehensive sequence rules, agent delegation conventions, density limits, anti-patterns
-- `references/data-flow.md` — comprehensive data flow rules, AI/ML patterns, DFD levels, transformation conventions
-- `references/network.md` — comprehensive network & security rules, swim lanes, trust boundaries, private endpoints, hub-and-spoke, cloud-specific patterns
-- `references/comparison.md` — split-screen conventions, shared structure principle, change marking
-- `references/roadmap.md` — roadmap / milestone-timeline: phase bands, milestone & current-position markers, swimlanes
-- `references/layered-ecosystem.md` — layer count guidance, ownership coloring, cross-cutting sidebars
-- `references/cyclical-loop.md` — circular layout rules, center element patterns, tokconomics specifics
-- `references/decision-tree.md` — ISO 5807 shapes, clinical algorithm conventions, convergence
-- `references/flash-lite-rough-options.md` — 1K rough-option sets with three genuinely different compositions, stable IDs, manifests, and review rules
-- `references/deployment-topology.md` — GCP resource hierarchy, C4 deployment conventions, scaling
-- `references/concentric-rings.md` — defense-in-depth, agent containment, ring vs. rectangle
-- `references/threat-model.md` — OWASP Agentic Top 10, STRIDE, MAESTRO, attack trees, bow-ties
+先读 `references/best-practices.md`（跨类型共享规则——标签、范围、诚实/来源，以及可复用的原语）和 `references/diagram-types.md`（所有类型的概要），再加载具体类型的深度参考：
+- `references/best-practices.md` — 跨类型规则 + 指向 `styles/google-cloud.md` 中共享视觉原语（Shared Visual Primitives）的指引
+- `references/c1-system-context.md` — 完整的 C1 规则、边界判定、标签、反模式
+- `references/c2-container.md` — 完整的 C2 规则、容器定义、归属边界、协议标签
+- `references/c3-component.md` — 完整的 C3 规则、组件粒度、agent 专用模式、布局检查清单
+- `references/sequence.md` — 完整的时序图规则、agent 委派约定、密度上限、反模式
+- `references/data-flow.md` — 完整的数据流规则、AI/ML 模式、DFD 层级、转换约定
+- `references/network.md` — 完整的网络与安全规则、泳道、信任边界、私有端点、hub-and-spoke、各云专用模式
+- `references/comparison.md` — 分屏约定、共享结构原则、变更标记
+- `references/roadmap.md` — 路线图 / 里程碑时间线：阶段色带、里程碑与当前位置标记、泳道
+- `references/layered-ecosystem.md` — 层数指引、归属着色、横切侧栏
+- `references/cyclical-loop.md` — 环形布局规则、中心元素模式、tokconomics 细节
+- `references/decision-tree.md` — ISO 5807 形状、临床算法约定、汇聚
+- `references/flash-lite-rough-options.md` — 1K 草案方案组：三种真正不同的构图、稳定 ID、manifest 和评审规则
+- `references/deployment-topology.md` — GCP 资源层级、C4 部署约定、扩缩容
+- `references/concentric-rings.md` — 纵深防御、agent 隔离、环形与矩形的取舍
+- `references/threat-model.md` — OWASP Agentic Top 10、STRIDE、MAESTRO、攻击树、bow-tie
 
-**Styles:** Read the appropriate style file from `styles/`:
-- `styles/google-cloud.md` — Google Cloud Architecture visual design system (default)
-- More styles can be added (azure.md, aws.md, minimal.md, etc.)
+**风格：** 从 `styles/` 读取相应的风格文件：
+- `styles/google-cloud.md` — Google Cloud Architecture 视觉设计系统（默认）
+- 可以添加更多风格（azure.md、aws.md、minimal.md 等）
 
-### 2. Gather Content
+### 2. 收集内容
 
-Read relevant source files (architecture docs, design docs, code) to extract:
-- Component names — use actual resource names, not generic labels
-- Relationships and data flows
-- External systems and integrations
-- Network topology details (if applicable)
+阅读相关源文件（架构文档、设计文档、代码），提取：
+- 组件名称——使用真实的资源名，不用泛称
+- 关系和数据流
+- 外部系统和集成
+- 网络拓扑细节（如适用）
 
-### 3. Assess Density
+### 3. 评估密度
 
-Before composing the prompt, count elements. Apply these hard limits:
-- C1: max 6 external systems
-- C2: max 8 containers per diagram — split if more
-- C3: 5-15 components per diagram (sweet spot), max 20
-- Network: max 3 swim lanes
-- Data Flow: max 8 numbered steps
-- Sequence: 6–9 participants (7 ± 2 sweet spot), max 15–20 messages
+撰写 prompt 之前，先清点元素数量。执行以下硬性上限：
+- C1：最多 6 个外部系统
+- C2：每张图最多 8 个容器——超过则拆分
+- C3：每张图 5-15 个组件（最佳区间），最多 20 个
+- Network：最多 3 条泳道
+- Data Flow：最多 8 个编号步骤
+- Sequence：6–9 个参与者（最佳为 7 ± 2），最多 15–20 条消息
 
-If over limit, split by concern and generate separate diagrams with clear titles (e.g., "C2a — Compute & Data Flow", "C2b — Security & Identity").
+如果超限，按关注点拆分，生成标题清晰的独立图（例如 "C2a — Compute & Data Flow"、"C2b — Security & Identity"）。
 
-### 4. Compose the Prompt
+### 4. 撰写 prompt
 
-Build the prompt by concatenating these layers:
+依次拼接以下各层来构建 prompt：
 
 ```
-[Style Design System Block]  ← from styles/*.md
+[Style Design System Block]  ← 来自 styles/*.md
 +
-[Diagram Type Instructions]  ← from references/diagram-types.md
+[Diagram Type Instructions]  ← 来自 references/diagram-types.md
 +
-[Content Specifics]          ← from your analysis in step 2
+[Content Specifics]          ← 来自第 2 步的分析
 ```
 
-**CRITICAL RULES:**
-- **Never pass external reference layout/diagram images to Gemini.** The model copies layouts too literally. All style rules must be encoded as text. (Small brand icons ARE fine — see Icon Library above.)
-- **DO pass your own previously generated diagram** when creating variant views of the same base layout (e.g., path-highlight views). This ensures pixel-consistent card positions, sizes, icons, and labels across the set. See "Multi-View Diagram Sets" below.
-- **Always use the icon library** — check `icons/registry.json` for matching systems and embed them via `build-request.py`.
-- **Always include an ASCII layout diagram** in the prompt to ground spatial positions. Label rows/columns and describe which element goes where. This dramatically improves layout accuracy vs. text-only position descriptions.
-- **Never use generic names** — use actual resource names from the project.
-- **Never put named individuals** on diagrams — use team/org roles.
-- **Always include a LEGEND** at the bottom with only the categories actually used.
-- **Always specify 16:9 aspect ratio** for consistency.
+**关键规则：**
+- **prompt 正文用英文撰写**——`references/` 中的中文说明供你阅读，写入 prompt 时转成英文，与英文的风格系统块保持一致。图上要显示的文字按用户要求的语言书写。
+- **绝不向 Gemini 传入外部参考布局图/示意图图像。** 模型会过于照搬布局。所有风格规则都必须以文本形式编码。（小的品牌图标**可以**传——见上文“图标库（Icon Library）”。）
+- 为同一基础布局创建变体视图（例如路径高亮视图）时，**应当传入你自己此前生成的图**。这能确保整组图中卡片的位置、尺寸、图标和标签在像素级保持一致。见下文“多视图图组（Multi-View Diagram Sets）”。
+- **始终使用图标库**——在 `icons/registry.json` 中查找匹配的系统，并通过 `build-request.py` 嵌入图标。
+- **始终在 prompt 中包含 ASCII 布局图**，用来锚定空间位置。为行/列加标签，并说明哪个元素放在哪里。与纯文字的位置描述相比，这会大幅提升布局准确度。
+- **绝不使用泛称**——使用项目中的真实资源名。
+- **绝不在图上写具体个人的姓名**——使用团队/组织角色。
+- **始终在底部包含图例（LEGEND）**，且只列出实际用到的类别。
+- **始终指定 16:9 宽高比**，保持一致。
 
-### 5. Generate
+### 5. 生成
 
-Write the prompt text to a file, then use `build-request.py` to auto-inject matching icons and create the Gemini request JSON:
+把 prompt 文本写入文件，然后用 `build-request.py` 自动注入匹配的图标并创建 Gemini 请求 JSON：
 
 ```bash
-# Step 1: Write prompt text to a temp file
+# 第 1 步：把 prompt 文本写入临时文件
 cat > /tmp/diagram-prompt.txt << 'PROMPT'
 ... your full prompt text here ...
 PROMPT
 
-# Step 2: Build request JSON with auto-injected icons (use --provider to avoid cross-cloud contamination)
+# 第 2 步：构建自动注入图标的请求 JSON（使用 --provider 避免跨云污染）
 python3 scripts/build-request.py /tmp/diagram-prompt.txt /tmp/diagram-request.json --provider gcp
 
-# Step 3: Generate the image
+# 第 3 步：生成图像
 scripts/generate.sh /tmp/diagram-request.json /path/to/output.png
 
-# Flash Lite rough option (1K; pass the model explicitly)
+# Flash Lite 草案（1K；显式传入模型）
 scripts/generate.sh /tmp/diagram-request.json /path/to/output.png gemini-3.1-flash-lite-image
 ```
 
-The `build-request.py` script:
-- Scans the prompt for system names matching `icons/registry.json`
-- Embeds matching icon PNGs as inline image parts
-- Appends icon usage instructions if not already in the prompt
-- Supports `--icons name1 name2` to explicitly select icons
-- Supports `--aspect-ratio` (default: 16:9)
+`build-request.py` 脚本：
+- 扫描 prompt，查找与 `icons/registry.json` 匹配的系统名称
+- 把匹配的图标 PNG 作为内联图像部分嵌入
+- 如果 prompt 中还没有图标使用说明，则自动追加
+- 支持用 `--icons name1 name2` 显式选择图标
+- 支持 `--aspect-ratio`（默认：16:9）
 
-For simple diagrams with no registered icons, you can still build the request inline:
+对于没有已注册图标的简单图，仍可内联构建请求：
 
 ```python
 import json
@@ -181,88 +182,88 @@ with open("/tmp/diagram-request.json", "w") as f:
     json.dump(request, f)
 ```
 
-### 6. Verify and Iterate
+### 6. 验证并迭代
 
-After generation:
-1. Read the PNG with the Read tool to visually verify
-2. Check: all labels legible? All elements present? Connectors orthogonal? No duplicates?
-3. If issues found, **adjust the prompt text and regenerate** — do NOT pass the flawed image back as a reference
+生成之后：
+1. 用 Read 工具读取 PNG，进行视觉验证
+2. 检查：所有标签是否清晰可读？所有元素是否齐全？连接线是否正交？有无重复？
+3. 如果发现问题，**调整 prompt 文本并重新生成**——**不要**把有缺陷的图像作为参考传回
 
-**Common fixes:**
-- **Text garbled**: Simplify labels, reduce total text, spell out abbreviations
-- **Too crowded**: Split into multiple diagrams, reduce element count
-- **Wrong layout**: Be more explicit about spatial positions (TOP, CENTER, LEFT, BOTTOM-RIGHT)
-- **Diagonal lines**: Re-emphasize "ORTHOGONAL ONLY" and "NO diagonals NO curves"
-- **Missing icons**: Describe the icon shape explicitly (hexagon for GKE, cylinder for database, etc.)
+**常见修复：**
+- **文字乱码**：简化标签，减少总文本量，写出缩写的全称
+- **过于拥挤**：拆成多张图，减少元素数量
+- **布局错误**：更明确地写出空间位置（TOP、CENTER、LEFT、BOTTOM-RIGHT）
+- **出现斜线**：再次强调 "ORTHOGONAL ONLY" 和 "NO diagonals NO curves"
+- **图标缺失**：明确描述图标形状（GKE 用六边形，数据库用圆柱体，等等）
 
-### 7. Output
+### 7. 输出
 
-Save generated diagrams with descriptive filenames:
-- Use the pattern: `{document-prefix}-{diagram-type}-{subject}.png`
-- Example: `aip-sdd-c1-system-context.png`, `aip-sdd-data-flow.png`
-- Place diagrams adjacent to the source document unless the user specifies otherwise
+用描述性文件名保存生成的图：
+- 使用格式：`{document-prefix}-{diagram-type}-{subject}.png`
+- 示例：`aip-sdd-c1-system-context.png`、`aip-sdd-data-flow.png`
+- 除非用户另有指定，否则把图放在源文档旁边
 
-## Multi-View Diagram Sets
+## 多视图图组（Multi-View Diagram Sets）
 
-When a diagram needs to show multiple flows or paths (e.g., a C3 with alternate routing paths), generate a **set of views** from the same base layout rather than cramming everything into one cluttered diagram.
+当一张图需要展示多条流程或路径时（例如带有备选路由路径的 C3），应从同一基础布局生成**一组视图**，而不是把所有内容塞进一张杂乱的图。
 
-**Pattern (inspired by Google Cloud RAG reference architecture):**
+**模式（受 Google Cloud RAG 参考架构启发）：**
 
-1. **Generate the Overview first.** This is the base diagram showing all components at full color with relationship labels but NO numbered flow steps. Get this approved before proceeding.
+1. **先生成 Overview（总览图）。** 这是基础图，以全彩展示所有组件并带关系标签，但**不含**编号流程步骤。获得认可后再继续。
 
-2. **Generate path-highlight views** by passing the approved overview PNG as `--base-image` to `build-request.py`. Write a **short, delta-only prompt** — do NOT repeat the full style system. Instead, frame the prompt as modifications to the reference:
+2. **生成路径高亮视图**：把已认可的总览 PNG 作为 `--base-image` 传给 `build-request.py`。写一个**简短、只含增量的 prompt**——**不要**重复完整的风格系统，而是把 prompt 表述为对参考图的修改：
    - "Reproduce this diagram EXACTLY. The ONLY changes are:"
-   - List arrows to REMOVE (inactive path)
-   - List numbered arrows to ADD (active path, with circle number, label, and routing)
-   - List arrows to KEEP unchanged (shared infra)
-   - Specify grayed-out cards if applicable
-   - Change the subtitle
-   - Explicitly say "Do NOT move any cards. Do NOT change any labels."
+   - 列出要 REMOVE（移除）的箭头（非活动路径）
+   - 列出要 ADD（添加）的编号箭头（活动路径，含圆圈编号、标签和走线）
+   - 列出要 KEEP（保持）不变的箭头（共享基础设施）
+   - 如适用，指定置灰的卡片
+   - 更改副标题
+   - 明确写出 "Do NOT move any cards. Do NOT change any labels."
 
-3. **Each view highlights ONE flow path.** Inactive elements remain visible but faded, providing spatial context without visual competition. The shorter and more surgical the prompt, the more faithfully Gemini reproduces the base layout.
+3. **每个视图只高亮一条流程路径。** 非活动元素仍可见但淡化，既提供空间上下文，又不争夺视觉注意力。prompt 越短、越精准，Gemini 对基础布局的还原就越忠实。
 
-**Workflow:**
+**工作流：**
 ```bash
-# Step 1: Generate and approve the overview
+# 第 1 步：生成总览图并获得认可
 scripts/generate.sh overview-request.json overview.png
 
-# Step 2: Build path view requests that include the overview as a reference
+# 第 2 步：构建以总览图为参考的路径视图请求
 python3 scripts/build-request.py path-prompt.txt path-request.json --base-image overview.png
 ```
 
-**Graying technique:**
-- Active cards: full color, dark text, colored icons
-- Inactive cards: #F8F9FA background, #DADCE0 text and icons, no arrows
-- Zones stay at full color in all views
-- LiteLLM/shared infra band stays active in all views
+**置灰技法：**
+- 活动卡片：全彩、深色文字、彩色图标
+- 非活动卡片：#F8F9FA 背景，#DADCE0 文字和图标，无箭头
+- 各区域在所有视图中保持全彩
+- LiteLLM/共享基础设施色带在所有视图中保持活动状态
 
-**Naming convention:**
+**命名约定：**
 - `{prefix}-c3-{subject}-overview.png`
 - `{prefix}-c3-{subject}-{path-name}.png`
 
-## Numbered Flow Steps (Google Cloud Pattern)
+## 编号流程步骤（Google Cloud 模式）
 
-When showing a specific flow path through a diagram, use the Google Cloud Architecture Center convention:
+在图中展示某条特定流程路径时，使用 Google Cloud Architecture Center 的约定：
 
-- **Blue filled circles** (#4285F4, ~20-24px) with white numbers inside
-- Place circles **ON or adjacent to** the arrow they describe
-- **Short action labels** (2-4 words) next to arrows — protocol details go in a legend below
-- Numbers follow **temporal order** for that path only
-- **Only number the primary flow** — shared infrastructure connections (like LLM proxy → AI endpoint) are unnumbered
-- **Return/response arrows** get their own number and run parallel below the outgoing arrow
-- When a diagram has **branching paths** (not sequential), do NOT use a single numbered sequence — use separate path-highlight views instead
+- **蓝色实心圆**（#4285F4，约 20-24px），内含白色数字
+- 圆圈放在它所描述的箭头**之上或紧邻处**
+- 箭头旁放**简短的动作标签**（2-4 个词）——协议细节放到下方图例
+- 编号只遵循该路径的**时间顺序**
+- **只为主流程编号**——共享基础设施连接（如 LLM 代理 → AI 端点）不编号
+- **返回/响应箭头**有自己的编号，并平行走在去程箭头下方
+- 当图中存在**分支路径**（非顺序）时，**不要**使用单一编号序列——改用独立的路径高亮视图
 
-**Stacked cards** for multiplicity:
-- When a service has multiple instances (e.g., 7 bot APIs), show 2-3 slightly offset white cards behind the front card
-- Only the front card has icon + text; back cards are blank white rectangles with gray borders
-- The offset is ~4-6px to the right and below
+用**堆叠卡片**表示多实例：
+- 当某服务有多个实例（例如 7 个 bot API）时，在正面卡片后方显示 2-3 张略微错位的白色卡片
+- 只有正面卡片有图标 + 文字；后方卡片是带灰色边框的空白白色矩形
+- 错位量约为向右、向下 4-6px
 
-## Anti-Patterns
+## 反模式
 
-- **Never pass external reference layout/diagram images** — Gemini copies layouts too literally. Small brand icons from `icons/` ARE fine. Your own previously generated diagrams ARE fine when creating variant views (see Multi-View Diagram Sets).
-- **Never let Gemini hallucinate logos** — if a system has an icon in the registry, always embed it. Add new icons to the registry when you encounter new systems.
-- **Never cram >8 elements** into one diagram — split by concern
-- **Never use generic names** — use actual resource names from the project
-- **Never commit to undecided topology** — add "illustrative — TBD" annotations
-- **Never mix styles** — one style per diagram set
-- **Never skip the legend** — always include one at the bottom
+- **绝不传入外部参考布局图/示意图图像**——Gemini 会过于照搬布局。`icons/` 中的小品牌图标**可以**传。创建变体视图时，你自己此前生成的图**可以**传（见“多视图图组（Multi-View Diagram Sets）”）。
+- **绝不让 Gemini 臆造 logo**——如果某系统在注册表中有图标，务必嵌入。遇到新系统时，把新图标加入注册表。
+- **绝不在一张图里塞入超过 8 个元素**——按关注点拆分
+- **绝不使用泛称**——使用项目中的真实资源名
+- **绝不对未定的拓扑下定论**——添加 "illustrative — TBD" 标注
+- **绝不混用风格**——每个图组只用一种风格
+- **绝不省略图例**——始终在底部包含一个

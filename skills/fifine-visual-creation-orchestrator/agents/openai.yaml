@@ -1,5 +1,5 @@
 interface:
   display_name: "fifine-visual-creation-orchestrator"
-  short_description: "Plan Nature-grade AI paper figures from research questions."
+  short_description: "从研究问题出发，规划 Nature 级别的 AI 论文配图。"
   icon: "palette"
   brand_color: "#9333EA"

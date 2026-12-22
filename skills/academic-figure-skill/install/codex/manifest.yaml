@@ -1,12 +1,12 @@
 # Academic Figure Skill — OpenAI Codex Manifest
-# Place this file at: ~/.codex/skills/academic-figure-skill/manifest.yaml
-# Generated: 2026-07-05 13:39 UTC
+# 把此文件放在：~/.codex/skills/academic-figure-skill/manifest.yaml
+# 生成时间：2026-07-05 13:39 UTC
 
 name: academic-figure-skill
 version: "1.0.0"
 description: >-
-  Publication-grade scientific figure creation for Nature/Cell/Science journals.
-  Handles any figure type with journal-grade typography, color science, and layout.
+  为 Nature/Cell/Science 期刊制作发表级科研图（scientific figure）。
+  支持任何图型，提供期刊级的排版、配色与布局。
 
 entrypoint: skill.md
 resources:

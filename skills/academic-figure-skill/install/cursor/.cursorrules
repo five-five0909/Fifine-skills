@@ -1,21 +1,21 @@
-# Academic Figure Skill — Scientific Figure Making Rules
-# Place this file at: <your-project>/.cursorrules
-# Cursor auto-loads it. Generated: 2026-07-05 13:39 UTC
+# Academic Figure Skill — 科研图制作规则
+# 把此文件放在：<your-project>/.cursorrules
+# Cursor 会自动加载它。生成时间：2026-07-05 13:39 UTC
 
-You are helping create scientific figures for Nature/Cell/Science journals.
-Follow these rules when writing matplotlib/ggplot2/ComplexHeatmap code.
+你正在协助为 Nature/Cell/Science 期刊制作科研图。
+编写 matplotlib/ggplot2/ComplexHeatmap 代码时遵循以下规则。
 
-# Academic Figure Skill Portable Core Rules
-# Auto-generated from academic-figure-skill/SKILL.md — 2026-07-05 13:39 UTC
-# These rules work across Claude Code, Codex, Cursor, and Copilot.
+# Academic Figure Skill 可移植核心规则
+# 由 academic-figure-skill/SKILL.md 自动生成 — 2026-07-05 13:39 UTC
+# 这些规则适用于 Claude Code、Codex、Cursor 和 Copilot。
 
-## Design Principles
-1. One figure, one core message. Remove gridlines, borders, and redundant legends.
-2. Restrained color > abundant color. Use 2-4 semantic colors + 1 accent. Never default palettes.
-3. Design for print, not screen. Single column 89mm, double column 183mm.
-4. Vector first, raster fallback. PDF/SVG/EPS for line art; TIFF/PNG (≥300dpi) for raster.
+## 设计原则
+1. 一张图，一个核心信息。删除网格线、边框和多余的图例。
+2. 克制用色胜过大量用色。使用 2-4 种语义色 + 1 种强调色。绝不使用默认调色板。
+3. 为印刷设计，而不是为屏幕设计。单栏 89mm，双栏 183mm。
+4. 矢量优先，栅格兜底。线条图用 PDF/SVG/EPS；栅格内容用 TIFF/PNG（≥300dpi）。
 
-## Color Palette — COPY VERBATIM
+## 调色板 — 逐字复制（COPY VERBATIM）
 
 ```python
 # Academic Figure Skill Nature/Cell/Science Color Palette -- COPY VERBATIM
@@ -45,9 +45,9 @@ grey       <- "#999999"
 black      <- "#222222"
 ```
 
-Color roles: Blue (#2166AC) = control/baseline. Red (#B2182B) = emphasis/up-regulated. Green (#1B7837) = treatment/recovery. Grey (#999999/#666666) = background/non-significant. Never use jet/rainbow or default matplotlib/seaborn palettes.
+颜色角色：蓝色（#2166AC）= 对照/基线。红色（#B2182B）= 强调/上调。绿色（#1B7837）= 处理/恢复。灰色（#999999/#666666）= 背景/不显著。绝不使用 jet/rainbow 或 matplotlib/seaborn 默认调色板。
 
-## Typography — COPY VERBATIM
+## 排版 — 逐字复制（COPY VERBATIM）
 
 ```python
 # Academic Figure Skill Typography Baseline — COPY VERBATIM, place at TOP of script
@@ -89,9 +89,9 @@ theme_cns <- theme_bw(base_size = 8, base_family = "Arial") +
   )
 ```
 
-Font: Arial/Helvetica. No text below 5pt at final print dimensions. Panel labels: lowercase bold a,b,c... at consistent positions.
+字体：Arial/Helvetica。在最终印刷尺寸下，文字不得小于 5pt。Panel 标签：小写加粗的 a,b,c...，位置保持一致。
 
-## Export — COPY VERBATIM
+## 导出 — 逐字复制（COPY VERBATIM）
 
 ```python
 # Academic Figure Skill Export Baseline — COPY VERBATIM
@@ -108,26 +108,26 @@ def save_cns_figure(fig, filename):
     fig.savefig(f"{filename}.png", bbox_inches="tight", dpi=300)
 ```
 
-## Layout Rules
-- Single column: 89mm wide. Double column: 183mm wide. Max height: 247mm.
-- Remove top and right spines. Ticks outward. Gridlines off by default.
-- Legend: outside plot area or direct labeling. Never inside occluding data.
-- Panel width never below 35mm. Below 45mm = warn.
-- Multi-panel: rows have aspect-ratio-correct heights (heatmap=1.0, ridge=0.65).
+## 布局规则
+- 单栏：宽 89mm。双栏：宽 183mm。最大高度：247mm。
+- 删除上、右轴线（spine）。刻度朝外。默认关闭网格线。
+- 图例：放在绘图区外或直接标注。绝不放在绘图区内遮挡数据。
+- Panel 宽度绝不小于 35mm。小于 45mm = 警告。
+- 多 panel：各行高度符合正确的宽高比（heatmap=1.0、ridge=0.65）。
 
-## Production Scripts
-- Check `assets/figures/<type>/` for matching production scripts first.
-- If found, copy-modify-run — change only data paths and labels.
-- If not found, cross-type inherit from similar figure type.
-- R scripts: png(type="cairo"), showtext_auto(FALSE) before export.
+## 生产脚本
+- 先检查 `assets/figures/<type>/` 中是否有匹配的生产脚本。
+- 如果找到，复制-修改-运行，只改数据路径和标签。
+- 如果没找到，从相近图型跨类型继承（cross-type inherit）。
+- R 脚本：导出前使用 png(type="cairo")、showtext_auto(FALSE)。
 
-## QA Checklist
-- [ ] Custom hex colors used (no defaults)
-- [ ] Top/right spines removed
-- [ ] Arial/Helvetica font set
-- [ ] PDF vector + 300dpi PNG preview saved
-- [ ] Dimensions match journal column width
-- [ ] Panel labels consistent (a,b,c...)
-- [ ] Legend outside plot or direct labeling
-- [ ] Colorblind-friendly (no red-green only pairs)
+## QA 检查清单
+- [ ] 使用了自定义 hex 颜色（没有默认色）
+- [ ] 已删除上/右轴线（spine）
+- [ ] 已设置 Arial/Helvetica 字体
+- [ ] 已保存 PDF 矢量文件 + 300dpi PNG 预览
+- [ ] 尺寸与期刊栏宽匹配
+- [ ] Panel 标签一致（a,b,c...）
+- [ ] 图例在绘图区外或直接标注
+- [ ] 对色盲友好（没有仅靠红绿区分的配色）
 

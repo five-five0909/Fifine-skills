@@ -1,10 +1,10 @@
-# API Reference — Nature Figure Making
+# API 参考 — Nature 图表制作
 
-Conventions, constants, and reusable code blocks. Implement in your script or adapt as needed.
+约定、常量和可复用代码块。在你的脚本中实现，或按需改写。
 
 ---
 
-## Constants
+## 常量
 
 ### PALETTE
 
@@ -100,30 +100,23 @@ PALETTE_NATURE_GENOMICS = {
 }
 ```
 
-Use `DEFAULT_COLORS` when color itself carries explicit semantic meaning (`hero`, `baseline`, `positive variant`).
-Use `DEFAULT_COLORS_NMI_PASTEL` when several compared methods belong to one or two related families and the page
-should feel visually unified.
+颜色本身带有明确语义（`hero`、`baseline`、`positive variant`）时，使用 `DEFAULT_COLORS`。多个对比方法属于一到两个相关家族、且整页需要视觉统一时，使用 `DEFAULT_COLORS_NMI_PASTEL`。
 
 ---
 
-## MANDATORY font + SVG rules (always first, no exceptions)
+## 强制的字体 + SVG 规则（永远放在最前，无例外）
 
-These three lines are **non-negotiable** and must appear at the top of every script,
-before any figure is created. They guarantee editable text in SVG output:
+这三行**没有商量余地**，必须出现在每个脚本的顶部、创建任何图之前。它们保证 SVG 输出中的文字可编辑：
 
 ```python
 plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['font.sans-serif'] = ['Arial', 'DejaVu Sans', 'Liberation Sans']
-plt.rcParams['svg.fonttype'] = 'none'   # keeps text as <text> nodes, not paths
+plt.rcParams['svg.fonttype'] = 'none'   # 文字保留为 <text> 节点，而不是路径
 ```
 
-**Why `svg.fonttype = 'none'`**: matplotlib's default (`'path'`) converts every
-glyph to a bezier path, making text unselectable, unsearchable, and impossible to
-re-align in Illustrator / Inkscape. With `'none'`, text stays as SVG `<text>` elements
-and font substitution happens at render time.
+**为什么用 `svg.fonttype = 'none'`**：matplotlib 的默认值（`'path'`）会把每个字形转成贝塞尔路径，文字因此无法选中、无法搜索，也无法在 Illustrator / Inkscape 中重新对齐。设为 `'none'` 后，文字保留为 SVG `<text>` 元素，字体替换在渲染时进行。
 
-**Output format**: always save as `.svg` (primary). PNG/PDF are optional secondary
-exports. Never use `.png` alone when the figure contains text that may need adjustment.
+**输出格式**：始终保存为 `.svg`（主格式）。PNG/PDF 是可选的次要导出。图中含有可能需要调整的文字时，绝不要只导出 `.png`。
 
 ---
 
@@ -131,12 +124,12 @@ exports. Never use `.png` alone when the figure contains text that may need adju
 
 ```python
 def apply_publication_style(font_size=16, axes_linewidth=2.5, use_tex=False):
-    """Apply Nature-style rcParams. Call once before creating any figures."""
-    # ── MANDATORY: editable SVG text ──────────────────────────────────────────
+    """应用 Nature 风格的 rcParams。创建任何图之前调用一次。"""
+    # ── 强制：可编辑的 SVG 文字 ──────────────────────────────────────────
     plt.rcParams['font.family'] = 'sans-serif'
     plt.rcParams['font.sans-serif'] = ['Arial', 'DejaVu Sans', 'Liberation Sans']
     plt.rcParams['svg.fonttype'] = 'none'
-    # ── Layout & style ────────────────────────────────────────────────────────
+    # ── 布局与样式 ────────────────────────────────────────────────────────
     plt.rcParams['font.size'] = font_size
     plt.rcParams['axes.spines.right'] = False
     plt.rcParams['axes.spines.top'] = False
@@ -146,11 +139,11 @@ def apply_publication_style(font_size=16, axes_linewidth=2.5, use_tex=False):
         plt.rcParams['text.usetex'] = True
 ```
 
-**Presets:**
-- Large bar panels: `apply_publication_style(font_size=24, axes_linewidth=3)`
-- Compact figures: `apply_publication_style(font_size=15, axes_linewidth=2)`
-- Dense journal-width multi-panels: `apply_publication_style(font_size=8, axes_linewidth=1)`
-- LaTeX labels: `apply_publication_style(use_tex=True)`
+**预设：**
+- 大型柱状图 panel：`apply_publication_style(font_size=24, axes_linewidth=3)`
+- 紧凑型图：`apply_publication_style(font_size=15, axes_linewidth=2)`
+- 期刊版宽的密集多 panel 图：`apply_publication_style(font_size=8, axes_linewidth=1)`
+- LaTeX 标签：`apply_publication_style(use_tex=True)`
 
 ---
 
@@ -158,7 +151,7 @@ def apply_publication_style(font_size=16, axes_linewidth=2.5, use_tex=False):
 
 ```python
 def is_dark(hex_color, threshold=128):
-    """Return True if hex color is dark (use white text on it)."""
+    """十六进制颜色较深时返回 True（其上使用白色文字）。"""
     c = hex_color.lstrip('#')
     r, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
     return (0.299*r + 0.587*g + 0.114*b) < threshold
@@ -171,7 +164,7 @@ def is_dark(hex_color, threshold=128):
 ```python
 def add_panel_label(ax, label, x=-0.06, y=1.02, fontsize=14,
                     color='black', fontweight='bold'):
-    """Place a Nature-style panel label near the top-left edge."""
+    """在左上边缘附近放置 Nature 风格的 panel 标签。"""
     ax.text(
         x, y, label,
         transform=ax.transAxes,
@@ -183,7 +176,7 @@ def add_panel_label(ax, label, x=-0.06, y=1.02, fontsize=14,
     )
 ```
 
-For dark image plates, move the label inside the panel and switch to white:
+对于深色图像板，把标签移到 panel 内部并改为白色：
 `add_panel_label(ax, 'a', x=0.01, y=0.98, color='white')`
 
 ---
@@ -192,7 +185,7 @@ For dark image plates, move the label inside the panel and switch to white:
 
 ```python
 def style_dark_image_ax(ax, facecolor='black'):
-    """Prepare an axes for microscopy / rendering plates."""
+    """为显微图像 / 渲染图像板准备坐标轴。"""
     ax.set_facecolor(facecolor)
     ax.set_xticks([])
     ax.set_yticks([])
@@ -211,22 +204,22 @@ def make_grouped_bar(ax, categories, series, labels,
                      annotate=False, bar_width=0.8,
                      error_kw=None):
     """
-    Grouped bar chart.
+    分组柱状图。
 
-    Parameters
+    参数
     ----------
     ax         : matplotlib Axes
-    categories : list[str]  — x-axis category names (length K)
-    series     : list[array] — one array per group (each length K)
-    labels     : list[str]  — legend label per group
+    categories : list[str]  — x 轴类别名（长度 K）
+    series     : list[array] — 每组一个数组（长度均为 K）
+    labels     : list[str]  — 每组的图例标签
     ylabel     : str
-    colors     : list[str] | None  — defaults to DEFAULT_COLORS; override with
-                                     DEFAULT_COLORS_NMI_PASTEL for unified-family figures
-    annotate   : bool  — print value above each bar
-    bar_width  : float — total width for all bars in one category
-    error_kw   : dict  — passed to ax.bar as error_kw
+    colors     : list[str] | None  — 默认为 DEFAULT_COLORS；同一家族统一配色的图
+                                     改用 DEFAULT_COLORS_NMI_PASTEL
+    annotate   : bool  — 在每根柱上方标出数值
+    bar_width  : float — 同一类别内所有柱的总宽度
+    error_kw   : dict  — 作为 error_kw 传给 ax.bar
 
-    Returns
+    返回
     -------
     list[BarContainer]
     """
@@ -268,14 +261,14 @@ def make_trend(ax, x, y_series, labels,
                show_shadow=False, shadow_alpha=0.15,
                lw=2.5, marker='o', markersize=8):
     """
-    Multi-line trend plot.
+    多线趋势图。
 
-    Parameters
+    参数
     ----------
-    x        : array-like   — shared x values
-    y_series : list[array]  — one 1D array per line
+    x        : array-like   — 共用的 x 值
+    y_series : list[array]  — 每条线一个 1D 数组
     labels   : list[str]
-    show_shadow : bool  — fill_between ± std if y_series contains 2D arrays (rows=runs)
+    show_shadow : bool  — y_series 含 2D 数组（行=各次运行）时，用 fill_between 画 ± std
     """
     import numpy as np
     if colors is None:
@@ -307,7 +300,7 @@ def make_forest_plot(ax, labels, estimates, ci_low, ci_high,
                      colors=None, ref=0.0, xlabel=None, xlim=None,
                      marker='o', markersize=5, lw=1.5):
     """
-    Minimal forest plot helper for Nature-style clinical/statistical panels.
+    用于 Nature 风格临床/统计 panel 的极简森林图辅助函数。
     """
     import numpy as np
     y = np.arange(len(labels))[::-1]
@@ -327,8 +320,7 @@ def make_forest_plot(ax, labels, estimates, ci_low, ci_high,
     ax.spines['top'].set_visible(False)
 ```
 
-Use pale `ax.axhspan(...)` bands behind contiguous label groups when you need the
-clinical-triptych look from `Nature`.
+需要 `Nature` 那种临床三联图外观时，在连续的标签组后面加浅色的 `ax.axhspan(...)` 色带。
 
 ---
 
@@ -339,7 +331,7 @@ def make_heatmap(ax, matrix, x_labels=None, y_labels=None,
                  cmap='magma', cbar_label=None, annotate=False,
                  fmt='{:.2f}', fontsize=12):
     """
-    2D heatmap with optional colorbar and cell annotations.
+    2D 热图，可选 colorbar 和单元格标注。
     """
     import numpy as np
     import matplotlib as mpl
@@ -373,14 +365,14 @@ def make_heatmap(ax, matrix, x_labels=None, y_labels=None,
 def finalize_figure(fig, out_path, formats=None, dpi=300,
                     pad=2, bbox_inches=None, close=True):
     """
-    Apply tight_layout and save figure.
+    应用 tight_layout 并保存图。
 
-    Parameters
+    参数
     ----------
-    out_path : str   — path without extension, or with extension
-    formats  : list  — e.g. ['png', 'pdf']. If None, uses extension of out_path.
-    dpi      : int   — 300 standard, 600 for dense bar panels
-    pad      : float — tight_layout pad (2 default, 1 for compact multi-panel)
+    out_path : str   — 路径，带不带扩展名均可
+    formats  : list  — 例如 ['png', 'pdf']。为 None 时使用 out_path 的扩展名。
+    dpi      : int   — 标准为 300，密集柱状图 panel 用 600
+    pad      : float — tight_layout 的 pad（默认 2，紧凑多 panel 用 1）
     """
     import os
     from pathlib import Path
@@ -405,24 +397,24 @@ def finalize_figure(fig, out_path, formats=None, dpi=300,
 
 ---
 
-## Validation Rules
+## 校验规则
 
-- `make_grouped_bar`: `len(categories)` must equal length of each array in `series`.
-- `make_trend`: each array in `y_series` must have same length as `x`.
-- `make_heatmap`: `matrix` must be 2D; `x_labels` length = `matrix.shape[1]`; `y_labels` length = `matrix.shape[0]`.
-- `finalize_figure`: supported formats — `png`, `pdf`, `svg`, `eps`, `jpg`, `tif`.
+- `make_grouped_bar`：`len(categories)` 必须等于 `series` 中每个数组的长度。
+- `make_trend`：`y_series` 中每个数组的长度必须与 `x` 相同。
+- `make_heatmap`：`matrix` 必须是 2D；`x_labels` 长度 = `matrix.shape[1]`；`y_labels` 长度 = `matrix.shape[0]`。
+- `finalize_figure`：支持的格式为 `png`、`pdf`、`svg`、`eps`、`jpg`、`tif`。
 
 ---
 
-## Conventions
+## 约定
 
-- Save outputs under `./figures/` (or path given by user); `finalize_figure` creates parent dirs.
-- In headless / batch runs, set non-interactive backend before importing pyplot:
+- 输出保存到 `./figures/`（或用户给定的路径）；`finalize_figure` 会创建父目录。
+- 在 headless / 批处理运行中，导入 pyplot 之前先设置非交互式后端：
   ```python
   import matplotlib
   matplotlib.use('Agg')
   import matplotlib.pyplot as plt
   ```
-- Always `plt.close(fig)` after saving to free memory.
-- For multi-panel figures, prefer one baseline family plus one hero family; reserve green/red for delta cues.
-- When color roles, resolution, or layout are underspecified and would change the figure, confirm with user before finalizing.
+- 保存后始终调用 `plt.close(fig)` 以释放内存。
+- 多 panel 图优先采用一个 baseline 色系加一个 hero 色系；绿/红保留给增减变化提示。
+- 颜色角色、分辨率或布局说明不足且会影响图的结果时，先与用户确认再定稿。

@@ -1,70 +1,61 @@
-# Best Practices — Shared Rules for Every Diagram
+# 最佳实践 — 适用于每张图的共享规则
 
-> Cross-cutting rules that apply to **all** diagram types in this skill. Every
-> deep reference in `diagram-types.md` assumes these. Read this first; each
-> type's reference adds only what is specific to that type.
+> 适用于本 skill **所有**图类型的通用规则。`diagram-types.md` 中的每份
+> 深度参考都以此为前提。先读本文；各类型的参考只补充该类型特有的内容。
 
-## 1. One diagram, one question, one audience
+## 1. 一张图、一个问题、一类受众
 
-A diagram answers a single question for a single audience. If you're tempted to
-answer two questions, make two diagrams. Scope creep is the most common cause of
-an unreadable result. Pick the type whose *purpose* matches the reader's
-question (see `diagram-types.md`).
+一张图只为一类受众回答一个问题。如果想回答两个问题，就画两张图。范围蔓延是图
+难以读懂的最常见原因。选择**目的**与读者问题相符的类型（见 `diagram-types.md`）。
 
-## 2. Scope & altitude discipline
+## 2. 范围与层级高度的约束
 
-- Show only what the chosen level requires; push detail to the next level down
-  (C1 → C2 → C3), or to a sibling diagram.
-- Respect each type's **density limits**. If you're over, split by concern —
-  never shrink the type to cram more in.
-- Collapse detail you don't need with the **Collapsed-subsystem card** primitive
-  (a single card standing in for N hidden elements) rather than drawing it all.
+- 只展示所选层级需要的内容；把细节下推到下一层（C1 → C2 → C3），或移到同级的
+  另一张图。
+- 遵守每种类型的**密度上限**。如果超限，按关注点拆分——绝不靠缩小字号塞入更多
+  内容。
+- 用**折叠子系统卡片（Collapsed-subsystem card）**原语（一张卡片代表 N 个隐藏
+  元素）折叠不需要的细节，而不是全部画出来。
 
-## 3. Labeling
+## 3. 标签
 
-- **Arrows are verb-led and directional** — describe what flows / who initiates,
-  never "uses" or "connects to". Unidirectional only; the label implies the
-  return.
-- **Real resource/service names**, not generic placeholders.
-- **Roles, never named individuals** on any diagram (e.g., "Finance & Sales", not
-  a person's name).
+- **箭头以动词开头且有方向**——描述流动的是什么 / 由谁发起，绝不写 "uses" 或
+  "connects to"。只用单向箭头；标签已隐含返回。
+- 使用**真实的资源/服务名称**，不用泛化的占位名。
+- 任何图上都写**角色，绝不写具体个人的姓名**（例如写 "Finance & Sales"，而不是
+  某个人的名字）。
 
-## 4. Honesty & provenance (non-negotiable — client-confidential work)
+## 4. 诚实与来源（不可妥协——涉及客户机密的工作）
 
-Applies to **every number, logo, quote, credential, or proof point** on any
-diagram, and most sharply to selling/exec artifacts:
+适用于任何图上的**每个数字、logo、引语、资质或佐证点**，对销售/高管材料尤其
+严格：
 
-- **No fabricated data.** Every metric, stat, $ figure, percentage, logo,
-  testimonial, or proof point is either (a) traceable to a real source, or
-  (b) **visibly labeled** `illustrative` / `target` / `projected` / `TBD`.
-- When a figure is aspirational, hedge it in the label ("projected", "with X in
-  place") — do not present a target as an achieved result.
-- Uncommitted dates, scopes, or topologies are annotated **"illustrative — TBD"**.
-- An invented figure on a client artifact is an integrity and credibility risk,
-  not a design shortcut. When in doubt, label it or leave it off.
+- **不得编造数据。** 每个指标、统计、金额、百分比、logo、客户评价或佐证点，要么
+  (a) 可追溯到真实来源，要么 (b) **明显标注** `illustrative` / `target` /
+  `projected` / `TBD`。
+- 如果数字是期望值，在标签中加以限定（"projected"、"with X in place"）——不要把
+  目标当作已实现的结果来呈现。
+- 未承诺的日期、范围或拓扑，标注 **"illustrative — TBD"**。
+- 在客户材料中编造数字会损害诚信和可信度，不是设计上的捷径。拿不准时，标注出来
+  或不要放上去。
 
-## 5. Legend & title
+## 5. 图例与标题
 
-- **Every diagram has a legend** explaining colors, shapes, badges, and line
-  styles actually used — even when notation seems obvious (diagrams get printed
-  in B&W, shared without context, and read by colorblind viewers).
-- **Every diagram has a title** in its type's stated format.
-- Never rely on color as the *only* differentiator — pair it with a label, shape,
-  or icon.
+- **每张图都有图例**，解释实际用到的颜色、形状、徽章和线型——即使标记看起来很
+  明显（图会被黑白打印、脱离上下文分享，也会被色盲读者阅读）。
+- **每张图都有标题**，采用该类型规定的格式。
+- 绝不把颜色作为**唯一**的区分手段——配上标签、形状或图标。
 
-## 6. Status colors — one convention, everywhere
+## 6. 状态颜色 — 处处使用同一约定
 
-Use the **standardized status-color set** and the **Status badge** primitive
-(defined in `styles/google-cloud.md` → Shared Visual Primitives) consistently
-across types. Do not invent a new green/amber/red meaning per diagram; if a type
-needs a domain-specific mapping, state it in that diagram's legend and keep the
-palette identical.
+在各类型中一致使用**标准化状态颜色集**和**状态徽章（Status badge）**原语（定义在
+`styles/google-cloud.md` → 共享视觉原语（Shared Visual Primitives））。不要为每张
+图发明新的绿/琥珀/红含义；如果某类型需要领域专用的映射，在该图的图例中说明，并
+保持调色板不变。
 
-## 7. Prefer primitives over bespoke templates
+## 7. 优先使用原语，而非定制模板
 
-Before adding a new visual mechanism, check the **Shared Visual Primitives** in
-`styles/google-cloud.md` (stat card, status badge, milestone/current-position
-markers, collapsed-subsystem card, scope/posture callout). Reuse them. A
-mechanism used by only one diagram type is a smell — either generalize it into a
-primitive or drop it. This keeps the skill a small set of composable parts rather
-than a sprawl of one-off templates.
+添加新的视觉机制之前，先查看 `styles/google-cloud.md` 中的**共享视觉原语（Shared
+Visual Primitives）**（统计卡片、状态徽章、里程碑/当前位置标记、折叠子系统卡片、
+范围/态势标注），并复用它们。只被一种图类型使用的机制是坏味道——要么把它泛化为
+原语，要么去掉。这样能让本 skill 保持为一小组可组合的部件，而不是一堆一次性模板。

@@ -1,127 +1,126 @@
-# Gemini 3.1 Flash Lite Rough-Option Profile
+# Gemini 3.1 Flash Lite 粗稿方案配置
 
-Use this profile when the objective is rapid visual exploration with
-`gemini-3.1-flash-lite-image`, not final publication artwork. All normal diagram-type,
-Google Cloud style, icon, honesty/provenance, and card rules still apply unless this
-profile is stricter.
+当目标是用 `gemini-3.1-flash-lite-image` 快速做视觉探索，而不是产出最终出版图稿时，
+使用本配置。所有常规的图类型、Google Cloud 风格、图标、诚实性/来源以及卡片规则仍然适用，
+除非本配置更严格。
 
-## Output contract
+## 输出约定
 
-- Generate at `16:9`; the model output is 1K.
-- Produce **three genuinely different options** for every visual ID. Options must
-  change composition or information hierarchy, not just color or decoration.
-- Save each option under one visual-specific directory with:
-  - `brief.md` — content contract and source notes
-  - `rough.txt` — an ASCII or box-and-arrow sketch of the intended composition
+- 以 `16:9` 生成；模型输出为 1K。
+- 为每个 visual ID 产出**三个真正不同的方案**。各方案必须改变构图或信息层级，
+  不能只改颜色或装饰。
+- 每个方案都保存在该 visual 专属的目录下，包含：
+  - `brief.md` — 内容约定和来源说明
+  - `rough.txt` — 预期构图的 ASCII 或方框箭头草图
   - `prompts/{id}-{option}.txt`
   - `requests/{id}-{option}.json`
   - `images/{id}-{option}.png`
-  - `manifest.json` — filenames, model, status, sources, and known limitations
-- Use stable option letters `a`, `b`, and `c`. Use stable node IDs in `brief.md` and the
-  authoring `rough.txt` so later revisions can refer to exact cards and connectors.
-  **Strip IDs from the model-facing prompt and its ASCII composition.** Flash Lite can
-  render instruction identifiers even when told not to, so the request should contain
-  only printable display labels.
+  - `manifest.json` — 文件名、模型、状态、来源和已知局限
+- 使用固定的方案字母 `a`、`b` 和 `c`。在 `brief.md` 和创作用的 `rough.txt` 中使用固定的
+  节点 ID，方便后续修订准确指向某张卡片或某条连接线。
+  **从发给模型的 prompt 及其 ASCII 构图中去掉 ID。**即使明确要求不要渲染，Flash Lite
+  也可能把指令标识符画出来，所以请求中应当只包含
+  可印出的显示标签。
 
-## Three-option diversity
+## 三个方案的差异化
 
-Choose three distinct structural lenses that answer the same communication question.
-Good trios include:
+选择三种不同的结构视角来回答同一个传达问题。
+好的三方案组合包括：
 
-1. **Layered / stacked** — architecture layers, clear platform foundation.
-2. **Flow / spine** — left-to-right sequence with gates or evidence handoffs.
-3. **Split / matrix / orbit** — comparison, decision canvas, or governed loop.
+1. **分层 / 堆叠** — 架构层次，清晰的平台基础。
+2. **流程 / 主干** — 从左到右的序列，带有关卡或证据交接。
+3. **分栏 / 矩阵 / 环绕** — 对比、决策画布或受治理的循环。
 
-State the distinguishing composition in the prompt title and manifest. Do not produce
-three near-identical layouts.
+在 prompt 标题和 manifest 中写明起区分作用的构图。不要产出
+三个几乎相同的布局。
 
-## 1K text and density budget
+## 1K 文字与密度预算
 
-Flash Lite roughs are composition studies. Do not ask the raster model to typeset a
-document.
+Flash Lite 粗稿是构图研究。不要让栅格图像模型去排版
+一份文档。
 
-- Title: at most 8 words.
-- Subtitle: at most 12 words.
-- Cards: target 6–12; hard ceiling 16 only for matrices or network zones.
-- Card title: 1–4 words. Card detail: zero or one short line, at most 6 words.
-- Arrow labels: 1–3 words; label every semantic arrow.
-- Long claims, citations, owners, dates, and definitions belong in the surrounding
-  document or a later deterministic overlay, not in the rough image.
-- Prefer numbered cards and a compact legend when exact language would overflow.
-- Every card still has an icon or a simple registered symbol; never use decorative
-  illustration as a substitute for architecture semantics.
+- 标题：最多 8 个词。
+- 副标题：最多 12 个词。
+- 卡片：目标 6–12 张；硬上限 16 张，且仅限矩阵或网络区域。
+- 卡片标题：1–4 个词。卡片细节：不写或只写一短行，最多 6 个词。
+- 箭头标签：1–3 个词；每个有语义的箭头都要加标签。
+- 较长的论断、引用、负责人、日期和定义应放在周围的文档中，或放在之后的
+  确定性叠加层中，不要放进粗稿图像。
+- 当精确措辞放不下时，优先使用编号卡片和紧凑的图例。
+- 每张卡片仍要有图标或简单的已注册符号；绝不用装饰性插画
+  代替架构语义。
 
-## Required prompt blocks
+## 必需的 prompt 块
 
-Every prompt must include, in this order:
+每个 prompt 都必须按以下顺序包含：
 
-1. **Purpose** — the one question the diagram answers.
-2. **Truth posture** — confirmed facts, proposed/illustrative items, and exclusions.
-3. **Exact content** — printable short labels, relationships, and status; no authoring IDs.
-4. **ASCII composition** — explicit rows/columns/zones and connector routing using the
-   printable labels; no authoring IDs.
-5. **Card grammar** — white rectangular cards, small corner radius, thin gray border,
-   icon-left/title-right, no shadow, no gradient, no floating pills as main nodes.
-6. **Diagram-type rules** — density, direction, gates, zones, or loop conventions.
-7. **Render constraints** — 16:9, 1K, whitespace, legend, no decorative art, no fake
-   logos, no named individuals, and no unreadably small text.
+1. **Purpose（目的）** — 这张图回答的那一个问题。
+2. **Truth posture（事实态势）** — 已确认的事实、拟议/示意性的条目，以及排除项。
+3. **Exact content（确切内容）** — 可印出的短标签、关系和状态；不含创作用 ID。
+4. **ASCII composition（ASCII 构图）** — 使用可印出的标签明确写出行/列/区域和
+   连接线走向；不含创作用 ID。
+5. **Card grammar（卡片规范）** — 白色矩形卡片、小圆角、灰色细边框、
+   图标在左/标题在右、无阴影、无渐变、不用悬浮胶囊作为主节点。
+6. **Diagram-type rules（图类型规则）** — 密度、方向、关卡、区域或循环的约定。
+7. **Render constraints（渲染约束）** — 16:9、1K、留白、图例、无装饰画、无虚假
+   logo、无具体人名，也没有小到无法辨认的文字。
 
-End every prompt with a separate **renderable-copy firewall**:
+每个 prompt 都以一个单独的**可渲染文案防火墙（renderable-copy firewall）**结尾：
 
-- Stable node IDs and ASCII coordinates are authoring-only and must never be printed.
-- Render only the short display labels, permitted one-line details, semantic state
-  badges, arrow labels, title/subtitle, and the requested legend entries.
-- Never print hex codes, pixel values, color names used as instructions, layout notes,
-  option-construction notes, prompt headings, or phrases such as `no shadow` and
-  `small corner radius`.
-- Do not print embedded-image labels, icon names, filenames, or image identifiers.
-  Do not use node IDs as icons. Use registered icons or simple semantic line symbols.
+- 固定节点 ID 和 ASCII 坐标仅供创作使用，绝不能印出来。
+- 只渲染简短的显示标签、允许的单行细节、语义状态徽章、箭头标签、
+  标题/副标题，以及所要求的图例条目。
+- 绝不印出十六进制色值、像素值、作为指令使用的颜色名、布局说明、
+  方案构造说明、prompt 标题，或 `no shadow` 和
+  `small corner radius` 之类的短语。
+- 不要印出嵌入图像的标签、图标名称、文件名或图像标识符。
+  不要把节点 ID 当作图标。使用已注册的图标或简单的语义线条符号。
 
-## Truth and source handling
+## 事实与来源处理
 
-- A visual may contain confirmed facts, explicitly labeled proposals, or explicitly
-  labeled TBDs. It may not silently convert an assumption into a current-state fact.
-- Never invent product mappings, dates, owners, current estate, metrics, security
-  controls, or production topology.
-- In the manifest, record the source files used and list any intentionally omitted
-  fact-dependent content.
-- If the current-state evidence is stale or incomplete, generate only the conceptual
-  target-state composition and label it `Illustrative target state`.
+- 图中可以包含已确认的事实、明确标注的提案，或明确标注的 TBD。
+  不得悄悄把假设变成当前状态的事实。
+- 绝不编造产品映射、日期、负责人、当前资产、指标、安全控制
+  或生产拓扑。
+- 在 manifest 中记录所用的来源文件，并列出有意省略的、
+  依赖事实的内容。
+- 如果当前状态的证据已过时或不完整，只生成概念性的目标状态构图，
+  并标注 `Illustrative target state`。
 
-## Generation command
+## 生成命令
 
-Build requests through the normal icon-aware request builder, then pass the model
-explicitly:
+通过常规的、支持图标的请求构建器构建请求，然后显式传入
+模型：
 
 ```bash
 python3 scripts/build-request.py prompt.txt request.json --provider gcp --aspect-ratio 16:9 --image-size 1K
 scripts/generate.sh request.json output.png gemini-3.1-flash-lite-image
 ```
 
-For rough composition studies, default to `--icons` with no names and request simple
-semantic line symbols. Embedded reference labels can leak into the rendered copy.
-Use an explicit icon list only when a specific brand/product identity is essential to
-the communication question; never use auto-detection on prose-heavy prompts.
+做粗略构图研究时，默认使用不带名称的 `--icons`，并要求使用简单的语义线条符号。
+嵌入的参考标签可能会泄漏到渲染出的文案中。
+只有当特定品牌/产品标识对传达问题必不可少时，才使用明确的图标列表；
+绝不在文字密集的 prompt 上使用自动检测。
 
-## QA and selection
+## QA 与选择
 
-Inspect each PNG before marking it ready. Record pass/fail and notes in `manifest.json`.
-At minimum check:
+把 PNG 标记为就绪之前，逐一检查。在 `manifest.json` 中记录通过/未通过及说明。
+至少检查：
 
-- communication question is answerable without narration;
-- all required cards are present exactly once;
-- product cards follow the card grammar;
-- connectors are legible, orthogonal where the diagram type requires it, and do not
-  cross through cards;
-- confirmed, proposed, and TBD content are visually distinguishable and explained;
-- no unsupported metrics, dates, owners, products, or current-state claims appear;
-- labels are readable at normal slide size;
-- the three options are structurally distinct.
+- 无需旁白即可回答传达问题；
+- 所有必需的卡片都恰好出现一次；
+- 产品卡片遵循卡片规范；
+- 连接线清晰可辨，在图类型要求时为正交走线，并且
+  不穿过卡片；
+- 已确认、拟议和 TBD 的内容在视觉上可以区分，并有说明；
+- 没有出现缺乏依据的指标、日期、负责人、产品或当前状态论断；
+- 标签在正常幻灯片尺寸下可读；
+- 三个方案在结构上各不相同。
 
-Do not pass a flawed rough back as a base image. Correct the prompt and regenerate.
-Base images are reserved for approved multi-view sets where geometry must remain fixed.
+不要把有缺陷的粗稿作为底图传回去。修正 prompt 后重新生成。
+底图只用于已批准的、几何结构必须保持固定的多视图套图。
 
-For a fast preflight, run `scripts/qa-roughs.py <image-or-directory>`. It verifies the
-16:9 PNG geometry and, when Tesseract is installed, flags probable printed node IDs,
-hex values, pixel instructions, and leaked construction copy. Treat it as a heuristic;
-visual inspection remains required.
+如需快速预检，运行 `scripts/qa-roughs.py <image-or-directory>`。它会验证 16:9 的
+PNG 几何尺寸；如果安装了 Tesseract，还会标记疑似被印出的节点 ID、
+十六进制值、像素指令和泄漏的构造文案。把它当作启发式检查；
+仍然必须目视检查。

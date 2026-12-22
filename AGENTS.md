@@ -1,29 +1,31 @@
 # Fifine-skills
 
-Reusable agent skills source repository for Claude Code, Codex, and other AI coding tools.
+面向 Claude Code、Codex 及其他 AI 编程工具的可复用 agent skill 源码仓库。
 
-## Install
+## 安装
 
 ```bash
 npm install github:five-five0909/Fifine-skills
 ```
 
-This repository is installed directly from GitHub. The source repository may contain development resources such as `.trellis/`, `.codegraph/`, task files, and maintainer docs, but `postinstall.js` only distributes an explicit whitelist of publishable skills into the target project.
+本仓库直接从 GitHub 安装。源码仓库可能包含 `.codegraph/`、任务文件和维护文档等开发资源，但 `postinstall.js` 只把明确白名单中的可发布 skill 分发到目标项目。
 
-## Canonical skill standard
+## 统一的 skill 标准
 
-Inside this repository, skill content should follow a **`.agents`-compatible neutral standard**:
+本仓库内的 skill 内容应遵循**兼容 `.agents` 的中立标准**：
 
-- skill docs should not assume Claude-only global paths
-- skill docs should not hard-code the author's machine path
-- `.claude/.codex/.agents` are **distribution targets**
-- the skill content itself should stay host-neutral
+- skill 文档不应假定只有 Claude 才有的全局路径
+- skill 文档不应写死作者机器上的路径
+- `.claude/.codex/.agents` 是**分发目标**
+- skill 内容本身应保持与宿主无关
 
-The `fifine-ppt-typography-designer` font binaries are stored outside Git in the ModelScope dataset `fifine/fifine-font`. Its default root syncs that dataset, while `PPT_TYPOGRAPHY_FONT_ROOT` or `--root` selects an existing local library. Supply private dataset credentials via `MODELSCOPE_API_TOKEN`, never hard-code tokens. Verify the remote contains a complete matching copy before deleting local font files; check each font's redistribution license.
+pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工具名、模型 slug 和路径，用到这些名称的 skill 开头会指向[宿主映射表](skills/pstack-poteto-mode/references/claude-code.md)。
 
-## Per-project config
+`fifine-ppt-typography-designer` 的字体文件存放在 Git 之外的 ModelScope 数据集 `fifine/fifine-font` 中。默认目录会同步该数据集，也可以用 `PPT_TYPOGRAPHY_FONT_ROOT` 或 `--root` 指定现有的本地字体库。私有数据集的凭据通过 `MODELSCOPE_API_TOKEN` 提供，绝不写死 token。删除本地字体文件之前，先确认远端有完整且一致的副本，并检查每个字体的再分发许可。
 
-Create `skills.json` in your project root to control which skills are installed and where:
+## 项目级配置
+
+在项目根目录创建 `skills.json`，控制安装哪些 skill、安装到哪里：
 
 ```json
 {
@@ -32,11 +34,11 @@ Create `skills.json` in your project root to control which skills are installed 
 }
 ```
 
-Omit `include` to install all available publishable skills. Omit `targets` to auto-detect existing `.claude`, `.codex` and `.agents` directories; if none exist, installation is skipped. The root `skills.json` is the local scanner index, not the installation whitelist. See README's recommended writing `include` bundle; selecting only the orchestrator does not install specialists or resolve dependencies.
+省略 `include` 会安装全部可发布的 skill。省略 `targets` 会自动检测已存在的 `.claude`、`.codex` 和 `.agents` 目录；都不存在时跳过安装。根目录的 `skills.json` 是本地扫描索引，不是安装白名单。推荐的写作 `include` 组合见 README；只选编排器不会安装专家，也不会解析依赖。pstack 系列的 skill 互相引用，建议整套安装。
 
-## Publishable skills
+## 可发布的 skill
 
-| Skill | Description |
+| Skill | 说明 |
 |-------|-------------|
 | fifine-rethlas | AI 驱动的数学公式形式化证明工具，驱动完整证明工作流 |
 | fifine-paper-idea-hook-forge | 论文 PDF 结构化解构工具，提取 hook 并输出 HTML 分析报告 |
@@ -81,17 +83,84 @@ Omit `include` to install all available publishable skills. Omit `targets` to au
 | ai-revision-guard | MIT 最小修改与原文对照，防止过度精修和事实漂移 |
 | nature-paper-skills | MIT/Apache-2.0 获许可子集，保留署名/NOTICE；未许可 rebuttal-response 不发布 |
 
-## Local/imported writing skills and licensing
+### pstack 系列（中文版）
 
-Seven imported root adapters exist locally: `kiterlin-anti-defensive-writing`, `adkid-anti-defensive-writing`, `academic-defensive-writing-auditor`, `ai-revision-guard`, `nature-paper-skills`, `momojee-writing-skills`, and `writing-guard-skill`. The eighth root skill, `fifine-writing-orchestrator`, is the original thin orchestration layer. The scanner index includes all eight, but is not a redistribution authorization.
+译自 [cursor/plugins 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) v0.15.51（MIT，作者 Lauren Tan）。除 `pstack-setup` 外都不会自动触发，需要用户输入命令，或由 `pstack-poteto-mode` 在步骤中调用。中文说明与指南见 [`pstack-poteto-help/references/`](skills/pstack-poteto-help/references/README.md)。
 
-`momojee-writing-skills` is local-only because of mixed unresolved/noncommercial licenses. `writing-guard-skill` is local-only pending missing third-party Apache attribution/notices despite its declared MIT license. Both are absent from the publishable whitelist and excluded by exact `.npmignore` paths. Nature's unresolved `references/upstream/skills/core/rebuttal-response/` is excluded from both npm archives and postinstall copying, including direct GitHub installs. Its `source.json` describes the retained local inventory, not unconditional shipped availability; check the optional file exists before using it and disclose its absence.
+| Skill | 说明 |
+|-------|-------------|
+| pstack-architect | 写代码前先勾勒类型与模块形状 |
+| pstack-arena | 多候选并行，择优并嫁接 |
+| pstack-automate-me | 把个人工作习惯变成 mode skill |
+| pstack-benchmark-checklist | 审查性能测量是否可信 |
+| pstack-blast-radius | 找出改动在 diff 之外会弄坏什么 |
+| pstack-bro | 用大白话重述上一条消息 |
+| pstack-correct | 让 agent 的重复错误不可能再发生 |
+| pstack-create-formal-verification-skill | 为高风险代码生成形式化验证 skill |
+| pstack-create-verification-skill | 生成驱动真实应用的验证 skill |
+| pstack-figure-it-out | 为没有现成流程的大任务设计 playbook |
+| pstack-how | 解释代码如何工作、该放哪里 |
+| pstack-in-your-own-words | 复述用户的目标与问题 |
+| pstack-interrogate | 多模型对抗评审，只留已证明的发现 |
+| pstack-ketchup | 让用户跟上本聊天的变化与待决事项 |
+| pstack-ketchup-video | 用字幕短视频让用户跟上进度 |
+| pstack-maintain-formal-verification-skill | 让形式化验证与代码保持一致 |
+| pstack-maintain-verification-skill | 维护验证 skill 与功能地图 |
+| pstack-make-bot-ui | 制作通过 webhook 唤醒 bot 的页面 |
+| pstack-no-comments | 清理注释并修复其掩盖的问题 |
+| pstack-no-prose | 用代码和检查替换 agent 文档 |
+| pstack-poteto-help | pstack 使用指引与 skill 选择 |
+| pstack-poteto-mode | 严谨执行任务的总入口 |
+| pstack-principle-attack-the-premise | 原则：质疑前提 |
+| pstack-principle-boundary-discipline | 原则：边界纪律 |
+| pstack-principle-build-the-lever | 原则：先造杠杆 |
+| pstack-principle-encode-lessons-in-structure | 原则：把教训编码进结构 |
+| pstack-principle-exhaust-the-design-space | 原则：穷尽设计空间 |
+| pstack-principle-experience-first | 原则：体验优先 |
+| pstack-principle-explain-the-number | 原则：解释数字 |
+| pstack-principle-fix-root-causes | 原则：修复根因 |
+| pstack-principle-foundational-thinking | 原则：基础思维 |
+| pstack-principle-guard-the-context-window | 原则：保护上下文窗口 |
+| pstack-principle-laziness-protocol | 原则：懒惰协议 |
+| pstack-principle-make-operations-idempotent | 原则：让操作幂等 |
+| pstack-principle-migrate-callers-then-delete-legacy-apis | 原则：先迁移调用方，再删除旧 API |
+| pstack-principle-minimize-reader-load | 原则：最小化读者负担 |
+| pstack-principle-model-the-domain | 原则：为领域建模 |
+| pstack-principle-never-block-on-the-human | 原则：绝不卡在等人上 |
+| pstack-principle-outcome-oriented-execution | 原则：以结果为导向的执行 |
+| pstack-principle-prove-it-works | 原则：证明它能用 |
+| pstack-principle-redesign-from-first-principles | 原则：从第一性原理重新设计 |
+| pstack-principle-separate-before-serializing-shared-state | 原则：先分离，再串行化共享状态 |
+| pstack-principle-sequence-verifiable-units | 原则：把工作排成可验证的单元 |
+| pstack-principle-subtract-before-you-add | 原则：先减后加 |
+| pstack-principle-test-behavior-not-implementation | 原则：测试行为，而不是实现 |
+| pstack-principle-type-system-discipline | 原则：类型系统纪律 |
+| pstack-recall | 重建近期工作上下文 |
+| pstack-reflect | 把会话经验落实为 skill 编辑 |
+| pstack-reframe | 教会用户专业词汇并重写描述 |
+| pstack-setup | 配置各角色模型与推理预算 |
+| pstack-sharpen | 把提示词改得更深而不是更大 |
+| pstack-show-me-your-work | 保留可评审的决策日志 |
+| pstack-statechart | 把 TLA+ 模型或 Lean 4 证明画成图 |
+| pstack-swarm | 并行分发 worker 并汇总成一份报告 |
+| pstack-tdd | 先写失败的测试再修 bug |
+| pstack-teach | 把一项工作讲明白 |
+| pstack-technical-writing | 分层的技术写作标准 |
+| pstack-typescript-best-practices | TypeScript 类型与边界规则 |
+| pstack-unslop | 去除文字中的 AI 痕迹 |
+| pstack-why | 依据提交与 PR 记录解释原因 |
 
-Retain each imported package's `source.json`, applicable licenses, attributions and notices. Downloaded or public on GitHub does not mean cleared for redistribution; the root MIT declaration does not override component licenses. Other source scanners/installers can discover local-only entries and require explicit selection; postinstall's whitelist does not control those tools.
+## 本地/引入的写作 skill 与许可
 
-## Skill Routing
+本地有七个引入的适配器：`kiterlin-anti-defensive-writing`、`adkid-anti-defensive-writing`、`academic-defensive-writing-auditor`、`ai-revision-guard`、`nature-paper-skills`、`momojee-writing-skills` 和 `writing-guard-skill`。第八个是原创的轻量编排层 `fifine-writing-orchestrator`。扫描索引包含全部八个，但这不代表授权再分发。
 
-Automatic natural-language routing depends on host discovery of installed skill metadata; it is not guaranteed. Use one lead writer, optional specialists, evidence-first constraints and actual availability checks with disclosed fallback; do not create competing dispatchers or repeat full rewrites. This integration is reviewed statically only: no runtime tests, installation or skill execution.
+`momojee-writing-skills` 因混有许可未明和非商业材料而仅限本地。`writing-guard-skill` 虽然声明为 MIT，但缺少第三方 Apache 署名/声明，补齐之前仅限本地。两者都不在可发布白名单中，并由 `.npmignore` 按确切路径排除。`nature-paper-skills` 中许可未明的 `references/upstream/skills/core/rebuttal-response/` 不进入 npm 归档，postinstall 也不会复制，直接从 GitHub 安装时同样如此。它的 `source.json` 描述的是保留在本地的库存，不代表无条件发布；使用之前先检查该可选文件是否存在，缺失时要说明。
+
+每个引入的包（包括 pstack 系列）都要保留 `source.json`、适用的许可证、署名和声明。已下载或在 GitHub 上公开，不等于允许再分发；根目录的 MIT 声明不会覆盖组件的许可。其他源码扫描器/安装器可能发现仅限本地的条目，需要明确选择；postinstall 的白名单管不到那些工具。
+
+## Skill 路由
+
+自然语言自动路由取决于宿主是否发现已安装的 skill 元数据，不作保证。使用一个主笔、按需的专家、证据优先的约束，并检查实际可用性、说明回退；不要创建相互竞争的调度器，也不要重复全文重写。写作集成部分只做过静态审查，没有做过运行时测试、安装或 skill 执行。
 
 | 用户意图 | Skill |
 |----------|-------|
@@ -139,30 +208,31 @@ Automatic natural-language routing depends on host discovery of installed skill 
 | 需要 Nature/Cell/Science 风格学术图表规划、润色、QA 或投稿导出 | academic-figure-skill |
 | 需要 Python 或 R 制作、审查、润色 Nature/高影响力期刊投稿级科学图表 | nature-figure |
 | AI/ML/DL/LLM/RAG/Agent/CV/系统论文需要按科学问题选 Figure Type、规划 Nature/NMI 多 panel、选择 R/Python/Graphviz/专业图 skill | fifine-visual-creation-orchestrator |
+| 需要严谨完成编程任务：修 bug、功能、重构、性能、PR 照看与发布、通宵运行 | pstack-poteto-mode |
+| 不知道该用哪个 pstack skill，或想学习它的用法 | pstack-poteto-help |
+| 配置 pstack 各角色的模型与推理预算 | pstack-setup |
+| 理解代码如何工作 / 为什么这样造 / 想听明白的讲解 | pstack-how / pstack-why / pstack-teach |
+| 写代码前定形状 / 多方案择优 / 多模型对抗评审代码 | pstack-architect / pstack-arena / pstack-interrogate |
+| 改动在 diff 之外会弄坏什么 | pstack-blast-radius |
+| 审查自己测得的性能数字是否可信 | pstack-benchmark-checklist |
+| 为项目生成驱动真实应用的验证 skill / 形式化验证 skill | pstack-create-verification-skill / pstack-create-formal-verification-skill |
 
-## Runtime and performance rule
+## 运行时与性能规则
 
-For long-running commands, background jobs, remote execution, benchmark/profiling, or performance
-optimization, use `fifine-adaptive-runtime-orchestrator`. The canonical detailed rules live in
-`skills/fifine-adaptive-runtime-orchestrator/SKILL.md` and
-`skills/fifine-adaptive-runtime-orchestrator/references/performance-diagnosis.md`; do not duplicate
-the full rule set in tool-specific config. Summary: detect the real target/runtime, establish a
-fair baseline before tuning, optimize effective task throughput/latency rather than utilization
-itself, benchmark one main hypothesis at a time, preserve correctness/reproducibility, and protect
-hardware safety.
+长时间运行的命令、后台任务、远程执行、benchmark/profiling 或性能优化，使用 `fifine-adaptive-runtime-orchestrator`。详细规则以 `skills/fifine-adaptive-runtime-orchestrator/SKILL.md` 和 `skills/fifine-adaptive-runtime-orchestrator/references/performance-diagnosis.md` 为准，不要在各工具的配置中重复整套规则。概要：探测真实的目标/运行时，调优之前先建立公平的基线，优化有效的任务吞吐/延迟而不是利用率本身，一次只对一个主要假设做 benchmark，保持正确性和可复现性，并保护硬件安全。
 
-## Agent tools
+## Agent 工具
 
-Keep agent-tool utilities under `agent_tool/`, grouped by host. CodeBuddy Code utilities live in `agent_tool/cbc/`; the `codebuddy-watchdog/` subdirectory contains its plugin source, controller, configuration examples and tests. Its README documents installation and operation. Repository changes do not automatically update the installed plugin or its runtime state. These utilities are source-repository resources, not skills in the postinstall whitelist or the npm package's `files` list.
+agent 工具放在 `agent_tool/` 下，按宿主分组。CodeBuddy Code 的工具在 `agent_tool/cbc/`；其中 `codebuddy-watchdog/` 子目录包含插件源码、控制器、配置示例和测试，安装与操作见其 README。仓库中的改动不会自动更新已安装的插件或其运行时状态。这些工具只属于源码仓库，既不是 postinstall 白名单中的 skill，也不在 npm 包的 `files` 列表中。
 
-## Distribution targets
+## 分发目标
 
-| Tool | Skills path |
+| 工具 | Skill 路径 |
 |------|------------|
 | Claude Code | `.claude/skills/{name}/` |
 | Codex | `.codex/skills/{name}/` |
-| Generic agents | `.agents/skills/{name}/` |
+| 通用 agent | `.agents/skills/{name}/` |
 
-## Important boundary
+## 重要边界
 
-Users who install this GitHub repository should ultimately receive only skill-related files in their project skill directories. Development resources in the source repository are not part of the distributed skill payload.
+安装本 GitHub 仓库的用户，最终在项目的 skill 目录中只应收到与 skill 相关的文件。源码仓库中的开发资源不属于分发内容。

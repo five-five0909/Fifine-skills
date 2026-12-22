@@ -1,3 +1,3 @@
 # Codex CLI
 
-Install `fifine-trans-criptase` in a discovered skills directory and invoke the skill or ask to resume a prior session. The skill runs `scripts/semantic.mjs` locally; Node.js 18+ and permission to execute local commands are required. No MCP registration is needed. Existing client registrations from older versions are not automatically removed. Codex rollout session IDs can be passed to `scan --id` and `expand --id`. See `../README.md` and `../SKILL.md` for usage.
+把 `fifine-trans-criptase` 安装到可被发现的 skills 目录，然后调用本 skill 或要求恢复先前的会话。本 skill 在本地运行 `scripts/semantic.mjs`；需要 Node.js 18+ 以及执行本地命令的权限。不需要注册 MCP。旧版本留下的客户端注册不会自动移除。Codex rollout 会话 ID 可以传给 `scan --id` 和 `expand --id`。用法见 `../README.md` 和 `../SKILL.md`。

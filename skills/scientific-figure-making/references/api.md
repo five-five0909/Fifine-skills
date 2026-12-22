@@ -1,14 +1,14 @@
-# API Reference
+# API 参考
 
-This document specifies the conventions, constants, and function signatures that implementations should follow for publication-style figures. Implement these in your own code or adapt from the [figure_* demos](demos.md).
+本文档规定发表级图表的实现应遵循的约定、常量和函数签名。在你自己的代码中实现，或改写自 [figure_* 演示](demos.md)。
 
 ---
 
-## Constants
+## 常量
 
 ### PALETTE
 
-Semantic color map for publication figures.
+发表级图表的语义颜色映射。
 
 ```python
 PALETTE = {
@@ -21,11 +21,11 @@ PALETTE = {
 }
 ```
 
-Use blues for key/proposed methods, greens for improvements, reds for baselines/contrasts, neutral for background.
+蓝色用于关键/所提方法，绿色用于提升，红色用于 baseline/对比，中性色用于背景。
 
 ### DEFAULT_COLORS
 
-Ordered list of colors used when `colors` is not passed to plot helpers: `[blue_main, green_3, red_strong, teal, violet, neutral]`.
+未向绘图辅助函数传入 `colors` 时使用的有序颜色列表：`[blue_main, green_3, red_strong, teal, violet, neutral]`。
 
 ---
 
@@ -40,18 +40,18 @@ class FigureStyle:
     font_family: tuple[str, ...] = ("DejaVu Sans", "Helvetica", "Arial", "sans-serif")
 ```
 
-- **font_size:** Base font size (use 24 for large bar panels, 15-16 for compact plots).
-- **axes_linewidth:** Spine width (3 for big bars, 2 for compact).
-- **use_tex:** Set `True` only when LaTeX is installed and math labels are required.
-- **font_family:** Fallback list for sans-serif fonts.
+- **font_size**：基础字号（大型柱状图 panel 用 24，紧凑图用 15-16）。
+- **axes_linewidth**：spine 宽度（大型柱状图用 3，紧凑图用 2）。
+- **use_tex**：仅在已安装 LaTeX 且需要数学标签时设为 `True`。
+- **font_family**：无衬线字体的回退列表。
 
 ---
 
-## Style and Layout
+## 样式与布局
 
 ### apply_publication_style(style=None)
 
-Configures matplotlib rcParams: spines (top/right off), frameless legend, font family/size, vector export options. Call once before creating figures.
+配置 matplotlib rcParams：spine（关闭顶部/右侧）、无边框图例、字体家族/字号、矢量导出选项。创建图之前调用一次。
 
 ```python
 apply_publication_style(FigureStyle(font_size=24, axes_linewidth=3))
@@ -59,7 +59,7 @@ apply_publication_style(FigureStyle(font_size=24, axes_linewidth=3))
 
 ### create_subplots(nrows=1, ncols=1, figsize=None, **kwargs)
 
-Returns `(fig, axes)` with `axes` a flattened 1D array of Axes. Pass `figsize=(width, height)` in inches.
+返回 `(fig, axes)`，其中 `axes` 是展平的 Axes 一维数组。以英寸为单位传入 `figsize=(width, height)`。
 
 ```python
 fig, axes = create_subplots(2, 2, figsize=(12, 8))
@@ -67,7 +67,7 @@ fig, axes = create_subplots(2, 2, figsize=(12, 8))
 
 ### finalize_figure(fig, out_path, formats=None, dpi=300, close=True, pad=0.05, **kwargs)
 
-Saves the figure to one or more formats (e.g. `['png', 'pdf']`). If `formats` is None, uses extension of `out_path` or defaults to pdf/svg/eps. Creates parent directories. Returns list of saved `Path`s.
+把图保存为一种或多种格式（例如 `['png', 'pdf']`）。`formats` 为 None 时，使用 `out_path` 的扩展名，或默认使用 pdf/svg/eps。会创建父目录。返回已保存的 `Path` 列表。
 
 ```python
 finalize_figure(fig, "output/result", formats=["png", "pdf"], dpi=300, pad=0.06)
@@ -75,11 +75,11 @@ finalize_figure(fig, "output/result", formats=["png", "pdf"], dpi=300, pad=0.06)
 
 ---
 
-## Plot Helpers
+## 绘图辅助函数
 
 ### make_grouped_bar(ax, categories, series, labels, ylabel='Value', colors=None, annotate=False)
 
-Renders grouped bars. `categories`: list of x labels; `series`: list of arrays (one per group), same length as categories; `labels`: legend labels. Returns the last `BarContainer` (for use with `annotate_bars`).
+绘制分组柱状图。`categories`：x 标签列表；`series`：数组列表（每组一个），长度与 categories 相同；`labels`：图例标签。返回最后一个 `BarContainer`（供 `annotate_bars` 使用）。
 
 ```python
 make_grouped_bar(ax, ["A", "B", "C"], [[1,2,3], [2,1,2]], ["X", "Y"], ylabel="Score", annotate=True)
@@ -87,7 +87,7 @@ make_grouped_bar(ax, ["A", "B", "C"], [[1,2,3], [2,1,2]], ["X", "Y"], ylabel="Sc
 
 ### annotate_bars(ax, bars, fmt='{:.2f}', fontsize=10, padding=3)
 
-Adds text above each bar in a `BarContainer`.
+在 `BarContainer` 的每根柱上方添加文字。
 
 ```python
 bars = make_grouped_bar(ax, cats, series, labels, annotate=False)
@@ -96,7 +96,7 @@ annotate_bars(ax, bars, fmt="{:.1f}", fontsize=12)
 
 ### make_trend(ax, x, y_series, labels, colors=None, ylabel=None, xlabel=None, show_shadow=True)
 
-Plots multiple lines with optional uncertainty band. `y_series`: list of 1D arrays (same length as `x`).
+绘制多条线，可选不确定性带。`y_series`：1D 数组列表（长度与 `x` 相同）。
 
 ```python
 make_trend(ax, epochs, [acc_a, acc_b], ["Model A", "Model B"], ylabel="Accuracy", show_shadow=True)
@@ -104,7 +104,7 @@ make_trend(ax, epochs, [acc_a, acc_b], ["Model A", "Model B"], ylabel="Accuracy"
 
 ### make_heatmap(ax, matrix, x_labels=None, y_labels=None, cmap='magma', cbar_label=None, annotate=False)
 
-Renders a 2D heatmap. Optionally adds colorbar label and cell annotations.
+绘制 2D 热图。可选添加 colorbar 标签和单元格标注。
 
 ```python
 make_heatmap(ax, corr_matrix, x_labels=names, y_labels=names, cbar_label="Correlation")
@@ -112,7 +112,7 @@ make_heatmap(ax, corr_matrix, x_labels=names, y_labels=names, cbar_label="Correl
 
 ### make_scatter(ax, x, y, label=None, color=None, size=50, alpha=0.7)
 
-Single-series scatter. `x`, `y` must be same-length 1D arrays.
+单系列散点图。`x`、`y` 必须是长度相同的 1D 数组。
 
 ```python
 make_scatter(ax, x_vals, y_vals, label="Samples", color=PALETTE["blue_main"])
@@ -120,7 +120,7 @@ make_scatter(ax, x_vals, y_vals, label="Samples", color=PALETTE["blue_main"])
 
 ### make_sphere_illustration(ax, light_dir=(-0.5, 0.5, 0.8), resolution=128, alpha=0.6)
 
-Draws a shaded 2D disk to mimic a 3D sphere. Use for conceptual diagrams.
+绘制模拟 3D 球体的 2D 着色圆盘。用于概念图。
 
 ```python
 make_sphere_illustration(ax, light_dir=(-0.55, 0.65, 0.55), resolution=280)
@@ -128,25 +128,25 @@ make_sphere_illustration(ax, light_dir=(-0.55, 0.65, 0.55), resolution=280)
 
 ---
 
-## Validation Rules
+## 校验规则
 
-- All numeric sequences are converted to numpy arrays; 1D/2D and length checks are enforced.
-- `make_grouped_bar`: `len(categories)` must equal number of columns in `series`.
-- `make_trend`: each series must have same length as `x`.
-- `finalize_figure`: supported formats are pdf, svg, eps, png, jpg, jpeg, tif, tiff.
+- 所有数值序列都转换为 numpy 数组；强制检查 1D/2D 和长度。
+- `make_grouped_bar`：`len(categories)` 必须等于 `series` 的列数。
+- `make_trend`：每个系列的长度必须与 `x` 相同。
+- `finalize_figure`：支持的格式为 pdf、svg、eps、png、jpg、jpeg、tif、tiff。
 
-See [design-theory.md](design-theory.md) for visual and export conventions.
+视觉与导出约定见 [design-theory.md](design-theory.md)。
 
-## Conventions
+## 约定
 
-- Save script outputs under a project `figures/` directory (or the path the user gives) with stable basenames; `finalize_figure` creates parent directories as needed.
-- In batch or headless runs, set a non-interactive backend before `import matplotlib.pyplot` (for example `matplotlib.use("Agg")`).
-- When comparisons, panel count, color roles, resolution, or data layout are underspecified in a way that would change the figure, confirm with the user before finalizing.
+- 脚本输出保存到项目的 `figures/` 目录（或用户给定的路径），使用稳定的基本文件名；`finalize_figure` 会按需创建父目录。
+- 在批处理或 headless 运行中，在 `import matplotlib.pyplot` 之前设置非交互式后端（例如 `matplotlib.use("Agg")`）。
+- 对比内容、panel 数量、颜色角色、分辨率或数据布局说明不足且会影响图的结果时，先与用户确认再定稿。
 
-## Related files
+## 相关文件
 
-- [SKILL.md](../SKILL.md) — When to load this skill
-- [demos.md](demos.md) — Canonical `figure_*` repo links
-- [common-patterns.md](common-patterns.md) — Layout, legend panel, print-safe encoding
-- [design-theory.md](design-theory.md) — Rationale and rcParams-style presets
-- [tutorials.md](tutorials.md) — End-to-end examples and pointers beyond the three core tutorials
+- [SKILL.md](../SKILL.md) — 何时加载本 skill
+- [demos.md](demos.md) — 规范的 `figure_*` 仓库链接
+- [common-patterns.md](common-patterns.md) — 布局、图例 panel、印刷可辨的编码
+- [design-theory.md](design-theory.md) — 设计理由和 rcParams 风格预设
+- [tutorials.md](tutorials.md) — 端到端示例，以及三个核心教程之外的指引

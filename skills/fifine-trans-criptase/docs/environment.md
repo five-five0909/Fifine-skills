@@ -1,4 +1,4 @@
-# Environment
+# 环境配置
 
 本 skill 附带项目专用 embedding 配置 `config/bundled.json`。其中 Base64 编码的 key 可被任何拿到项目或发布包的人直接解码；Base64 不是加密。环境变量、私有配置和旧配置可覆盖内置配置。
 

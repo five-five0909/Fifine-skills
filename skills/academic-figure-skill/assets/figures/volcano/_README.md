@@ -1,19 +1,19 @@
-# Volcano Plot Assets
+# 火山图资产
 
-Place production volcano plot scripts and their 300dpi PNG previews here.
+在此放置火山图的生产脚本及其 300dpi PNG 预览图。
 
-## Expected Variants
+## 预期变体
 
-- `deseq2_standard.py` / `.R` — RNA-seq differential expression, adjusted p-value threshold
-- `microarray_standard.py` — Microarray data, typically larger feature count
-- `proteomics_labeled.py` / `.R` — Fewer features (~100-5000), may need larger point size
-- `multi_comparison.py` — Faceted volcano for multiple contrasts
+- `deseq2_standard.py` / `.R` — RNA-seq 差异表达，使用校正后 p 值阈值
+- `microarray_standard.py` — 芯片数据，特征数通常更多
+- `proteomics_labeled.py` / `.R` — 特征较少（约 100-5000），可能需要更大的点
+- `multi_comparison.py` — 针对多个对比的分面火山图
 
-## Pattern-Level Parameters to Preserve
+## 需要保留的模式级参数
 
-When using these scripts as reference, pay attention to:
-- Point size vs. feature count ratio (s=3 for ~5000, s=1-2 for >20000, s=5-8 for <1000)
-- Alpha transparency by category (NS: 0.3-0.4 for density, DE: 0.6-0.8 for visibility)
-- Threshold line style (dashed, 0.5pt, annotated)
-- Gene label offset (xytext values)
-- Legend position relative to data density
+把这些脚本用作参考时，注意：
+- 点大小与特征数的比例（约 5000 用 s=3，>20000 用 s=1-2，<1000 用 s=5-8）
+- 按类别设定的 alpha 透明度（NS：0.3-0.4 以体现密度，DE：0.6-0.8 以保证可见）
+- 阈值线样式（虚线、0.5pt、带标注）
+- 基因标签偏移（xytext 值）
+- 图例位置与数据密度的关系

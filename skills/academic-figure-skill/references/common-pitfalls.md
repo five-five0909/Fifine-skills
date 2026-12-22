@@ -1,106 +1,106 @@
-# Common Pitfalls Across All Figure Types
+# 各类图通用的常见陷阱
 
-These are mistakes that signal "not designed" to reviewers, regardless of the specific chart type.
+无论具体是什么图型，这些错误都会让审稿人觉得“没有经过设计”。
 
-## Default Color Palettes
-
-```
-❌ matplotlib tab10 / tab20 default colors
-❌ ggplot2 default hue palette
-❌ Excel default color set
-❌ jet / rainbow colormap for continuous data
-
-✅ Custom hex color palette (see color-palettes.md)
-✅ Semantic colors: green = treatment, purple = control, grey = background
-✅ Perceptually uniform sequential colormaps (viridis, cividis, scico)
-```
-
-**Why reviewers flag this:** Default palettes are immediately recognizable. They communicate that the author didn't iterate on the figure's design. Jet/rainbow colormaps have non-monotonic luminance, distorting perceived data patterns.
-
-## Over-Decorated Axes
+## 默认配色
 
 ```
-❌ Full four-sided border with grey background grid (ggplot2/seaborn default)
-❌ Thick axis spines competing with data for visual attention
-❌ Heavy gridlines at major AND minor ticks
+❌ matplotlib tab10 / tab20 默认颜色
+❌ ggplot2 默认色相配色
+❌ Excel 默认颜色集
+❌ 连续数据使用 jet / rainbow colormap
 
-✅ Left + bottom spines only, thin (0.5-0.6 pt)
-✅ No background grid, or very light guide lines (alpha ≤ 0.3)
-✅ Ticks facing outward, not inward (inward ticks can overlap data at plot edges)
+✅ 自定义 hex 配色（见 color-palettes.md）
+✅ 语义颜色：绿色 = 处理，紫色 = 对照，灰色 = 背景
+✅ 感知均匀的顺序型 colormap（viridis、cividis、scico）
 ```
 
-## Legend Problems
+**审稿人为什么会指出这一点：** 默认配色一眼就能认出来，说明作者没有反复打磨图的设计。Jet/rainbow colormap 的亮度不是单调变化的，会扭曲读者感知到的数据模式。
+
+## 坐标轴过度装饰
 
 ```
-❌ Legend floating inside the plot area, occluding data points
-❌ Legend with default border and background fill
-❌ Redundant legend entries (all groups look identical)
+❌ 完整的四边边框加灰色背景网格（ggplot2/seaborn 默认）
+❌ 粗坐标轴 spine 与数据争夺视觉注意力
+❌ 主刻度和次刻度都有粗重的网格线
 
-✅ Legend outside plot area (bbox_to_anchor) or direct labeling
-✅ Legend with no border, transparent background
-✅ Merge redundant legend items; use direct annotation for key features
+✅ 只保留左 + 下 spine，且要细（0.5-0.6 pt）
+✅ 没有背景网格，或只有很浅的引导线（alpha ≤ 0.3）
+✅ 刻度朝外，不朝内（朝内的刻度可能在绘图区边缘与数据重叠）
 ```
 
-## Font & Typography Issues
+## 图例问题
 
 ```
-❌ Default matplotlib font (DejaVu Sans) — looks unpolished in print
-❌ Variable font sizes across panels in multi-panel figures
-❌ Text rendered at display size then scaled down → illegible at print size
-❌ Mixed serif and sans-serif fonts in the same figure
+❌ 图例浮在绘图区内，遮挡数据点
+❌ 图例带默认边框和背景填充
+❌ 冗余的图例项（所有组看起来一样）
 
-✅ Explicitly set Arial/Helvetica/Liberation Sans
-✅ Consistent font sizes within and across panels
-✅ Design at print dimensions from the start
+✅ 图例放在绘图区外（bbox_to_anchor），或直接标注
+✅ 图例无边框、背景透明
+✅ 合并冗余图例项；关键特征用直接注释
 ```
 
-## Export Mistakes
+## 字体与排版问题
 
 ```
-❌ Screenshot or low-resolution PNG as the only deliverable
-❌ Rasterized text (text rendered as pixels in a PNG, then placed in a PDF)
-❌ PDF with fonts outlined as paths (uneditable)
+❌ matplotlib 默认字体（DejaVu Sans）— 印刷出来显得粗糙
+❌ 多 panel 图中各 panel 字号不一
+❌ 文本按显示尺寸渲染后再缩小 → 在印刷尺寸下难以辨认
+❌ 同一张图混用衬线和无衬线字体
 
-✅ Vector format (PDF/SVG/EPS) for line art and text
-✅ PNG preview at 300 dpi as companion, not as master
-✅ Embed fonts properly (see export-specs.md)
+✅ 显式设置 Arial/Helvetica/Liberation Sans
+✅ panel 内部和各 panel 之间字号一致
+✅ 从一开始就按印刷尺寸设计
 ```
 
-## Multi-Panel Mistakes
+## 导出错误
 
 ```
-❌ Inconsistent panel sizes within the same figure
-❌ Missing or inconsistent panel labels (a, b, c...)
-❌ Different color scales used for the same variable across panels
-❌ Panel spacing so tight that borders merge
+❌ 只交付截图或低分辨率 PNG
+❌ 文本被栅格化（文本在 PNG 中渲染为像素，再放入 PDF）
+❌ PDF 中字体被转成路径轮廓（不可编辑）
 
-✅ Consistent panel dimensions via gridspec/subplot layout
-✅ Panel labels in consistent position (top-left of each panel), bold, 8-9 pt
-✅ Shared color scale via explicit vmin/vmax or colorRamp2
-✅ Adequate spacing (wspace=0.3, hspace=0.3 minimum)
+✅ 线稿和文本使用矢量格式（PDF/SVG/EPS）
+✅ 300 dpi 的 PNG 预览作为附带文件，不作为主文件
+✅ 正确嵌入字体（见 export-specs.md）
 ```
 
-## Colorblind Accessibility
+## 多 Panel 错误
 
 ```
-❌ Red-green as the only distinguishing color pair
-❌ No alternative visual channel (only color differentiates categories)
+❌ 同一张图中 panel 尺寸不一致
+❌ panel 标签（a, b, c...）缺失或不一致
+❌ 同一变量在不同 panel 中使用不同色阶
+❌ panel 间距过小，边框连在一起
 
-✅ Use blue-orange, blue-purple, or other colorblind-safe pairs
-✅ Add shape or linetype as secondary differentiator for critical comparisons
-✅ Test with a colorblind simulator
+✅ 通过 gridspec/subplot 布局保证 panel 尺寸一致
+✅ panel 标签位置一致（每个 panel 的左上角），加粗，8-9 pt
+✅ 用显式的 vmin/vmax 或 colorRamp2 共享色阶
+✅ 间距充足（至少 wspace=0.3, hspace=0.3）
 ```
 
-## Statistical Display Traps
+## 色盲可及性
 
 ```
-❌ Bar charts hiding individual data points (show points over bars)
-❌ Error bars without explanation (SD? SEM? CI?)
-❌ Asterisks without threshold definition in deliverable notes
-❌ Log scales not explicitly noted on axis or in caption
+❌ 红绿是唯一用于区分的颜色对
+❌ 没有其他视觉通道（只靠颜色区分类别）
 
-✅ Overlay individual data points on bar charts (strip plot + bar)
-✅ Clarify error bar type in deliverable notes
-✅ Prefer exact p-values; define asterisk thresholds if used
-✅ Label log-scaled axes as "log10(Expression)" not just "Expression"
+✅ 使用蓝橙、蓝紫或其他色盲友好的颜色对
+✅ 关键比较添加形状或线型作为次要区分手段
+✅ 用色盲模拟器测试
+```
+
+## 统计展示陷阱
+
+```
+❌ 柱状图隐藏单个数据点（应在柱子上叠加显示数据点）
+❌ 误差棒没有说明（SD？SEM？CI？）
+❌ 使用星号，但交付说明中没有定义阈值
+❌ 坐标轴或图注中没有明确注明对数标度
+
+✅ 在柱状图上叠加单个数据点（strip plot + bar）
+✅ 在交付说明中写清误差棒类型
+✅ 优先使用精确 p 值；使用星号时定义阈值
+✅ 对数坐标轴标为 "log10(Expression)"，而不只是 "Expression"
 ```

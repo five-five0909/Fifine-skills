@@ -1,88 +1,88 @@
-# Network & Security Diagram Reference
+# 网络与安全图（Network & Security）参考
 
-> Deep reference for Network & Security diagrams. Supplements `diagram-types.md` with guidance from cloud provider networking documentation (GCP VPC, Azure VNet, AWS VPC), Zero Trust architecture principles, NIST 800-207, and practitioner field experience with hub-and-spoke, private endpoint, and perimeter security patterns.
+> 网络与安全图的深度参考。在 `diagram-types.md` 的基础上，补充来自云服务商网络文档（GCP VPC、Azure VNet、AWS VPC）、零信任架构原则、NIST 800-207，以及从业者在中心辐射、私有端点和边界安全模式方面的实战经验的指导。
 >
-> **Sources**: Google Cloud Architecture Center, Azure Well-Architected Framework (Networking pillar), AWS VPC documentation, NIST SP 800-207 (Zero Trust), cloud.google.com/architecture, CIS Benchmarks, cognitive load research (Sweller, Mayer & Moreno).
+> **来源**：Google Cloud Architecture Center、Azure Well-Architected Framework（Networking 支柱）、AWS VPC 文档、NIST SP 800-207（零信任）、cloud.google.com/architecture、CIS Benchmarks、认知负荷研究（Sweller、Mayer & Moreno）。
 
-## What is a Network & Security Diagram?
+## 什么是网络与安全图？
 
-A network & security diagram shows **how traffic flows through network boundaries, trust zones, and access controls** to reach protected resources. It answers: "How is this system secured, and what path does traffic take from an external user to an internal resource?"
+网络与安全图展示**流量如何穿过网络边界、信任区域和访问控制**，到达受保护的资源。它回答的问题是：“这个系统是如何保护的，流量从外部用户到内部资源走的是什么路径？”
 
-- **Scope**: One environment's network topology and security posture (e.g., production VNet/VPC, hub-and-spoke layout, ingress/egress paths)
-- **Primary elements**: Network zones, trust boundaries, subnets, private endpoints, firewalls, NAT gateways, VPN gateways, DNS zones, security groups
-- **Audience**: Networking engineers, security architects, compliance reviewers, cloud platform teams
-- **C4 alignment**: Orthogonal to C4 — this is a deployment/infrastructure view, not a software architecture view. Network diagrams show *where* and *how* traffic flows; C4 shows *what* software exists.
+- **范围**：一个环境的网络拓扑和安全态势（如生产 VNet/VPC、中心辐射布局、入站／出站路径）
+- **主要元素**：网络区域、信任边界、子网、私有端点、防火墙、NAT 网关、VPN 网关、DNS 区域、安全组
+- **受众**：网络工程师、安全架构师、合规评审者、云平台团队
+- **与 C4 的对应**：与 C4 正交——这是部署／基础设施视图，不是软件架构视图。网络图展示流量在*哪里*、*如何*流动；C4 展示有*什么*软件。
 
-## When to Use
+## 何时使用
 
-- Documenting the **network topology** of a cloud deployment (VPC/VNet layout, subnets, peering)
-- Showing **ingress and egress paths** — how external users reach internal services and how internal services reach the internet
-- Communicating **trust boundaries** and **security controls** to compliance or security review boards
-- Explaining **private connectivity** patterns (Private Link/Private Endpoints, VPN, ExpressRoute/Interconnect)
-- Demonstrating that **public network access is disabled** and all traffic flows through private channels
-- Visualizing **access chains** — the full sequence of security controls a request traverses (conditional access, VPN, firewall, private endpoint, resource)
-- Documenting **hub-and-spoke** or **mesh** network architectures with shared services
+- 记录云部署的**网络拓扑**（VPC/VNet 布局、子网、对等互连）
+- 展示**入站和出站路径**——外部用户如何到达内部服务，内部服务如何访问互联网
+- 向合规或安全评审委员会说明**信任边界**和**安全控制**
+- 解释**私有连接**模式（Private Link/私有端点、VPN、ExpressRoute/Interconnect）
+- 证明**公网访问已禁用**，所有流量都走私有通道
+- 可视化**访问链**——请求所经过的安全控制的完整序列（条件访问、VPN、防火墙、私有端点、资源）
+- 记录带共享服务的**中心辐射（hub-and-spoke）** 或**网状（mesh）** 网络架构
 
-## Core Elements
+## 核心元素
 
-| Element | Visual Treatment | Description |
+| 元素 | 视觉处理 | 说明 |
 |---------|-----------------|-------------|
-| **Network Zone / VPC / VNet** | Colored zone rectangle (light blue for primary, light green for hub/shared) | Top-level network boundary — contains subnets and resources |
-| **Subnet** | Nested zone rectangle with CIDR label | Layer within a VPC/VNet — groups resources by function or security posture |
-| **Trust Boundary** | Dashed gray or red border | Demarcation between trust levels (public internet, DMZ, private network, management plane) |
-| **Firewall / NSG / Security Group** | Product card with shield icon | Stateful or stateless packet filtering at zone or subnet boundaries |
-| **Private Endpoint** | Product card with green (#34A853) accent or green zone background | Private IP address that connects to a PaaS service over the backbone network |
-| **NAT Gateway** | Product card with outbound arrow icon | Enables outbound internet access for private subnet resources without inbound exposure |
-| **VPN Gateway** | Product card with lock/tunnel icon | Encrypted tunnel between on-premises or remote networks and cloud VPC/VNet |
-| **Load Balancer** | Product card with load balancer icon | Traffic distribution — external (public-facing) or internal (private) |
-| **DNS Zone** | Product card or annotation with domain label | Name resolution — private DNS zones for private endpoint hostname resolution |
-| **Resource** | Standard product card | The compute, storage, or PaaS service being protected (sits inside a subnet or behind a private endpoint) |
-| **Blocked Path** | Red (#EA4335) dashed line with X marker or strikethrough | Explicitly denied traffic — shows what is NOT allowed |
-| **Allowed Path** | Solid blue (#4285F4) line with arrowhead | Permitted traffic flow through security controls |
+| **网络区域 / VPC / VNet** | 着色的区域矩形（主网络用浅蓝色，中心／共享用浅绿色） | 顶层网络边界——包含子网和资源 |
+| **子网** | 带 CIDR 标签的嵌套区域矩形 | VPC/VNet 内的一层——按功能或安全态势给资源分组 |
+| **信任边界** | 灰色或红色虚线边框 | 不同信任级别之间的分界（公共互联网、DMZ、私有网络、管理平面） |
+| **防火墙 / NSG / 安全组** | 带盾牌图标的产品卡片 | 在区域或子网边界上进行有状态或无状态的包过滤 |
+| **私有端点** | 带绿色（#34A853）强调的产品卡片，或绿色区域背景 | 通过骨干网连接到 PaaS 服务的私有 IP 地址 |
+| **NAT 网关** | 带外向箭头图标的产品卡片 | 让私有子网资源能出站访问互联网，而不暴露入站 |
+| **VPN 网关** | 带锁／隧道图标的产品卡片 | 本地或远程网络与云 VPC/VNet 之间的加密隧道 |
+| **负载均衡器** | 带负载均衡器图标的产品卡片 | 流量分发——外部（面向公网）或内部（私有） |
+| **DNS 区域** | 带域名标签的产品卡片或注释 | 名称解析——用于解析私有端点主机名的私有 DNS 区域 |
+| **资源** | 标准产品卡片 | 被保护的计算、存储或 PaaS 服务（位于子网内或私有端点之后） |
+| **被阻断的路径** | 带 X 标记或删除线的红色（#EA4335）虚线 | 明确拒绝的流量——展示什么是不允许的 |
+| **允许的路径** | 带箭头的蓝色（#4285F4）实线 | 通过安全控制的允许流量 |
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 建议值 | 硬上限 |
 |--------|-------------|--------------|
-| Network zones (VPC/VNet) | 2–3 | 5 |
-| Subnets per zone | 3–5 | 7 |
-| Total elements (all types) | 15–20 | 30 |
-| Trust boundaries | 2–4 | 6 |
-| Arrows (traffic flows) | 10–15 | 25 |
+| 网络区域（VPC/VNet） | 2–3 | 5 |
+| 每个区域的子网 | 3–5 | 7 |
+| 元素总数（所有类型） | 15–20 | 30 |
+| 信任边界 | 2–4 | 6 |
+| 箭头（流量走向） | 10–15 | 25 |
 
-The 7 +/- 2 heuristic applies: any single view should not require the viewer to hold more than ~7 distinct conceptual chunks in working memory. Network diagrams are inherently dense — be aggressive about splitting.
+适用 7 +/- 2 启发式：任何单个视图都不应要求读者在工作记忆中同时保持超过约 7 个不同的概念块。网络图天然密集——要果断拆分。
 
-### When to Split
+### 何时拆分
 
-- **>3 VPCs/VNets** → split into "Hub Network" and "Spoke Network" diagrams
-- **Ingress + egress are both complex** → separate "Inbound Access" and "Outbound Egress" diagrams
-- **Multiple environments** (dev, staging, prod) → one diagram per environment, with a topology overview showing how they connect
-- **DNS is complex** → separate "DNS Resolution Flow" diagram
-- **Firewall rules are the focus** → separate "Firewall Rules Matrix" (tabular, not a diagram)
+- **超过 3 个 VPC/VNet** → 拆成 "Hub Network" 和 "Spoke Network" 两张图
+- **入站和出站都很复杂** → 分成 "Inbound Access" 和 "Outbound Egress" 两张图
+- **多个环境**（dev、staging、prod）→ 每个环境一张图，再加一张展示它们如何连接的拓扑概览
+- **DNS 复杂** → 单独画 "DNS Resolution Flow" 图
+- **重点是防火墙规则** → 单独做 "Firewall Rules Matrix"（表格，不是图）
 
-## Zone and Swim Lane Conventions
+## 区域与泳道惯例
 
-Network diagrams use **horizontal swim lanes** or **nested zones** to communicate trust levels and network boundaries.
+网络图使用**水平泳道**或**嵌套区域**来传达信任级别和网络边界。
 
-### Swim Lane Pattern (Left-to-Right Trust Escalation)
+### 泳道模式（信任从左到右递增）
 
 ```
 | External / Internet | DMZ / Edge | Private Network | Management Plane |
 |      (untrusted)    | (semi-trust)|    (trusted)    |   (privileged)   |
 ```
 
-- **Leftmost lane**: External users, the internet, partner networks — untrusted
-- **Second lane**: Edge services — load balancers, WAF, API gateways, VPN termination
-- **Third lane**: Private network — application subnets, data subnets, private endpoints
-- **Rightmost lane**: Management plane — bastion hosts, admin access, key vaults, monitoring
+- **最左泳道**：外部用户、互联网、合作伙伴网络——不受信任
+- **第二泳道**：边缘服务——负载均衡器、WAF、API 网关、VPN 终结
+- **第三泳道**：私有网络——应用子网、数据子网、私有端点
+- **最右泳道**：管理平面——堡垒主机、管理员访问、密钥保管库、监控
 
-Each lane's background color communicates trust level:
-- **Pink/salmon (#FCE8E6)**: Untrusted / external / internet
-- **Light yellow (#FEF7E0)**: Semi-trusted / DMZ / edge
-- **Light blue (#E8F0FE)**: Trusted / private network
-- **Light green (#E6F4EA)**: Hub / shared services / management
+每条泳道的背景色传达信任级别：
+- **粉色／鲑鱼色（#FCE8E6）**：不受信任／外部／互联网
+- **浅黄色（#FEF7E0）**：半受信任／DMZ／边缘
+- **浅蓝色（#E8F0FE）**：受信任／私有网络
+- **浅绿色（#E6F4EA）**：中心／共享服务／管理
 
-### Nested Zone Pattern (Containment Hierarchy)
+### 嵌套区域模式（包含层级）
 
 ```
 Organization
@@ -93,51 +93,51 @@ Organization
                       └─ Resources
 ```
 
-Zones nest inside each other. Use progressively lighter background shades for deeper nesting. Label each zone in the top-left corner with:
-- Zone type (VPC, Subnet, Region)
-- Name (e.g., "prod-vnet-eastus2")
-- CIDR notation where applicable (e.g., "10.0.0.0/16")
+区域相互嵌套。嵌套越深，背景色越浅。在每个区域的左上角标注：
+- 区域类型（VPC、Subnet、Region）
+- 名称（如 "prod-vnet-eastus2"）
+- 适用时标注 CIDR（如 "10.0.0.0/16"）
 
-## Trust Boundary Representation
+## 信任边界的表示
 
-Trust boundaries are the **most important element** in a network & security diagram. They answer: "Where does the security posture change?"
+信任边界是网络与安全图中**最重要的元素**。它们回答：“安全态势在哪里发生变化？”
 
-### Visual Treatment
-- **Dashed border** — heavier weight (2px) than standard zone borders
-- **Red dashed (#EA4335)** for critical trust boundaries (internet-to-private, public-to-internal)
-- **Gray dashed (#9AA0A6)** for internal trust boundaries (subnet-to-subnet, spoke-to-hub)
-- **Label every trust boundary** — "Internet Boundary", "VNet Peering Boundary", "On-Premises Boundary"
+### 视觉处理
+- **虚线边框**——线宽（2px）比标准区域边框更粗
+- **红色虚线（#EA4335）** 用于关键信任边界（互联网到私有、公共到内部）
+- **灰色虚线（#9AA0A6）** 用于内部信任边界（子网到子网、分支到中心）
+- **标注每一条信任边界**——"Internet Boundary"、"VNet Peering Boundary"、"On-Premises Boundary"
 
-### Common Trust Boundaries
-| Boundary | What Crosses It | Controls |
+### 常见信任边界
+| 边界 | 穿越它的内容 | 控制措施 |
 |----------|----------------|----------|
-| Internet → Cloud | External user traffic | WAF, DDoS protection, external load balancer, conditional access |
-| Cloud → On-Premises | Hybrid connectivity | VPN Gateway, ExpressRoute/Interconnect, firewall rules |
-| Hub → Spoke | Cross-VNet traffic | VNet peering, route tables, NSG/firewall rules |
-| Subnet → Subnet | Lateral movement | NSGs, security groups, micro-segmentation |
-| User → PaaS Service | Data plane access | Private endpoint, service firewall, RBAC, managed identity |
-| Management Plane | Admin access | Bastion, JIT access, PIM, audit logging |
+| 互联网 → 云 | 外部用户流量 | WAF、DDoS 防护、外部负载均衡器、条件访问 |
+| 云 → 本地 | 混合连接 | VPN 网关、ExpressRoute/Interconnect、防火墙规则 |
+| 中心 → 分支 | 跨 VNet 流量 | VNet 对等互连、路由表、NSG/防火墙规则 |
+| 子网 → 子网 | 横向移动 | NSG、安全组、微分段 |
+| 用户 → PaaS 服务 | 数据平面访问 | 私有端点、服务防火墙、RBAC、托管标识 |
+| 管理平面 | 管理员访问 | 堡垒机、JIT 访问、PIM、审计日志 |
 
-### Annotation at Trust Boundaries
-At each trust boundary crossing, annotate the **security control** that gates passage:
-- Firewall rule name or policy
-- NSG/security group reference
+### 信任边界处的注释
+在每个信任边界穿越点，注明把守通行的**安全控制**：
+- 防火墙规则名称或策略
+- NSG/安全组引用
 - "publicNetworkAccess: disabled"
-- Authentication mechanism (managed identity, API key, certificate)
-- Encryption in transit (TLS 1.2+, IPsec)
+- 认证机制（托管标识、API 密钥、证书）
+- 传输中加密（TLS 1.2+、IPsec）
 
-## Private Endpoint Visualization
+## 私有端点可视化
 
-Private endpoints are a critical pattern in modern cloud security — they bring PaaS services into the private network.
+私有端点是现代云安全中的关键模式——它们把 PaaS 服务带入私有网络。
 
-### Visual Rules
-- Show the private endpoint as a **card with a green accent** or place it inside a **green-tinted zone** to visually distinguish it from regular compute resources
-- Position the private endpoint **inside the subnet** where it is deployed
-- Draw an arrow from the private endpoint to the PaaS service it connects to, labeled "Private Link"
-- Annotate "publicNetworkAccess: disabled" on the PaaS service card
-- Show the **private DNS zone** that resolves the service's public FQDN to the private IP
+### 视觉规则
+- 把私有端点画成**带绿色强调的卡片**，或放在**绿色调的区域**内，以便在视觉上与普通计算资源区分
+- 把私有端点放在它所部署的**子网内部**
+- 从私有端点画一条箭头到它连接的 PaaS 服务，标注 "Private Link"
+- 在 PaaS 服务卡片上注明 "publicNetworkAccess: disabled"
+- 展示把服务的公共 FQDN 解析为私有 IP 的**私有 DNS 区域**
 
-### Pattern
+### 模式
 ```
 [Subnet: private-endpoints (10.0.4.0/24)]
    └─ Private Endpoint (storage-pe) ──Private Link──→ Storage Account
@@ -148,57 +148,57 @@ Private endpoints are a critical pattern in modern cloud security — they bring
    └─ Resolves: mystorageacct.blob.core.windows.net → 10.0.4.5
 ```
 
-## NAT Gateway Visualization
+## NAT 网关可视化
 
-NAT gateways provide **outbound internet access** for resources in private subnets without exposing inbound paths.
+NAT 网关为私有子网中的资源提供**出站互联网访问**，而不暴露入站路径。
 
-### Visual Rules
-- Place the NAT gateway **at the subnet boundary**, between the private subnet and the internet
-- Arrow direction: Private resource → NAT Gateway → Internet (outbound only)
-- Label the arrow: "Outbound HTTPS (egress)" or "Outbound to [specific service]"
-- Annotate that **no inbound path exists** through the NAT gateway — use a blocked-path marker on any attempted inbound arrow
-- Show the public IP or IP range associated with the NAT gateway if IP allowlisting is relevant
+### 视觉规则
+- 把 NAT 网关放在**子网边界上**，位于私有子网与互联网之间
+- 箭头方向：私有资源 → NAT 网关 → 互联网（仅出站）
+- 标注箭头："Outbound HTTPS (egress)" 或 "Outbound to [specific service]"
+- 注明通过 NAT 网关**不存在入站路径**——在任何试图入站的箭头上使用阻断路径标记
+- 如果涉及 IP 白名单，展示与 NAT 网关关联的公网 IP 或 IP 范围
 
-## VPN and Hybrid Connectivity
+## VPN 与混合连接
 
-### VPN Gateway Pattern
+### VPN 网关模式
 ```
 [On-Premises Network]
    └─ On-Prem Firewall ──IPsec VPN Tunnel──→ VPN Gateway ──→ [Cloud VNet]
 ```
 
-- Show the VPN tunnel as a **dashed blue line with lock icon** or label "IPsec/IKEv2"
-- Place VPN gateways in a dedicated **gateway subnet** (cloud-side requirement for Azure, GCP, AWS)
-- Annotate tunnel bandwidth, BGP peering, or route propagation if relevant
+- 把 VPN 隧道画成**带锁图标的蓝色虚线**，或标注 "IPsec/IKEv2"
+- 把 VPN 网关放在专用的**网关子网**中（Azure、GCP、AWS 云侧的要求）
+- 相关时注明隧道带宽、BGP 对等或路由传播
 
 ### ExpressRoute / Cloud Interconnect / Direct Connect
-- Show as a **thick solid line** (heavier than standard connectors) to indicate dedicated connectivity
-- Label with circuit type and bandwidth: "ExpressRoute 1Gbps" or "Dedicated Interconnect 10Gbps"
-- Differentiate from internet paths visually — dedicated connectivity is premium, should look premium
+- 画成**粗实线**（比标准连接线更粗），表示专用连接
+- 标注线路类型和带宽："ExpressRoute 1Gbps" 或 "Dedicated Interconnect 10Gbps"
+- 在视觉上与互联网路径区分——专用连接是高端服务，看上去也应当高端
 
-## Firewall and Security Group Annotation
+## 防火墙与安全组注释
 
-### Firewall Rules
-- Do NOT attempt to show every firewall rule on the diagram — it will be unreadable
-- Show **firewall appliances/services** as product cards at trust boundaries
-- Annotate the **policy intent**, not individual rules: "Allow HTTPS from VPN subnet only", "Deny all inbound from internet"
-- For detailed rule sets, reference a separate table: "See Firewall Rules Appendix"
+### 防火墙规则
+- 不要试图在图上展示每一条防火墙规则——那会无法阅读
+- 把**防火墙设备／服务**画成信任边界上的产品卡片
+- 注明**策略意图**，而不是单条规则："Allow HTTPS from VPN subnet only"、"Deny all inbound from internet"
+- 详细的规则集引用单独的表格："See Firewall Rules Appendix"
 
-### Security Groups / NSGs
-- Show as **annotations on subnet boundaries** or as a small shield icon at the subnet perimeter
-- Label with the policy intent: "NSG: Allow 443 from 10.0.1.0/24"
-- For complex NSG configurations, use a **tabular format** alongside the diagram:
+### 安全组 / NSG
+- 画成**子网边界上的注释**，或子网外围的小盾牌图标
+- 标注策略意图："NSG: Allow 443 from 10.0.1.0/24"
+- 对于复杂的 NSG 配置，在图旁使用**表格形式**：
 
-| NSG | Direction | Port | Source | Destination | Action |
+| NSG | 方向 | 端口 | 来源 | 目标 | 动作 |
 |-----|-----------|------|--------|-------------|--------|
 | app-nsg | Inbound | 443 | 10.0.1.0/24 | 10.0.2.0/24 | Allow |
 | app-nsg | Inbound | * | Internet | 10.0.2.0/24 | Deny |
 
-## Access Chain Visualization
+## 访问链可视化
 
-One of the most valuable things a network diagram can show is the **complete access chain** — the full path a request takes from an external user to a protected resource, passing through every security control.
+网络图最有价值的内容之一，就是**完整的访问链**——请求从外部用户到受保护资源、经过每一道安全控制的完整路径。
 
-### Pattern
+### 模式
 ```
 User → Conditional Access (MFA, device compliance)
      → VPN Gateway (IPsec tunnel)
@@ -209,36 +209,36 @@ User → Conditional Access (MFA, device compliance)
      → PaaS Resource (publicNetworkAccess: disabled)
 ```
 
-### Visual Rules
-- Lay out the access chain **left-to-right** as a linear progression
-- Number each step with blue circles (Google Cloud pattern)
-- At each security control, annotate what is checked/enforced
-- Use **green checkmarks** or **allowed** indicators at each control that passes
-- At the end (the protected resource), annotate "publicNetworkAccess: disabled" to show the resource is sealed
+### 视觉规则
+- 把访问链**从左到右**排成线性推进
+- 用蓝色圆圈给每一步编号（Google Cloud 模式）
+- 在每道安全控制处，注明检查／强制执行了什么
+- 在每道通过的控制处使用**绿色对勾**或**允许**指示
+- 在末端（受保护资源）注明 "publicNetworkAccess: disabled"，表明该资源是封闭的
 
-### Blocked/Denied Path Representation
-- Show **explicitly denied paths** alongside the allowed chain
-- Use **red dashed lines (#EA4335)** with an X marker or "DENIED" label
-- Common denied paths to show:
-  - Direct internet → PaaS resource (blocked by "publicNetworkAccess: disabled")
-  - Direct internet → private subnet (blocked by NSG/firewall)
-  - Unauthorized lateral movement (blocked by micro-segmentation)
-- Denied paths are as informative as allowed paths — they answer "What does NOT work?"
+### 阻断／拒绝路径的表示
+- 在允许的访问链旁展示**明确拒绝的路径**
+- 使用带 X 标记或 "DENIED" 标签的**红色虚线（#EA4335）**
+- 常见的应展示的拒绝路径：
+  - 互联网直连 → PaaS 资源（被 "publicNetworkAccess: disabled" 阻断）
+  - 互联网直连 → 私有子网（被 NSG/防火墙阻断）
+  - 未授权的横向移动（被微分段阻断）
+- 拒绝路径与允许路径同样有信息量——它们回答“什么是行不通的？”
 
-## DNS Zone and Resolution Flow
+## DNS 区域与解析流程
 
-### When to Show DNS
-- When **private DNS zones** are part of the architecture (Private Link/Endpoint scenarios)
-- When **split-horizon DNS** is used (different resolution for internal vs external clients)
-- When **DNS forwarding** or **conditional forwarding** affects connectivity
+### 何时展示 DNS
+- 当**私有 DNS 区域**是架构的一部分时（Private Link/Endpoint 场景）
+- 当使用**水平分割 DNS（split-horizon DNS）** 时（内部与外部客户端解析结果不同）
+- 当 **DNS 转发**或**条件转发**影响连接时
 
-### Visual Rules
-- Show DNS zones as **annotation boxes** or **product cards** with domain names
-- Draw resolution arrows as **dashed lines** (lighter than data flow arrows) labeled "resolves"
-- Show the resolution chain: Client → DNS Resolver → Private DNS Zone → Private IP
-- Annotate the FQDN and the private IP it resolves to
+### 视觉规则
+- 把 DNS 区域画成带域名的**注释框**或**产品卡片**
+- 解析箭头画成**虚线**（比数据流箭头更浅），标注 "resolves"
+- 展示解析链：客户端 → DNS 解析器 → 私有 DNS 区域 → 私有 IP
+- 注明 FQDN 及其解析到的私有 IP
 
-### Pattern
+### 模式
 ```
 Client queries: storageacct.blob.core.windows.net
    → Azure DNS (or custom resolver)
@@ -247,18 +247,18 @@ Client queries: storageacct.blob.core.windows.net
    → Traffic flows to private endpoint on private network
 ```
 
-## Hub-and-Spoke Topology
+## 中心辐射拓扑（Hub-and-Spoke）
 
-The most common enterprise cloud network pattern.
+最常见的企业云网络模式。
 
-### Visual Rules
-- **Hub VNet/VPC** in the center — colored with green (#E6F4EA) zone background to indicate shared services
-- **Spoke VNets/VPCs** arranged around the hub — colored with blue (#E8F0FE) zone backgrounds
-- **Peering connections** shown as lines between hub and each spoke, labeled "VNet Peering" or "VPC Peering"
-- Hub contains shared services: firewall, VPN gateway, bastion, DNS, monitoring
-- Each spoke contains workload-specific resources
+### 视觉规则
+- **中心 VNet/VPC** 放在中央——使用绿色（#E6F4EA）区域背景，表示共享服务
+- **分支 VNet/VPC** 环绕中心排列——使用蓝色（#E8F0FE）区域背景
+- **对等连接**画成中心与每个分支之间的连线，标注 "VNet Peering" 或 "VPC Peering"
+- 中心包含共享服务：防火墙、VPN 网关、堡垒机、DNS、监控
+- 每个分支包含特定工作负载的资源
 
-### Layout Pattern
+### 布局模式
 ```
                     [On-Premises]
                          |
@@ -274,200 +274,200 @@ The most common enterprise cloud network pattern.
                     (workload C)
 ```
 
-- Alternatively, lay out left-to-right: On-Prem → Hub → Spokes (for swim-lane alignment)
-- Show that spoke-to-spoke traffic **transits through the hub firewall** — do not imply direct spoke-to-spoke connectivity unless it exists
+- 也可以从左到右布局：本地 → 中心 → 分支（与泳道对齐）
+- 展示分支到分支的流量**经由中心防火墙中转**——除非确实存在，否则不要暗示分支之间直接连通
 
-### Hub Contents
-Always show in the hub:
-- Firewall or NVA (network virtual appliance)
-- VPN/ExpressRoute gateway
-- Bastion host (if used)
-- Private DNS zones (if centralized)
-- Route tables / UDRs that force traffic through the firewall
+### 中心的内容
+始终在中心展示：
+- 防火墙或 NVA（网络虚拟设备）
+- VPN/ExpressRoute 网关
+- 堡垒主机（如使用）
+- 私有 DNS 区域（如集中管理）
+- 强制流量经过防火墙的路由表／UDR
 
-## Cloud-Specific Patterns
+## 各云平台特定模式
 
 ### GCP VPC
-- **Shared VPC** model: Host project owns the VPC, service projects deploy resources into it
-- Show the host project as the containing zone, service projects as nested zones within shared subnets
-- **Firewall rules** are VPC-level (not subnet-level) — show at the VPC boundary
-- **Cloud NAT** per-region — place at the regional boundary
-- **Private Google Access** and **Private Service Connect** for Google API access
-- Subnets are **regional** (not zonal) — label with region name
+- **Shared VPC** 模型：宿主项目拥有 VPC，服务项目把资源部署到其中
+- 把宿主项目画成外层包含区域，服务项目画成共享子网内的嵌套区域
+- **防火墙规则**是 VPC 级的（不是子网级）——在 VPC 边界上展示
+- **Cloud NAT** 按区域部署——放在区域边界上
+- 用 **Private Google Access** 和 **Private Service Connect** 访问 Google API
+- 子网是**区域级**的（不是可用区级）——标注区域名称
 
 ### Azure VNet
-- **Hub-and-spoke** with Azure Firewall in the hub is the canonical pattern
-- **NSGs** are subnet-level — show at subnet boundaries
-- **Private Endpoints** and **Private DNS Zones** for PaaS connectivity
-- **UDRs (User Defined Routes)** force traffic through the firewall — annotate on route arrows
-- **Service Endpoints** vs **Private Endpoints** — prefer Private Endpoints (stronger isolation)
-- Subnets within a VNet are within a **single region** — label with region
+- 中心部署 Azure Firewall 的**中心辐射**是标准模式
+- **NSG** 是子网级的——在子网边界上展示
+- 用**私有端点**和**私有 DNS 区域**连接 PaaS
+- **UDR（User Defined Routes，用户定义路由）** 强制流量经过防火墙——在路由箭头上注明
+- **服务端点（Service Endpoints）** 与**私有端点（Private Endpoints）**——优先使用私有端点（隔离更强）
+- VNet 中的子网位于**单个区域**内——标注区域
 
 ### AWS VPC
-- **Transit Gateway** replaces simple peering for hub-and-spoke at scale — show as a central routing element
-- **Security Groups** are instance-level (stateful); **NACLs** are subnet-level (stateless) — show both if both are relevant
-- **VPC Endpoints** (Interface and Gateway types) for AWS service access
-- **PrivateLink** for cross-account or cross-VPC service exposure
-- Subnets are **availability-zone-scoped** — label with AZ
+- 规模较大时，**Transit Gateway** 取代简单对等互连来实现中心辐射——画成中央路由元素
+- **Security Groups** 是实例级的（有状态）；**NACLs** 是子网级的（无状态）——两者都相关时都要展示
+- 用 **VPC Endpoints**（Interface 和 Gateway 类型）访问 AWS 服务
+- 用 **PrivateLink** 跨账户或跨 VPC 暴露服务
+- 子网的作用域是**可用区**——标注 AZ
 
-## Subnet and CIDR Notation Conventions
+## 子网与 CIDR 标注惯例
 
-### Always Include
-- Subnet name and purpose (e.g., "app-subnet", "data-subnet", "gateway-subnet")
-- CIDR block (e.g., "10.0.1.0/24")
-- Number of available IPs if relevant for capacity planning
+### 始终包含
+- 子网名称和用途（如 "app-subnet"、"data-subnet"、"gateway-subnet"）
+- CIDR 块（如 "10.0.1.0/24"）
+- 与容量规划相关时，标注可用 IP 数量
 
-### Naming Pattern in Labels
+### 标签中的命名模式
 ```
 app-subnet
 10.0.1.0/24
 (251 usable IPs)
 ```
 
-### CIDR Layout Convention
-- Show the **VPC/VNet CIDR** on the outermost zone label (e.g., "10.0.0.0/16")
-- Show **subnet CIDRs** on each nested subnet zone (e.g., "10.0.1.0/24")
-- Make it visually obvious that subnet CIDRs are subsets of the VPC CIDR
-- If non-overlapping ranges matter for peering, annotate this explicitly
+### CIDR 布局惯例
+- 在最外层区域标签上展示 **VPC/VNet CIDR**（如 "10.0.0.0/16"）
+- 在每个嵌套的子网区域上展示**子网 CIDR**（如 "10.0.1.0/24"）
+- 让人一眼看出子网 CIDR 是 VPC CIDR 的子集
+- 如果地址范围不重叠对对等互连很重要，明确注明
 
-### Address Space Table
-For complex deployments, include an address space table alongside the diagram:
+### 地址空间表
+对于复杂的部署，在图旁附上地址空间表：
 
-| VNet/VPC | CIDR | Subnet | CIDR | Purpose |
+| VNet/VPC | CIDR | 子网 | CIDR | 用途 |
 |----------|------|--------|------|---------|
-| hub-vnet | 10.0.0.0/16 | GatewaySubnet | 10.0.0.0/27 | VPN/ER Gateway |
-| hub-vnet | 10.0.0.0/16 | AzureFirewallSubnet | 10.0.1.0/26 | Firewall |
-| spoke-prod | 10.1.0.0/16 | app-subnet | 10.1.1.0/24 | Application tier |
-| spoke-prod | 10.1.0.0/16 | data-subnet | 10.1.2.0/24 | Data tier |
+| hub-vnet | 10.0.0.0/16 | GatewaySubnet | 10.0.0.0/27 | VPN/ER 网关 |
+| hub-vnet | 10.0.0.0/16 | AzureFirewallSubnet | 10.0.1.0/26 | 防火墙 |
+| spoke-prod | 10.1.0.0/16 | app-subnet | 10.1.1.0/24 | 应用层 |
+| spoke-prod | 10.1.0.0/16 | data-subnet | 10.1.2.0/24 | 数据层 |
 
-## Layout Rules
+## 布局规则
 
-### Primary Flow Direction
-- **Left-to-right**: External access → Network boundary → Internal resources
-- Or **top-to-bottom**: Internet at top → Edge → Private → Data stores at bottom
-- Choose one and be consistent within the diagram
+### 主流向
+- **从左到右**：外部访问 → 网络边界 → 内部资源
+- 或**从上到下**：互联网在顶部 → 边缘 → 私有 → 数据存储在底部
+- 选定一种，并在图内保持一致
 
-### Spatial Arrangement
-- **Leftmost / Top**: External users, internet, on-premises networks (untrusted)
-- **Center-left**: Edge security — VPN gateway, firewall, WAF, external load balancer
-- **Center**: Application subnets, compute resources (private network)
-- **Center-right**: Data subnets, private endpoints, PaaS services
-- **Rightmost / Bottom**: Management plane — bastion, key vault, monitoring
-- **Below or separate band**: DNS zones, route tables (supporting infrastructure)
+### 空间安排
+- **最左／顶部**：外部用户、互联网、本地网络（不受信任）
+- **中左**：边缘安全——VPN 网关、防火墙、WAF、外部负载均衡器
+- **中央**：应用子网、计算资源（私有网络）
+- **中右**：数据子网、私有端点、PaaS 服务
+- **最右／底部**：管理平面——堡垒机、密钥保管库、监控
+- **下方或单独的带**：DNS 区域、路由表（辅助基础设施）
 
-### Arrow Routing
-- **Orthogonal only** — horizontal and vertical segments, 90-degree turns
-- **No crossings** — if arrows cross, the layout needs rearranging. This is critical in network diagrams where crossing arrows falsely imply interconnection.
-- **Traffic direction matters** — ingress flows left-to-right, egress flows right-to-left (or use dashed lines for egress)
-- **Blocked paths** use red dashed lines — visually distinct from allowed traffic
+### 箭头走线
+- **只用正交线**——水平和垂直线段，90 度转弯
+- **不交叉**——如果箭头交叉，就需要重新安排布局。这在网络图中至关重要，因为交叉的箭头会错误地暗示互连。
+- **流量方向很重要**——入站从左到右，出站从右到左（或用虚线表示出站）
+- **被阻断的路径**使用红色虚线——在视觉上与允许的流量区分
 
-### Whitespace
-- Generous spacing (minimum 40px between elements)
-- Network diagrams are dense by nature — err on the side of more whitespace, not less
-- Use zone backgrounds to group elements rather than cramming cards close together
-- Leave clear corridors for arrow routing between zones
+### 留白
+- 间距宽裕（元素之间至少 40px）
+- 网络图天然密集——宁可多留白，不可少留白
+- 用区域背景给元素分组，而不是把卡片挤在一起
+- 在区域之间留出清晰的箭头走线通道
 
-## Common Anti-Patterns
+## 常见反模式
 
-| Anti-Pattern | Why It's Bad | Fix |
+| 反模式 | 为什么不好 | 修正 |
 |---|---|---|
-| **Showing every firewall rule on the diagram** | Unreadable — 50+ rules don't fit visually | Show policy intent; reference a rules table |
-| **No trust boundaries** | Reader can't distinguish public from private | Add dashed borders at every trust level change |
-| **All resources in one flat zone** | Implies everything is at the same trust level | Nest resources in subnets within VPCs/VNets |
-| **Missing CIDR notation** | Network engineers can't validate address space | Add CIDR to every VPC/VNet and subnet |
-| **Bidirectional arrows** | Obscures initiator and flow direction | Unidirectional arrows — one for request, optionally one for response |
-| **Only showing allowed paths** | Doesn't prove security — "What can't happen?" is as important | Add red blocked-path markers for explicitly denied traffic |
-| **VPN/firewall shown as decorative icon** | No context on what it controls | Show as product card with policy annotation |
-| **Mixing logical and physical topology** | Confuses software components with network elements | Separate network diagram from C2 container diagram |
-| **Subnets without purpose labels** | "Subnet A" tells the reader nothing | Label by function: "app-subnet", "data-subnet", "gateway-subnet" |
-| **DNS omitted when private endpoints are shown** | Reader can't understand how name resolution works | Add private DNS zone and resolution annotation |
-| **Public IPs on resources without explanation** | Implies exposure — triggers security review flags | Annotate why a public IP exists, or show that it's behind a WAF/LB |
-| **No legend** | Readers guess at what colors, dashes, and icons mean | Always include a legend |
-| **Hub-and-spoke with no route annotations** | Reader assumes direct spoke-to-spoke connectivity | Show UDRs and annotate "traffic via hub firewall" |
-| **>30 elements on one diagram** | Cognitive overload | Split into sub-diagrams by concern |
-| **Colors as only differentiator** | Fails in B&W print, inaccessible to colorblind reviewers | Use shape, label, position, and line style as redundant signals |
+| **在图上展示每一条防火墙规则** | 无法阅读——50 多条规则在视觉上放不下 | 展示策略意图；引用规则表 |
+| **没有信任边界** | 读者无法区分公共与私有 | 在每个信任级别变化处添加虚线边框 |
+| **所有资源在一个扁平区域里** | 暗示一切都处于同一信任级别 | 把资源嵌套在 VPC/VNet 内的子网中 |
+| **缺少 CIDR 标注** | 网络工程师无法验证地址空间 | 给每个 VPC/VNet 和子网加上 CIDR |
+| **双向箭头** | 掩盖了发起方和流向 | 用单向箭头——一条表示请求，可选一条表示响应 |
+| **只展示允许的路径** | 不能证明安全性——“什么不可能发生？”同样重要 | 为明确拒绝的流量添加红色阻断路径标记 |
+| **把 VPN/防火墙画成装饰性图标** | 没有说明它控制什么 | 画成带策略注释的产品卡片 |
+| **混合逻辑拓扑与物理拓扑** | 混淆软件组件与网络元素 | 把网络图与 C2 容器图分开 |
+| **子网没有用途标签** | "Subnet A" 没有告诉读者任何信息 | 按功能标注："app-subnet"、"data-subnet"、"gateway-subnet" |
+| **展示了私有端点却省略 DNS** | 读者无法理解名称解析如何工作 | 添加私有 DNS 区域和解析注释 |
+| **资源带公网 IP 却没有解释** | 暗示暴露——会触发安全评审警示 | 注明公网 IP 为何存在，或表明它位于 WAF/LB 之后 |
+| **没有图例** | 读者只能猜测颜色、虚线和图标的含义 | 始终包含图例 |
+| **中心辐射图没有路由注释** | 读者会以为分支之间直接连通 | 展示 UDR 并注明 "traffic via hub firewall" |
+| **一张图上超过 30 个元素** | 认知过载 | 按关注点拆成子图 |
+| **颜色是唯一的区分手段** | 黑白打印时失效，色盲评审者无法辨认 | 用形状、标签、位置和线型作为冗余信号 |
 
-## Common Scenarios
+## 常见场景
 
-### Scenario 1: Private PaaS Access
-Show how an application in a private subnet accesses a PaaS service (database, storage, key vault) through private endpoints with no public internet exposure.
+### 场景 1：私有 PaaS 访问
+展示私有子网中的应用如何通过私有端点访问 PaaS 服务（数据库、存储、密钥保管库），且不暴露于公共互联网。
 
-**Key elements**: Application subnet → Private endpoint subnet → Private endpoint → PaaS service (publicNetworkAccess: disabled) + Private DNS zone for resolution.
+**关键元素**：应用子网 → 私有端点子网 → 私有端点 → PaaS 服务（publicNetworkAccess: disabled）+ 用于解析的私有 DNS 区域。
 
-### Scenario 2: User Access Chain
-Show the complete path from an external user to an internal application, traversing every security control.
+### 场景 2：用户访问链
+展示从外部用户到内部应用、经过每一道安全控制的完整路径。
 
-**Key elements**: User → Conditional Access (MFA, device compliance) → VPN Gateway → Hub Firewall → VNet Peering → Spoke NSG → Application (private subnet). Show the denied path: User → Internet → Application (DENIED — publicNetworkAccess: disabled).
+**关键元素**：用户 → 条件访问（MFA、设备合规）→ VPN 网关 → 中心防火墙 → VNet 对等互连 → 分支 NSG → 应用（私有子网）。展示拒绝路径：用户 → 互联网 → 应用（DENIED — publicNetworkAccess: disabled）。
 
-### Scenario 3: Hub-and-Spoke Topology
-Show a multi-spoke enterprise network with centralized security services.
+### 场景 3：中心辐射拓扑
+展示带集中式安全服务的多分支企业网络。
 
-**Key elements**: Hub VNet (firewall, VPN gateway, bastion, DNS) + 2-3 spoke VNets (workload subnets) + peering connections + on-premises connectivity. Show that spoke-to-spoke traffic transits hub firewall.
+**关键元素**：中心 VNet（防火墙、VPN 网关、堡垒机、DNS）+ 2-3 个分支 VNet（工作负载子网）+ 对等连接 + 本地连接。展示分支到分支的流量经由中心防火墙中转。
 
-### Scenario 4: Outbound Egress Control
-Show how internal resources reach the internet or external APIs through controlled egress.
+### 场景 4：出站控制
+展示内部资源如何通过受控出站访问互联网或外部 API。
 
-**Key elements**: Private subnet → NAT Gateway (or firewall with egress rules) → Internet / External API. Annotate egress IP range for allowlisting. Show denied path: Private subnet → Direct internet (DENIED — no default internet route).
+**关键元素**：私有子网 → NAT 网关（或带出站规则的防火墙）→ 互联网／外部 API。注明用于白名单的出站 IP 范围。展示拒绝路径：私有子网 → 直连互联网（DENIED — 没有默认互联网路由）。
 
-### Scenario 5: Multi-Cloud or Hybrid Connectivity
-Show connectivity between cloud environments or between cloud and on-premises.
+### 场景 5：多云或混合连接
+展示云环境之间，或云与本地之间的连接。
 
-**Key elements**: Cloud VPC/VNet → VPN Gateway / Interconnect → On-Premises network. Show firewall rules at each boundary. Annotate tunnel encryption and bandwidth.
+**关键元素**：云 VPC/VNet → VPN 网关／Interconnect → 本地网络。在每个边界展示防火墙规则。注明隧道加密和带宽。
 
-### Scenario 6: DNS Resolution with Private Endpoints
-Show how DNS queries for PaaS services resolve to private IPs instead of public IPs.
+### 场景 6：使用私有端点时的 DNS 解析
+展示针对 PaaS 服务的 DNS 查询如何解析到私有 IP 而不是公网 IP。
 
-**Key elements**: Client → DNS Resolver → Private DNS Zone → Private IP. Show the split-horizon: external clients resolve to public IP, internal clients resolve to private endpoint IP.
+**关键元素**：客户端 → DNS 解析器 → 私有 DNS 区域 → 私有 IP。展示水平分割：外部客户端解析到公网 IP，内部客户端解析到私有端点 IP。
 
-## Required Metadata
+## 必需的元数据
 
-Every network & security diagram must include:
+每张网络与安全图都必须包含：
 
-1. **Title**: `PROJECT — Network & Security` or `PROJECT — Network: [Specific Focus]`
-2. **Legend**: Explain zone colors (trust levels), line styles (allowed vs blocked, VPN vs peering), icons, and any annotations
-3. **Environment label**: Which environment this represents (production, staging, development)
-4. **Region/location**: Cloud region(s) depicted
+1. **标题**：`PROJECT — Network & Security` 或 `PROJECT — Network: [Specific Focus]`
+2. **图例**：解释区域颜色（信任级别）、线型（允许与阻断、VPN 与对等互连）、图标和所有注释
+3. **环境标签**：该图代表哪个环境（production、staging、development）
+4. **区域／位置**：图中所示的云区域
 
-## Checklist
+## 检查清单
 
-Before finalizing a network & security diagram, verify:
+定稿网络与安全图之前，核实：
 
-- [ ] **Single environment or topology** — diagram shows one coherent network view, not everything
-- [ ] **Trust boundaries marked** — dashed borders at every trust level change with labels
-- [ ] **Every zone labeled** — VPC/VNet name, subnet name, purpose, CIDR notation
-- [ ] **Access chain visible** — reader can trace the full path from external user to internal resource
-- [ ] **Blocked paths shown** — at least one denied/blocked path to prove security posture
-- [ ] **Private endpoints labeled** — service name, "Private Link" annotation, "publicNetworkAccess: disabled" on target
-- [ ] **DNS resolution shown** — if private endpoints exist, show how FQDNs resolve to private IPs
-- [ ] **Firewall/NSG policy annotated** — intent-level labels, not exhaustive rule lists
-- [ ] **No arrow crossings** — rearrange layout if arrows cross
-- [ ] **Orthogonal connectors only** — straight lines, 90-degree turns, no diagonals or curves
-- [ ] **Total elements within limits** — 15-20 recommended, 30 hard ceiling
-- [ ] **Consistent flow direction** — left-to-right or top-to-bottom, not mixed
-- [ ] **Colors are not the only differentiator** — shape, label, position provide redundant signals
-- [ ] **Legend included** — zone colors, line styles, blocked-path notation explained
-- [ ] **Title follows format**: `PROJECT — Network & Security` or `PROJECT — Network: [Focus]`
-- [ ] **Environment and region labeled** — reader knows which deployment this represents
+- [ ] **单一环境或拓扑**——图展示一个连贯的网络视图，而不是所有内容
+- [ ] **信任边界已标出**——每个信任级别变化处都有带标签的虚线边框
+- [ ] **每个区域都有标签**——VPC/VNet 名称、子网名称、用途、CIDR
+- [ ] **访问链可见**——读者能追踪从外部用户到内部资源的完整路径
+- [ ] **展示了阻断路径**——至少有一条拒绝／阻断路径来证明安全态势
+- [ ] **私有端点有标签**——服务名称、"Private Link" 注释、目标上的 "publicNetworkAccess: disabled"
+- [ ] **展示了 DNS 解析**——如果存在私有端点，展示 FQDN 如何解析到私有 IP
+- [ ] **防火墙/NSG 策略已注明**——意图级标签，而不是详尽的规则清单
+- [ ] **箭头无交叉**——如果箭头交叉，重新安排布局
+- [ ] **只用正交连接线**——直线、90 度转弯，没有斜线或曲线
+- [ ] **元素总数在限制内**——建议 15-20 个，硬上限 30 个
+- [ ] **流向一致**——从左到右或从上到下，不混用
+- [ ] **颜色不是唯一的区分手段**——形状、标签、位置提供冗余信号
+- [ ] **包含图例**——解释区域颜色、线型、阻断路径记号
+- [ ] **标题符合格式**：`PROJECT — Network & Security` 或 `PROJECT — Network: [Focus]`
+- [ ] **环境和区域已标注**——读者知道这代表哪个部署
 
-## What Separates Mediocre from Excellent
+## 平庸与优秀的区别
 
-### Mediocre Network Diagram
-- Flat layout — all resources at the same visual level with no nesting
-- No trust boundaries — reader can't tell public from private
-- Missing CIDR notation — network engineers can't validate the design
-- Arrows labeled "Connects to" with no protocol or control annotation
-- Only shows allowed paths — doesn't prove what's blocked
-- DNS omitted — reader can't understand private endpoint name resolution
-- No legend — colors and line styles unexplained
-- Looks like a C2 container diagram with extra lines
+### 平庸的网络图
+- 布局扁平——所有资源处于同一视觉层级，没有嵌套
+- 没有信任边界——读者分不清公共与私有
+- 缺少 CIDR 标注——网络工程师无法验证设计
+- 箭头标着 "Connects to"，没有协议或控制注释
+- 只展示允许的路径——没有证明什么被阻断
+- 省略 DNS——读者无法理解私有端点的名称解析
+- 没有图例——颜色和线型没有解释
+- 看起来像多了几条线的 C2 容器图
 
-### Excellent Network Diagram
-- **Nested zones** communicate the containment hierarchy: VPC → Subnet → Resources
-- **Every trust boundary visible and labeled** — reader immediately sees where security posture changes
-- **CIDR notation on every subnet** — validates address space at a glance
-- **Complete access chain** — traceable from external user through every control to the protected resource
-- **Blocked paths explicitly shown** — proves security posture, not just connectivity
-- **Private endpoints + DNS zones** — the full private connectivity story
-- **Policy annotations** at security controls — what is enforced, not just what exists
-- **Clean legend and title** — no guessing about notation
-- **Showable to a security auditor** — they can validate the posture without a verbal walkthrough
+### 优秀的网络图
+- **嵌套区域**传达包含层级：VPC → 子网 → 资源
+- **每条信任边界都可见且有标签**——读者立刻看到安全态势在哪里变化
+- **每个子网都标注 CIDR**——一眼即可验证地址空间
+- **完整的访问链**——从外部用户经过每道控制到受保护资源，全程可追踪
+- **明确展示阻断路径**——证明的是安全态势，而不只是连通性
+- **私有端点 + DNS 区域**——完整的私有连接故事
+- 安全控制处的**策略注释**——说明强制执行了什么，而不只是存在什么
+- **清晰的图例和标题**——无需猜测记号
+- **可以拿给安全审计员看**——他们无需口头讲解就能验证安全态势

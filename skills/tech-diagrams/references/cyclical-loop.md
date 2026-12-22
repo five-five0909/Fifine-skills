@@ -1,30 +1,30 @@
-# Cyclical / Measurement Loop Diagram Reference
+# 循环／度量闭环图（Cyclical / Measurement Loop）参考
 
-> Deep reference for Cyclical and Measurement Loop diagrams (DevOps infinity loops, FinOps cycles, flywheel diagrams, PDCA). Supplements `diagram-types.md` with guidance from operational process models, FinOps/tokconomics patterns, and circular diagram design theory.
+> 循环图与度量闭环图（DevOps 无限循环、FinOps 周期、飞轮图、PDCA）的深度参考。在 `diagram-types.md` 的基础上，补充来自运营流程模型、FinOps/tokconomics 模式和环形图设计理论的指导。
 >
-> **Sources**: DevOps infinity loop conventions, FinOps Foundation lifecycle, Amazon flywheel model, Deming PDCA/OODA cycles, MLOps lifecycle, Balanced Scorecard strategy maps, circular diagram best practices.
+> **来源**：DevOps 无限循环惯例、FinOps Foundation 生命周期、Amazon 飞轮模型、Deming PDCA/OODA 循环、MLOps 生命周期、平衡计分卡战略地图、环形图最佳实践。
 
-## What is a Cyclical/Loop Diagram?
+## 什么是循环图？
 
-A cyclical diagram shows **a repeating process that feeds back into itself** — each stage's output drives the next, creating continuous improvement or operational rhythm. It answers: "How does this process sustain and improve itself?"
+循环图展示**一个不断反馈回自身的重复过程**——每个阶段的输出驱动下一个阶段，形成持续改进或运营节奏。它回答的问题是：“这个过程如何自我维持、自我改进？”
 
-- **Scope**: One complete operational cycle with its feedback mechanism
-- **Primary shape**: Circle, infinity loop (figure-eight), or ring of connected nodes
-- **Audience**: Operations teams, leadership, anyone who needs to understand a continuous process
-- **Key insight**: The circle communicates that the process never stops — there is no "done"
+- **范围**：一个完整的运营周期及其反馈机制
+- **主要形状**：圆形、无限循环（8 字形），或由相连节点组成的环
+- **受众**：运营团队、管理层，以及任何需要理解持续性过程的人
+- **关键洞察**：圆形传达的是过程永不停止——没有“完成”一说
 
-## When to Use
+## 何时使用
 
-- **Operational lifecycles**: DevOps, MLOps, FinOps, tokconomics
-- **Continuous improvement**: PDCA, Kaplan-Norton strategy cycles
-- **Flywheel models**: Self-reinforcing growth or efficiency loops
-- **Cost/performance optimization**: Measure → analyze → optimize → measure
-- **Feedback systems**: Any process where outputs become inputs
+- **运营生命周期**：DevOps、MLOps、FinOps、tokconomics
+- **持续改进**：PDCA、Kaplan-Norton 战略循环
+- **飞轮模型**：自我强化的增长或效率循环
+- **成本／性能优化**：度量 → 分析 → 优化 → 度量
+- **反馈系统**：任何输出会变成输入的过程
 
-## Layout Patterns
+## 布局模式
 
-### Pattern 1: Circular Ring
-Nodes arranged in a circle with curved arrows between them. Simplest and most universal.
+### 模式 1：圆环
+节点排成一圈，之间用弧形箭头连接。最简单，也最通用。
 
 ```
         ┌──────┐
@@ -38,121 +38,121 @@ Nodes arranged in a circle with curved arrows between them. Simplest and most un
         └──────┘
 ```
 
-### Pattern 2: Infinity Loop (Figure-Eight)
-Two linked loops (e.g., DEV/OPS, BUILD/RUN) joined at a crossover point. Shows two interdependent cycles.
+### 模式 2：无限循环（8 字形）
+两个相连的环（如 DEV/OPS、BUILD/RUN）在交叉点汇合，展示两个相互依赖的循环。
 
-### Pattern 3: Spiral
-A circular path that doesn't close — each revolution advances upward or outward, showing cumulative improvement over time (Deming's "PDCA rolling uphill").
+### 模式 3：螺旋
+不闭合的环形路径——每转一圈就向上或向外推进一步，展示随时间累积的改进（即 Deming 的“PDCA 滚上坡”）。
 
-## Core Elements
+## 核心元素
 
-| Element | Visual Treatment | Description |
+| 元素 | 视觉处理 | 说明 |
 |---------|-----------------|-------------|
-| **Stage node** | Rounded rectangle or segment on the circle | One step in the cycle (e.g., "Inform", "Optimize", "Operate") |
-| **Directional arrow** | Curved arrow following the arc | Shows flow direction (always clockwise) |
-| **Center element** | Circle/icon at the center of the ring | The core purpose, primary artifact, or key metric |
-| **Annotation callout** | External text box connected by leader line | Metrics, KPIs, or detail for a specific stage |
-| **Feedback arrow** | Arrow cutting across the circle (dashed) | Shortcut or exception feedback (trigger-based restart) |
-| **External input/output** | Arrow entering/exiting the circle | Data or events that enter or leave the cycle |
+| **阶段节点** | 圆角矩形或圆环上的一段 | 循环中的一个步骤（如 "Inform"、"Optimize"、"Operate"） |
+| **方向箭头** | 沿弧线走的弧形箭头 | 表示流向（始终为顺时针） |
+| **中心元素** | 圆环中心的圆形／图标 | 核心目的、主要产物或关键指标 |
+| **注释标注框** | 用引线连接的外部文本框 | 某个阶段的指标、KPI 或细节 |
+| **反馈箭头** | 横穿圆环的箭头（虚线） | 捷径或异常反馈（由触发条件引发的重启） |
+| **外部输入／输出** | 进入／离开圆环的箭头 | 进入或离开循环的数据或事件 |
 
-## Composition Rules
+## 构图规则
 
-### Node Count
-| Count | Character | Best For |
+### 节点数量
+| 数量 | 特点 | 最适合 |
 |-------|-----------|----------|
-| 3 | Strategic, high-level | Executive summaries, flywheel models |
-| 4 | Sweet spot for clarity | PDCA, FinOps Inform/Optimize/Operate + Govern |
-| 5–6 | Balanced detail | DevOps lifecycle, MLOps stages |
-| 7–8 | Maximum before splitting | Full DevOps (Plan/Code/Build/Test/Release/Deploy/Operate/Monitor) |
-| 9+ | Avoid | Split into sub-cycles or use a different diagram type |
+| 3 | 战略性、高层次 | 高管摘要、飞轮模型 |
+| 4 | 清晰度的最佳点 | PDCA、FinOps Inform/Optimize/Operate + Govern |
+| 5–6 | 细节均衡 | DevOps 生命周期、MLOps 阶段 |
+| 7–8 | 拆分前的上限 | 完整 DevOps（Plan/Code/Build/Test/Release/Deploy/Operate/Monitor） |
+| 9+ | 避免 | 拆成子循环，或改用其他图类型 |
 
-### Clockwise Convention
-- **Always flow clockwise** — this matches reading convention and feels natural
-- **Start at 12 o'clock** or slightly right of top (1 o'clock position)
-- Number stages sequentially if temporal ordering matters
+### 顺时针惯例
+- **始终按顺时针流动**——符合阅读习惯，感觉自然
+- **从 12 点钟方向开始**，或略偏右上（1 点钟位置）
+- 如果时间顺序重要，按顺序给各阶段编号
 
-### Center Element
-The center of the ring should contain one of:
-- **Core purpose**: The "why" of the cycle (e.g., "Growth", "Cost Efficiency")
-- **Primary artifact**: What the cycle produces/refines (e.g., "Model Registry", "Agent Performance")
-- **Key metric**: The top-level KPI that the cycle drives (e.g., "Cost per Token")
-- **Process name**: The cycle's title if not already in the diagram title
+### 中心元素
+圆环中心应放入以下之一：
+- **核心目的**：循环的“为什么”（如 "Growth"、"Cost Efficiency"）
+- **主要产物**：循环产出／打磨的东西（如 "Model Registry"、"Agent Performance"）
+- **关键指标**：循环所驱动的顶层 KPI（如 "Cost per Token"）
+- **过程名称**：循环的标题（如果图标题中还没有）
 
-### Dual-Label Pattern (for Measurement Loops)
-Each node carries two pieces of information:
-1. **What it IS** — the activity or stage name (inside the node)
-2. **How it is MEASURED** — the KPI or metric (as an annotation below or beside the node)
+### 双标签模式（用于度量闭环）
+每个节点承载两条信息：
+1. **它是什么**——活动或阶段名称（写在节点内）
+2. **如何度量**——KPI 或指标（作为注释写在节点下方或旁边）
 
-Example: Node says "Optimize" → Annotation says "$/1K tokens, latency P95, cache hit rate"
+示例：节点写 "Optimize" → 注释写 "$/1K tokens, latency P95, cache hit rate"
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 建议值 | 硬上限 |
 |--------|-------------|--------------|
-| Stage nodes | 4–6 | 8 |
-| Annotation callouts | 3–4 | 6 |
-| External inputs/outputs | 1–2 | 4 |
-| Feedback arrows (cross-circle) | 0–1 | 2 |
-| Items within any annotation | 3–4 | 5 |
+| 阶段节点 | 4–6 | 8 |
+| 注释标注框 | 3–4 | 6 |
+| 外部输入／输出 | 1–2 | 4 |
+| 反馈箭头（横穿圆环） | 0–1 | 2 |
+| 单个注释内的条目 | 3–4 | 5 |
 
-## Layout Rules
+## 布局规则
 
-### Spacing
-- **Equal angular intervals** between nodes (e.g., 4 nodes = 90° apart, 6 nodes = 60° apart)
-- Nodes should be evenly sized
-- Maintain consistent gap between nodes and the connecting arrows
+### 间距
+- 节点之间**角度间隔相等**（例如 4 个节点相隔 90°，6 个节点相隔 60°）
+- 节点大小应一致
+- 节点与连接箭头之间保持一致的间隙
 
-### Arrows
-- **Curved arrows** that follow the circle's arc — never straight lines cutting across
-- Arrow heads at the receiving end of each connection
-- Arrow labels (if any) placed on the outside of the curve, not inside
-- For feedback arrows that cross the circle, use **dashed style** to distinguish from the main flow
+### 箭头
+- 使用沿圆弧走的**弧形箭头**——绝不用直线横穿
+- 箭头头部放在每条连接的接收端
+- 箭头标签（如有）放在弧线外侧，不放内侧
+- 横穿圆环的反馈箭头使用**虚线样式**，以区别于主流程
 
-### Annotations and Callouts
-- Place callout boxes **outside the circle**, connected by thin leader lines
-- Standard position: below-right of the associated node
-- Keep callout text brief (2–4 bullet points maximum)
-- Use consistent callout box style throughout
+### 注释与标注框
+- 标注框放在**圆环外侧**，用细引线连接
+- 标准位置：对应节点的右下方
+- 标注框文字保持简短（最多 2–4 个要点）
+- 全图使用一致的标注框样式
 
-### Color Conventions
-Choose one approach:
-- **Sequential gradient**: Colors progress around the circle (e.g., light blue → blue → dark blue → indigo)
-- **Domain-based**: Each node colored by its functional area (e.g., blue for technical stages, green for business stages)
-- **Emphasis**: One node in accent color to highlight the current focus or most critical stage; others in neutral tones
+### 配色惯例
+选择一种方式：
+- **顺序渐变**：颜色沿圆环递进（如浅蓝 → 蓝 → 深蓝 → 靛蓝）
+- **按领域**：每个节点按其职能领域着色（如技术阶段用蓝色，业务阶段用绿色）
+- **强调**：一个节点用强调色，突出当前焦点或最关键的阶段；其他节点用中性色调
 
-### Showing Leakage or Failure
-- **Tangential outbound arrows** from a node: Shows where the cycle can break (data drops off, cost spike, failure)
-- Use **warm colors** (amber, red) for leakage arrows
-- **Dashed lines** for potential/conditional leakage vs. solid for actual flow
+### 展示泄漏或失败
+- 从节点引出**切线方向的外向箭头**：展示循环可能在哪里断裂（数据流失、成本飙升、失败）
+- 泄漏箭头使用**暖色**（琥珀色、红色）
+- **虚线**表示潜在／有条件的泄漏，实线表示实际流动
 
-## Title Format
+## 标题格式
 
-`PROJECT — [Cycle Name] Loop` or `PROJECT — [Process Name] Lifecycle`
+`PROJECT — [Cycle Name] Loop` 或 `PROJECT — [Process Name] Lifecycle`
 
-## Specific Pattern: Tokconomics Measurement Loop
+## 特定模式：Tokconomics 度量闭环
 
-For ADF tokconomics (the primary ADF use case):
-- **Recommended nodes**: 4–5 (Measure → Analyze → Optimize → Operate → Measure)
-- **Center element**: "Token Cost Efficiency" or "$/1K tokens"
-- **Annotations**: Map each stage to concrete metrics:
-  - Measure: Token consumption, latency percentiles, cache hit/miss
-  - Analyze: Cost attribution by agent/tool/model, waste identification
-  - Optimize: Prompt compression, caching strategies, model routing
-  - Operate: Budget alerts, auto-scaling thresholds, guardrails
-- **External inputs**: Usage data from inference project, cost data from billing
-- **External outputs**: Optimization recommendations, budget alerts, executive dashboards
+用于 ADF tokconomics（ADF 的主要用例）：
+- **建议节点**：4–5 个（Measure → Analyze → Optimize → Operate → Measure）
+- **中心元素**："Token Cost Efficiency" 或 "$/1K tokens"
+- **注释**：把每个阶段映射到具体指标：
+  - Measure：token 消耗量、延迟百分位、缓存命中／未命中
+  - Analyze：按 agent/工具/模型归因成本，识别浪费
+  - Optimize：prompt 压缩、缓存策略、模型路由
+  - Operate：预算告警、自动扩缩容阈值、护栏
+- **外部输入**：来自推理项目的使用数据、来自计费的成本数据
+- **外部输出**：优化建议、预算告警、高管仪表盘
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正 |
 |-------------|-----|
-| Straight arrows between circle nodes | Use curved arrows that follow the arc |
-| Uneven node spacing | Place nodes at equal angular intervals |
-| No center element | Always include a center focal point |
-| Too many feedback arrows | Limit cross-circle arrows to 1–2 maximum |
-| Clockwise/counter-clockwise inconsistency | Always use clockwise flow |
-| Starting at arbitrary position | Start at 12 o'clock (or 1 o'clock) |
-| Annotations cluttering the interior | Place all annotations outside the circle |
-| Equal visual weight on all nodes | Emphasize the current focus or entry point |
-| No metric annotations on a "measurement" loop | Every node should show what is measured at that stage |
-| Overly complex single cycle | Split into primary cycle + sub-cycles rather than cramming 9+ stages |
+| 圆环节点之间用直线箭头 | 使用沿弧线走的弧形箭头 |
+| 节点间距不均 | 按相等角度间隔放置节点 |
+| 没有中心元素 | 始终包含一个中心焦点 |
+| 反馈箭头过多 | 横穿圆环的箭头最多 1–2 条 |
+| 顺时针／逆时针不一致 | 始终使用顺时针流向 |
+| 从任意位置开始 | 从 12 点钟（或 1 点钟）方向开始 |
+| 注释挤满圆环内部 | 所有注释放在圆环外侧 |
+| 所有节点视觉权重相同 | 突出当前焦点或入口点 |
+| “度量”闭环上没有指标注释 | 每个节点都应展示该阶段度量什么 |
+| 单个循环过于复杂 | 拆成主循环 + 子循环，而不是硬塞 9 个以上阶段 |

@@ -1,32 +1,32 @@
-# Threat Model / Attack Surface Diagram Reference
+# 威胁模型 / 攻击面图参考
 
-> Deep reference for Threat Model diagrams showing attack vectors, threat categories, and mitigations. Supplements `diagram-types.md` with guidance from OWASP, STRIDE, MAESTRO, attack trees, bow-tie diagrams, and AI/LLM-specific threat frameworks.
+> 威胁模型（Threat Model）图的深度参考，这类图展示攻击向量、威胁类别和缓解措施。本文补充 `diagram-types.md`，内容取自 OWASP、STRIDE、MAESTRO、攻击树、领结图以及 AI/LLM 专用威胁框架。
 >
-> **Sources**: OWASP Threat Modeling Cheat Sheet, OWASP Top 10 for Agentic Applications (2026), CSA MAESTRO framework, Microsoft STRIDE, Bruce Schneier attack trees, NIST CSF 2.0 wheel, bow-tie risk diagrams, MITRE ATT&CK/ATLAS.
+> **来源**：OWASP Threat Modeling Cheat Sheet、OWASP Top 10 for Agentic Applications (2026)、CSA MAESTRO 框架、Microsoft STRIDE、Bruce Schneier 攻击树、NIST CSF 2.0 轮盘图、领结风险图、MITRE ATT&CK/ATLAS。
 
-## What is a Threat Model Diagram?
+## 什么是威胁模型图？
 
-A threat model diagram shows **what can go wrong with a system and how it's protected** — mapping attack surfaces, threat categories, and mitigations onto the system architecture. It answers: "Where are we vulnerable, what are the threats, and what controls are in place?"
+威胁模型图展示**系统可能出什么问题，以及如何受到保护**：把攻击面、威胁类别和缓解措施映射到系统架构上。它回答的问题是：“我们的薄弱点在哪里，有哪些威胁，已有哪些控制措施？”
 
-- **Scope**: One system's threat landscape, optionally mapped to a specific framework (STRIDE, OWASP, MAESTRO)
-- **Primary technique**: Architecture overlay with threat annotations, or standalone radial/attack tree
-- **Audience**: Security teams, compliance reviewers, architects assessing risk
-- **Key insight**: The diagram must show threats AND mitigations — threats without mitigations is just a scary list
+- **范围**：一个系统的威胁态势，可选择映射到特定框架（STRIDE、OWASP、MAESTRO）
+- **主要手法**：带威胁注释的架构叠加层，或独立的放射图/攻击树
+- **受众**：安全团队、合规评审者、评估风险的架构师
+- **关键点**：图中必须同时展示威胁和缓解措施；只有威胁而没有缓解措施，只是一份吓人的清单
 
-## When to Use
+## 何时使用
 
-- **Security architecture review**: Showing where controls exist and where gaps remain
-- **Framework compliance**: Mapping system to OWASP Top 10, STRIDE, MAESTRO
-- **Agent security**: Showing attack surfaces specific to agentic AI systems
-- **Risk communication**: Helping non-security stakeholders understand the threat landscape
-- **Audit preparation**: Documenting what's protected and how
+- **安全架构评审**：展示哪里有控制措施、哪里仍有缺口
+- **框架合规**：把系统映射到 OWASP Top 10、STRIDE、MAESTRO
+- **agent 安全**：展示 agentic AI 系统特有的攻击面
+- **风险沟通**：帮助非安全背景的利益相关者理解威胁态势
+- **审计准备**：记录保护了什么、如何保护
 
-## Layout Patterns
+## 布局模式
 
-Choose the layout pattern that matches your communication goal:
+选择与传达目标相符的布局模式：
 
-### Pattern 1: Radial/Star — Multi-Threat Overview
-Best for showing many threat categories around a central system.
+### 模式 1：放射/星形 — 多威胁总览
+最适合展示围绕中心系统的多个威胁类别。
 
 ```
                 [Prompt Injection]
@@ -36,172 +36,172 @@ Best for showing many threat categories around a central system.
                [Memory Poisoning]
 ```
 
-- Center: The system/agent being assessed
-- Spokes: Threat categories radiating outward
-- Barriers on spokes: Mitigations between center and threats
-- Color by risk level (red unmitigated → green mitigated)
+- 中心：被评估的系统/agent
+- 辐条：向外辐射的威胁类别
+- 辐条上的屏障：位于中心与威胁之间的缓解措施
+- 按风险等级着色（红色表示未缓解 → 绿色表示已缓解）
 
-### Pattern 2: DFD + Trust Boundaries — Architecture Overlay
-Best for showing where threats exist on the actual system architecture (STRIDE-native).
+### 模式 2：DFD + 信任边界 — 架构叠加
+最适合展示威胁在实际系统架构中的位置（STRIDE 原生方式）。
 
-- Base layer: Data flow diagram with processes, stores, entities, flows
-- Overlay: Trust boundaries as dashed boxes
-- Annotations: Threat IDs at each boundary crossing
-- Companion table: Detailed threat descriptions and mitigations
+- 底层：包含处理、存储、实体、数据流的数据流图
+- 叠加层：以虚线框表示的信任边界
+- 注释：每个边界穿越处的威胁 ID
+- 配套表格：详细的威胁描述和缓解措施
 
-### Pattern 3: Attack Tree — Single Threat Deep Dive
-Best for decomposing one attack goal into all possible paths.
+### 模式 3：攻击树 — 单一威胁深入分析
+最适合把一个攻击目标分解为所有可能的路径。
 
-- Root (top): Attacker's goal
-- Branches: Sub-goals (OR = alternative paths, AND = required combination)
-- Leaves: Concrete attack actions
-- Defense nodes: Green counterparts to red attack nodes
+- 根（顶部）：攻击者的目标
+- 分支：子目标（OR = 备选路径，AND = 必须组合）
+- 叶子：具体的攻击动作
+- 防御节点：与红色攻击节点对应的绿色节点
 
-### Pattern 4: Bow-Tie — Cause → Event → Consequence
-Best for showing preventive and mitigative controls around a single threat event.
+### 模式 4：领结图 — 原因 → 事件 → 后果
+最适合围绕单一威胁事件展示预防性和缓解性控制措施。
 
 ```
 CAUSES → [PREVENTIVE BARRIERS] → TOP EVENT → [MITIGATIVE BARRIERS] → CONSEQUENCES
 ```
 
-### Pattern 5: Layered Stack — Framework Mapping
-Best for MAESTRO-style 7-layer threat mapping.
+### 模式 5：分层堆叠 — 框架映射
+最适合 MAESTRO 式的 7 层威胁映射。
 
-- Horizontal layers (Foundation Models → Data Ops → Agent Framework → Deployment → Security → Ecosystem → Observability)
-- Threats mapped per layer
-- Cross-cutting Security bar spanning all layers
+- 水平层（Foundation Models → Data Ops → Agent Framework → Deployment → Security → Ecosystem → Observability）
+- 每层映射对应的威胁
+- 横切的 Security 条跨越所有层
 
-## Core Elements (Radial Layout)
+## 核心元素（放射布局）
 
-| Element | Visual Treatment | Description |
+| 元素 | 视觉处理 | 说明 |
 |---------|-----------------|-------------|
-| **Central system** | Large circle/rectangle at center | The system/agent under assessment |
-| **Threat category** | Red/orange node at spoke end | Named threat (e.g., "ASI01: Goal Hijacking") |
-| **Attack vector** | Smaller nodes along spoke | Specific attack methods within a category |
-| **Mitigation/barrier** | Green shield icon on spoke | Security control between system and threat |
-| **Risk indicator** | Color coding | Red = unmitigated, yellow = partial, green = controlled |
-| **Framework tag** | Small badge/label | OWASP ID, STRIDE category, MAESTRO layer |
+| **中心系统** | 中央的大圆/矩形 | 被评估的系统/agent |
+| **威胁类别** | 辐条末端的红色/橙色节点 | 具名威胁（例如 "ASI01: Goal Hijacking"） |
+| **攻击向量** | 沿辐条分布的较小节点 | 某一类别内的具体攻击方法 |
+| **缓解措施/屏障** | 辐条上的绿色盾牌图标 | 系统与威胁之间的安全控制 |
+| **风险指示** | 颜色编码 | 红色 = 未缓解，黄色 = 部分缓解，绿色 = 已受控 |
+| **框架标签** | 小徽章/标签 | OWASP ID、STRIDE 类别、MAESTRO 层 |
 
 ## OWASP Top 10 for Agentic Applications (2026)
 
-The primary framework for AI agent threat modeling:
+AI agent 威胁建模的主要框架：
 
-| ID | Risk | Key Attack Surface |
+| ID | 风险 | 关键攻击面 |
 |----|------|-------------------|
-| ASI01 | Agent Goal Hijacking | Poisoned inputs (emails, PDFs, RAG documents) |
-| ASI02 | Tool Misuse & Exploitation | Ambiguous tool invocations, argument manipulation |
-| ASI03 | Identity & Privilege Abuse | Overprivileged service accounts, confused deputy |
-| ASI04 | Agentic Supply Chain | Compromised tool registries, unsigned MCP servers |
-| ASI05 | Unexpected Code Execution | Code injection via LLM output, unsafe eval |
-| ASI06 | Memory & Context Poisoning | Embedding injection, memory manipulation |
-| ASI07 | Insecure Inter-Agent Comms | Message injection, agent impersonation |
-| ASI08 | Cascading Failures | Fault propagation, circular reasoning loops |
-| ASI09 | Human-Agent Trust Exploitation | Social engineering via agent output |
-| ASI10 | Rogue Agents | Dormant malicious logic, slow exfiltration |
+| ASI01 | Agent Goal Hijacking（agent 目标劫持） | 被投毒的输入（电子邮件、PDF、RAG 文档） |
+| ASI02 | Tool Misuse & Exploitation（工具误用与利用） | 含糊的工具调用、参数操纵 |
+| ASI03 | Identity & Privilege Abuse（身份与权限滥用） | 权限过高的服务账号、混淆代理（confused deputy） |
+| ASI04 | Agentic Supply Chain（agent 供应链） | 被攻陷的工具注册表、未签名的 MCP 服务器 |
+| ASI05 | Unexpected Code Execution（意外代码执行） | 通过 LLM 输出注入代码、不安全的 eval |
+| ASI06 | Memory & Context Poisoning（记忆与上下文投毒） | 嵌入注入、记忆操纵 |
+| ASI07 | Insecure Inter-Agent Comms（不安全的 agent 间通信） | 消息注入、agent 冒充 |
+| ASI08 | Cascading Failures（级联故障） | 故障传播、循环推理 |
+| ASI09 | Human-Agent Trust Exploitation（利用人对 agent 的信任） | 通过 agent 输出进行社会工程攻击 |
+| ASI10 | Rogue Agents（失控 agent） | 潜伏的恶意逻辑、缓慢外泄 |
 
-Maps naturally to a **10-spoke radial diagram** with the agent runtime at center and threats radiating along capability axes (tools, memory, comms, code, identity).
+它自然对应一张**有 10 根辐条的放射图**：agent 运行时位于中心，威胁沿能力轴（工具、记忆、通信、代码、身份）向外辐射。
 
-## STRIDE Mapping for DFD Overlays
+## DFD 叠加的 STRIDE 映射
 
-| DFD Element | Applicable STRIDE Categories |
+| DFD 元素 | 适用的 STRIDE 类别 |
 |-------------|------------------------------|
-| **Process** | All 6 (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) |
-| **Data Store** | Tampering, Information Disclosure, Denial of Service |
-| **Data Flow** | Tampering, Information Disclosure, Denial of Service |
-| **External Entity** | Spoofing, Repudiation |
+| **处理（Process）** | 全部 6 类（Spoofing 欺骗、Tampering 篡改、Repudiation 抵赖、Information Disclosure 信息泄露、Denial of Service 拒绝服务、Elevation of Privilege 权限提升） |
+| **数据存储（Data Store）** | Tampering、Information Disclosure、Denial of Service |
+| **数据流（Data Flow）** | Tampering、Information Disclosure、Denial of Service |
+| **外部实体（External Entity）** | Spoofing、Repudiation |
 
-**STRIDE limitation for AI**: Assumes predictable control flows. Misses agent manipulation, autonomous scope creep, model poisoning, reward hacking. Combine with OWASP Agentic for full coverage.
+**STRIDE 用于 AI 的局限**：它假设控制流可预测，会漏掉 agent 操纵、自主范围蔓延、模型投毒、奖励黑客行为。与 OWASP Agentic 结合使用才能完整覆盖。
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 推荐值 | 硬上限 |
 |--------|-------------|--------------|
-| Threat categories (spokes) | 6–8 | 10–12 |
-| Attack vectors per category | 2–3 | 4 |
-| Mitigations shown per spoke | 1–2 | 3 |
-| Total elements in diagram | 20–30 | 50 |
-| DFD elements (for overlay) | 10–15 | 20 |
-| Attack tree depth | 3–4 levels | 5 levels |
-| Attack tree leaves | 15–25 | 50 |
+| 威胁类别（辐条） | 6–8 | 10–12 |
+| 每个类别的攻击向量 | 2–3 | 4 |
+| 每根辐条展示的缓解措施 | 1–2 | 3 |
+| 图中元素总数 | 20–30 | 50 |
+| DFD 元素（用于叠加） | 10–15 | 20 |
+| 攻击树深度 | 3–4 层 | 5 层 |
+| 攻击树叶子 | 15–25 | 50 |
 
-### When Density Is Too High
-- Group related threats (e.g., ASI01+ASI06 are both injection-type)
-- Use a **primary diagram** (overview) + **detail diagrams** (per threat category)
-- Move detailed mitigations to a companion table
+### 密度过高时
+- 把相关威胁分组（例如 ASI01+ASI06 都属于注入类）
+- 使用**主图**（总览）+ **详图**（每个威胁类别一张）
+- 把详细的缓解措施移到配套表格
 
-## Layout Rules
+## 布局规则
 
-### Radial Layout
-- Agent/system at exact center
-- Spokes evenly distributed (10 categories = 36° apart)
-- Attack vectors along spokes, increasing severity outward
-- Mitigations as barriers **between** center and threat
-- Framework IDs (ASI01, etc.) as badges on threat nodes
+### 放射布局
+- agent/系统位于正中心
+- 辐条均匀分布（10 个类别 = 间隔 36°）
+- 攻击向量沿辐条排列，越往外严重程度越高
+- 缓解措施作为屏障，放在中心与威胁**之间**
+- 框架 ID（ASI01 等）作为威胁节点上的徽章
 
-### DFD Overlay Layout
-- Standard DFD layout (left-to-right data flow)
-- Trust boundaries as **dashed boxes** partitioning security zones
-- Threat annotations at boundary crossings — numbered, with detail in companion table
-- Don't annotate more than 10–15 threats on one DFD
+### DFD 叠加布局
+- 标准 DFD 布局（数据从左向右流动）
+- 用**虚线框**表示信任边界，划分安全区域
+- 在边界穿越处标注威胁：使用编号，细节写在配套表格中
+- 一张 DFD 上标注的威胁不要超过 10–15 个
 
-### Attack Tree Layout
-- Root at top center (attacker's goal)
-- Top-to-bottom branching
-- OR nodes: separate branches
-- AND nodes: arc connecting sibling branches
-- Defense nodes (green) paired with attack nodes (red)
-- Leaf nodes at bottom
+### 攻击树布局
+- 根位于顶部中央（攻击者的目标）
+- 自上而下分支
+- OR 节点：各自独立的分支
+- AND 节点：用弧线连接同级分支
+- 防御节点（绿色）与攻击节点（红色）配对
+- 叶节点位于底部
 
-## Color Conventions
+## 颜色约定
 
-| Element | Color |
+| 元素 | 颜色 |
 |---------|-------|
-| Threats / attack surfaces | Red (#EA4335) or orange-red (#FF6F61) |
-| Mitigations in place | Green (#34A853) |
-| Partial mitigations | Yellow/amber (#F29900) |
-| Unmitigated risks | Red (#EA4335) with no shield |
-| Assets being protected | Blue (#4285F4) or green (#34A853) |
-| Information/identification paths | Blue dotted lines |
-| Threat connections | Red solid lines |
-| Mitigation application paths | Green dashed lines |
-| Trust boundaries | Grey dashed borders |
-| Residual risk indicators | Orange with exclamation icon |
+| 威胁 / 攻击面 | 红色（#EA4335）或橙红色（#FF6F61） |
+| 已落实的缓解措施 | 绿色（#34A853） |
+| 部分缓解措施 | 黄色/琥珀色（#F29900） |
+| 未缓解的风险 | 红色（#EA4335），不带盾牌 |
+| 受保护的资产 | 蓝色（#4285F4）或绿色（#34A853） |
+| 信息/识别路径 | 蓝色点线 |
+| 威胁连接 | 红色实线 |
+| 缓解措施的应用路径 | 绿色虚线 |
+| 信任边界 | 灰色虚线边框 |
+| 残余风险指示 | 橙色，带感叹号图标 |
 
-### Risk Level Visual Treatment
-- **Controlled**: Green shield icon, solid green border
-- **Partial**: Yellow shield icon, dashed yellow border, "!" annotation
-- **Unmitigated**: Red "X" or empty shield outline, red border
-- **Unknown**: Grey "?" marker — not yet assessed
+### 风险等级的视觉处理
+- **已受控**：绿色盾牌图标，绿色实线边框
+- **部分缓解**：黄色盾牌图标，黄色虚线边框，"!" 注释
+- **未缓解**：红色 "X" 或空心盾牌轮廓，红色边框
+- **未知**：灰色 "?" 标记，表示尚未评估
 
-## Companion Materials
+## 配套材料
 
-A threat model diagram should be paired with:
-- **Threat-mitigation table**: Detailed mapping of each threat to its controls, evidence, and residual risk
-- **Framework crosswalk**: Map threats to multiple frameworks (OWASP, STRIDE, MAESTRO, MITRE ATLAS)
-- **Prioritized action list**: Ranked by risk level — what to fix first
+威胁模型图应搭配以下材料：
+- **威胁-缓解措施表**：详细列出每个威胁对应的控制措施、证据和残余风险
+- **框架对照表**：把威胁映射到多个框架（OWASP、STRIDE、MAESTRO、MITRE ATLAS）
+- **按优先级排列的行动清单**：按风险等级排序，说明先修什么
 
-## Title Format
+## 标题格式
 
 `PROJECT — Threat Model: [Framework] [optional: Focus Area]`
 
-Examples:
+示例：
 - `ADF — Threat Model: OWASP Agentic Top 10`
 - `Sharp — Threat Model: Agent Attack Surface`
 - `ADF — Attack Tree: Prompt Injection via RAG Poisoning`
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正方法 |
 |-------------|-----|
-| Threats without mitigations | Always show what controls exist (or explicitly mark "unmitigated") |
-| All threats shown with equal visual weight | Color-code by risk level — prioritize what matters |
-| DFD without trust boundaries | Trust boundaries are what make a DFD a threat model — always include them |
-| Box-checking STRIDE | Don't mechanically list all 6 categories for every element — consider actual adversary capabilities |
-| Static diagram filed away | Include a version date and review cadence |
-| Only showing defenses | Include at least one attack path to show what the defenses protect against |
-| Too much detail in one diagram | Use overview + detail diagrams, or diagram + companion table |
-| Missing framework tags | Label threats with their framework IDs (ASI01, STRIDE category, etc.) |
-| Generic architecture instead of threat model | Name specific threats, not just "security" — be precise about what can go wrong |
-| Mixing attacker and defender perspectives | Choose one primary perspective per diagram (or use attack-defense trees with clear color coding) |
-| No legend | Include a legend for colors, shapes, line styles, and risk indicators |
-| Functional DFD passed off as threat model | Ensure DFDs include security context: encryption status, access controls, validation points |
+| 只有威胁，没有缓解措施 | 始终展示已有的控制措施（或明确标为 "unmitigated"） |
+| 所有威胁的视觉权重相同 | 按风险等级进行颜色编码，突出重要的部分 |
+| DFD 没有信任边界 | 正是信任边界让 DFD 成为威胁模型，始终要包含 |
+| 机械地勾选 STRIDE | 不要对每个元素照单列出全部 6 类；考虑攻击者的实际能力 |
+| 静态图画完就束之高阁 | 写明版本日期和评审周期 |
+| 只展示防御 | 至少包含一条攻击路径，说明防御措施防的是什么 |
+| 一张图中细节过多 | 使用总览图 + 详图，或图 + 配套表格 |
+| 缺少框架标签 | 用框架 ID 标注威胁（ASI01、STRIDE 类别等） |
+| 画成通用架构而非威胁模型 | 写出具体的威胁，不要只写 "security"；准确说明可能出什么问题 |
+| 混用攻击者和防御者视角 | 每张图选择一个主要视角（或使用颜色编码清晰的攻防树） |
+| 没有图例 | 加入说明颜色、形状、线条样式和风险指示的图例 |
+| 把功能性 DFD 冒充威胁模型 | 确保 DFD 包含安全上下文：加密状态、访问控制、校验点 |

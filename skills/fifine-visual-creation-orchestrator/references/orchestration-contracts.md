@@ -1,156 +1,156 @@
-# AI Paper Figure Orchestration Contracts
+# AI 论文配图编排契约
 
-Load this reference when selecting figure types, planning multi-panel figures, choosing a backend, or checking Nature/NMI submission quality.
+选择图类型、规划多 panel 图、选择后端或检查 Nature/NMI 投稿质量时，加载本参考。
 
-## Scientific-question contract
+## 科学问题契约
 
-Before rendering, establish:
+渲染之前先确立：
 
-- target venue and manuscript role,
-- scientific question and one-sentence figure claim,
-- available evidence and source data,
-- unit of analysis, groups, pairing, seeds/folds, and uncertainty,
-- whether the deliverable is empirical, conceptual, interactive, or mixed.
+- 投稿目标和图在稿件中的用途，
+- 科学问题和一句话的图论断，
+- 可用的证据和源数据，
+- 分析单位、分组、配对、随机种子/折和不确定性，
+- 交付物属于实证、概念、交互式还是混合类型。
 
-If data are supplied without a question, ask what the reader should learn. Export-only and explicit cosmetic-edit requests may bypass this gate.
+如果给了数据但没有问题，先问清读者应从图中得到什么。只要求导出以及明确的外观编辑请求，可以跳过这道门槛。
 
-## Candidate ranking
+## 候选排序
 
-Rank compatible registry entries in this order:
+按以下顺序给兼容的注册表条目排序：
 
-1. direct answer to the scientific question,
-2. compatibility with available data and experimental design,
-3. strength and honesty of evidence,
-4. reviewer interpretability,
-5. complementarity within the panel narrative,
-6. Nature/NMI venue and style fit,
-7. implementation cost.
+1. 是否直接回答科学问题，
+2. 与可用数据和实验设计的兼容性，
+3. 证据的强度与诚实程度，
+4. 审稿人是否易于解读，
+5. 在 panel 叙事中的互补性，
+6. 与 Nature/NMI 投稿目标和风格的契合度，
+7. 实现成本。
 
-Reject a requested chart when its assumptions are unsupported. Explain the incompatibility and offer the nearest valid alternatives.
+如果用户要求的图表所依赖的假设得不到支持，则拒绝使用。说明不兼容之处，并给出最接近的有效替代方案。
 
-## Backend policy
+## 后端策略
 
-Prefer R when R and Python are equally faithful:
+当 R 和 Python 同样忠实时，优先使用 R：
 
-- `ggplot2` / `ggdist`: comparisons, distributions, uncertainty, calibration, regression, robustness, scaling;
-- `ComplexHeatmap`: annotated heatmaps and large matrices;
-- `patchwork` / `cowplot`: precise Nature/NMI multi-panel composition.
+- `ggplot2` / `ggdist`：对比、分布、不确定性、校准、回归、鲁棒性、扩展性；
+- `ComplexHeatmap`：带注释的热图和大型矩阵；
+- `patchwork` / `cowplot`：精确的 Nature/NMI 多 panel 构图。
 
-Use Python for concrete reasons:
+有具体理由时使用 Python：
 
-- PyTorch/TensorFlow tensors or a Python-only analysis pipeline,
-- pixel-level CV composition, Grad-CAM, feature maps, masks, diffusion trajectories,
-- custom matplotlib geometry or a downstream matplotlib contract.
+- PyTorch/TensorFlow 张量，或仅有 Python 的分析流水线，
+- 像素级 CV 构图、Grad-CAM、特征图、掩码、扩散轨迹，
+- 自定义 matplotlib 几何图形，或下游的 matplotlib 契约。
 
-Use Graphviz/TikZ/SVG for exact architecture, computation, RAG/Agent, tool trace, and deployment diagrams. Use `generative-ui` for interactive browser output.
+精确的架构图、计算图、RAG/Agent 图、工具轨迹图和部署图使用 Graphviz/TikZ/SVG。浏览器中的交互式输出使用 `generative-ui`。
 
-Do not mix R and Python within one static figure without a real modality or asset reason. Record why Python was selected over an equally viable R path.
+如果没有真正的模态或素材理由，不要在同一张静态图中混用 R 和 Python。如果 R 路径同样可行却选了 Python，要记录理由。
 
-## Downstream ownership
+## 下游主责归属
 
-- `nature-figure`: strict single-backend Nature workflow and figure contract.
-- `academic-figure-skill`: multi-panel planning, production assets, statistics, composition, and formal QA.
-- `scientific-figure-making`: known matplotlib publication plot and house style.
-- `stem-illustration`: scientific mechanism, graphical abstract, and STEM schematic semantics.
-- `tech-diagrams`: software, cloud, systems, RAG/Agent, and deployment semantics.
-- `generative-ui`: interactive HTML/SVG/Chart.js/UI.
-- `baoyu-image-gen`: provider execution fallback, not the semantic owner of empirical evidence.
+- `nature-figure`：严格单一后端的 Nature 工作流与图契约。
+- `academic-figure-skill`：多 panel 规划、生产素材、统计、构图和正式 QA。
+- `scientific-figure-making`：已知类型的 matplotlib 发表级绘图与统一风格。
+- `stem-illustration`：科学机制、图形摘要和 STEM 示意图的语义。
+- `tech-diagrams`：软件、云、系统、RAG/Agent 和部署的语义。
+- `generative-ui`：交互式 HTML/SVG/Chart.js/UI。
+- `baoyu-image-gen`：服务商执行层面的回退，不是实证证据的语义主责。
 
-One composition owner controls the final figure. Specialist producers are allowed only for genuinely different panel modalities.
+最终的图由一个构图主责 skill 掌控。只有 panel 的模态确实不同时，才允许使用专项制作者。
 
-## Generative engine policy
+## 生成式引擎策略
 
-Use a runtime-exposed `magpie-image` tool as the preferred engine only for genuinely generative pixels: conceptual illustrations, graphical abstracts, covers, artistic assets, and non-evidentiary schematic elements.
+只有确实需要生成式像素时，才把运行时暴露的 `magpie-image` 工具作为首选引擎：概念插画、图形摘要、封面、艺术素材和非证据性的示意元素。
 
-- Use the exact runtime-exposed tool name and schema.
-- Never guess its command, arguments, model, endpoint, or MCP configuration.
-- If it is not exposed, use the semantic owner's supported renderer, then `baoyu-image-gen` where appropriate.
-- Never generate benchmark plots, confusion matrices, heatmaps, microscopy evidence, blots, gels, or statistical results with a generative model.
+- 使用运行时实际暴露的工具名称和 schema。
+- 绝不猜测其命令、参数、模型、端点或 MCP 配置。
+- 如果没有暴露，使用语义主责 skill 支持的渲染器，然后在适当时使用 `baoyu-image-gen`。
+- 绝不用生成式模型生成基准图、混淆矩阵、热图、显微镜证据、印迹图、凝胶图或统计结果。
 
-## Nature/NMI style profiles
+## Nature/NMI 风格配置
 
 ### NMI_PASTEL
 
-Default for ML/AI quantitative papers and method-family comparisons. Reuse `nature-figure/references/api.md` `PALETTE_NMI_PASTEL`: low-saturation blue-violet, grey-blue, and soft pink families. Related model sizes share a hue family; green/red are reserved for directional deltas.
+ML/AI 定量论文和方法族对比的默认配置。复用 `nature-figure/references/api.md` 中的 `PALETTE_NMI_PASTEL`：低饱和度的蓝紫、灰蓝和柔粉色系。相关的不同规模模型共用一个色相族；绿色/红色只用于表示有方向的变化量。
 
 ### NATURE_CLASSIC
 
-Neutral-dominant Nature-family editorial styling: one signal family, one restrained accent, white background, deep-grey text, small lowercase panel labels, and asymmetric hero/supporting composition when evidence weights differ.
+以中性色为主的 Nature 系列编辑风格：一个信号色族、一种克制的强调色、白色背景、深灰文字、小号的小写 panel 标签；证据权重不同时，采用不对称的主视觉/支撑构图。
 
 ### CNS_RESTRAINED
 
-Reuse `academic-figure-skill/references/color-palettes.md`: semantic blue, red, green, orange, purple, and grey; 2–4 main colors plus one accent; print-safe and colorblind-redundant.
+复用 `academic-figure-skill/references/color-palettes.md`：语义化的蓝、红、绿、橙、紫、灰；2–4 种主色加一种强调色；印刷安全，并为色盲读者提供冗余编码。
 
 ### NATURE_IMAGING
 
-Only for real imaging plates. Use black within image regions, grayscale context, cyan/magenta/white channels, consistent crops, overlays, and scale bars. Never fabricate microscopy.
+仅用于真实的成像图版。图像区域内使用黑色，背景信息用灰度，通道用青/品红/白，裁剪、叠加和比例尺保持一致。绝不编造显微镜图像。
 
 ### NATURE_MATERIAL / NATURE_CLINICAL / NATURE_GENOMICS
 
-Reuse the matching profiles from `nature-figure/references/api.md` for materials, longitudinal clinical panels, and genomics/omics displays.
+复用 `nature-figure/references/api.md` 中对应的配置，分别用于材料、纵向临床 panel 和基因组学/组学展示。
 
 ### NATURE_SYSTEMS
 
-Use restrained flat fills, minimal icons, explicit trust/module boundaries, precise labels, and semantic colors shared with quantitative panels. Avoid cloud-marketing gradients, glow, heavy shadows, and decorative 3D.
+使用克制的平涂填充、极简图标、明确的信任/模块边界、精确的标签，以及与定量 panel 共用的语义色。避免云服务营销式渐变、发光、厚重阴影和装饰性 3D。
 
-## Global visual rules
+## 全局视觉规则
 
-- Use 2–4 main colors plus one small-area accent.
-- A semantic color keeps the same meaning across all panels.
-- Red is reserved for the strongest result, risk, or directional callout.
-- Red/green cannot be the only critical encoding; add shape, line style, direct labels, facets, or ordering.
-- Reject final use of ggplot hue defaults, matplotlib `tab10`/`tab20`, Excel defaults, `jet`, and rainbow palettes.
-- Except for real imaging profiles, default to white background, deep-grey text, generous whitespace, and no decorative glow, thick shadow, or unnecessary gradient.
-- Generative prompts must contain palette hex values, background, accent proportion, typography intent, and forbidden effects; “Nature style” alone is insufficient.
+- 使用 2–4 种主色，加一种小面积强调色。
+- 同一种语义色在所有 panel 中含义相同。
+- 红色只用于最强结果、风险或有方向的标注。
+- 红/绿不能是唯一的关键编码；要加上形状、线型、直接标签、分面或排序。
+- 最终成品不得使用 ggplot 默认色相、matplotlib `tab10`/`tab20`、Excel 默认配色、`jet` 和彩虹配色。
+- 除真实成像配置外，默认使用白色背景、深灰文字和充足留白，不使用装饰性发光、厚阴影或不必要的渐变。
+- 生成式 prompt 必须包含配色的 hex 值、背景、强调色占比、字体排印意图和禁用效果；只写“Nature style”是不够的。
 
-## Multi-panel contract
+## 多 panel 契约
 
-Plan:
+规划：
 
-- `figure_claim`, `figure_archetype`, `hero_panel`, `narrative_order`,
-- `shared_semantics`, `style_profile`, `composition_owner`,
-- `specialist_producers`, `final_backend`, `export_contract`.
+- `figure_claim`、`figure_archetype`、`hero_panel`、`narrative_order`，
+- `shared_semantics`、`style_profile`、`composition_owner`，
+- `specialist_producers`、`final_backend`、`export_contract`。
 
-Each panel records:
+每个 panel 记录：
 
-- label and registry ID,
-- unique sub-question and evidence role,
-- source data and selection reason,
-- rejected alternatives,
-- hero/supporting/control importance,
-- semantic owner, engine, and integrity checks.
+- 标签和注册表 ID，
+- 独有的子问题和证据角色，
+- 源数据和选择理由，
+- 被否决的替代方案，
+- 重要性（主视觉/支撑/对照），
+- 语义主责 skill、引擎和完整性检查。
 
-A common AI-paper narrative is method/setup → main result → mechanism/training/representation → ablation → robustness/OOD/uncertainty → efficiency/scaling/deployment. Use it only when it supports the actual claim. Prefer a hero panel with subordinate evidence for Nature-family main figures; use equal grids only for equal-weight evidence.
+常见的 AI 论文叙事是：方法/设置 → 主要结果 → 机制/训练/表征 → 消融 → 鲁棒性/OOD/不确定性 → 效率/扩展性/部署。只有它支持实际论断时才使用。Nature 系列期刊的正文图优先采用一个主视觉 panel 加从属证据；只有证据权重相等时才使用等分网格。
 
-Remove a panel when it repeats the same question, can be derived from another panel, merely restyles the same values, or does not weaken the claim when deleted.
+如果某个 panel 重复了同一个问题、可由另一个 panel 推导出来、只是把相同数值换了样式，或删掉后不会削弱论断，就把它移除。
 
-## Evidence-integrity contract
+## 证据完整性契约
 
-For every empirical panel:
+对每个实证 panel：
 
-- map each mark to source data,
-- preserve declared runs, seeds, folds, classes, datasets, and methods,
-- define sample unit, `n`, center, interval, test, and correction where applicable,
-- disclose missing/failed runs and aggregation rules,
-- distinguish train/validation/test and external datasets,
-- keep comparable axes and scales honest.
+- 把每个图形标记对应到源数据，
+- 保留已声明的运行、随机种子、折、类别、数据集和方法，
+- 定义样本单位、`n`、中心值、区间、检验方法，以及适用时的校正方法，
+- 说明缺失/失败的运行和聚合规则，
+- 区分训练/验证/测试集和外部数据集，
+- 可比较的坐标轴和刻度要如实呈现。
 
-AI/CS-specific checks:
+AI/CS 专项检查：
 
-- benchmark plots disclose task and metric aggregation;
-- training curves distinguish raw observations from smoothing;
-- ablation does not claim causality beyond the intervention;
-- scaling plots separate observed ranges from fitted extrapolation;
-- calibration requires probabilities and labels;
-- OOD plots define ID/OOD datasets and score direction;
-- t-SNE/UMAP geometry is not proof of high-dimensional separation;
-- attention is not automatically a causal explanation;
-- LLM evaluation discloses judge/rater protocol;
-- RAG/Agent figures separate system structure from measured performance;
-- systems figures define hardware, batch size, concurrency, latency, throughput, energy, and cost conditions.
+- 基准图说明任务和指标的聚合方式；
+- 训练曲线区分原始观测与平滑结果；
+- 消融不声称超出干预本身的因果关系；
+- 扩展性图把观测范围与拟合外推分开；
+- 校准需要概率和标签；
+- OOD 图定义 ID/OOD 数据集和分数方向；
+- t-SNE/UMAP 的几何形态不能证明高维空间中的可分性；
+- 注意力并不自动等于因果解释；
+- LLM 评测说明裁判/评分者协议；
+- RAG/Agent 图把系统结构与实测性能分开；
+- 系统图定义硬件、批大小、并发、延迟、吞吐量、能耗和成本条件。
 
-Conceptual/generative panels must not invent model components, biological mechanisms, retrieval stages, causal arrows, or experimental evidence. Verify all labels after rendering.
+概念性/生成式 panel 不得编造模型组件、生物学机制、检索阶段、因果箭头或实验证据。渲染后核验所有标签。
 
-## Export contract
+## 导出契约
 
-For Nature/NMI submission work, prefer editable SVG/PDF masters for text and line art. Add 300 dpi PNG previews; use TIFF or other raster formats only when required by image content or journal submission. Keep fonts, panel labels, line weights, color semantics, and physical dimensions consistent across the full figure.
+用于 Nature/NMI 投稿时，文字和线条图优先采用可编辑的 SVG/PDF 母版。另附 300 dpi PNG 预览图；只有图像内容或期刊投稿要求时，才使用 TIFF 或其他栅格格式。整张图的字体、panel 标签、线宽、颜色语义和物理尺寸保持一致。

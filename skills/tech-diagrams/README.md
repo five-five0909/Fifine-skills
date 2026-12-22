@@ -1,61 +1,61 @@
 # tech-diagrams
 
-Generate publication-quality technical diagrams using Gemini image generation. Works across Claude Code, Cursor, Copilot, Windsurf, Continue, Aider, Roo Code, and any tool that supports Agent Skills.
+使用 Gemini 图像生成，产出达到出版质量的技术图。适用于 Claude Code、Cursor、Copilot、Windsurf、Continue、Aider、Roo Code，以及任何支持 Agent Skills 的工具。
 
-## What it does
+## 功能
 
-Takes a natural language description of a system and produces a polished, publication-ready PNG diagram. The skill reads your codebase and architecture docs, selects the right diagram type and visual style, composes a detailed prompt with spatial layout instructions, auto-injects matching brand icons from a 536-icon library, and generates the image via Gemini's native image generation.
+接收对系统的自然语言描述，产出精致、可直接用于发表的 PNG 图。本 skill 会阅读你的代码库和架构文档，选择合适的图类型和视觉风格，撰写带有空间布局说明的详细 prompt，从包含 536 个图标的库中自动注入匹配的品牌图标，并通过 Gemini 原生图像生成能力出图。
 
-## Supported diagram types
+## 支持的图类型
 
-- **C1 System Context** — system + external actors/systems
-- **C2 Container** — internal deployable units grouped by concern
-- **C3 Component** — internals of a single container
-- **Network & Security** — access paths, trust boundaries, private endpoints
-- **Data Flow** — end-to-end request lifecycle with numbered steps
-- **Sequence** — temporal orchestration between components
-- **Use Case Map** — feature/capability matrix
-- **Comparison / Split-Screen** — before/after, current/future, option A vs. B
-- **Layered Ecosystem Map** — product positioning within a technology stack
-- **Cyclical / Measurement Loop** — continuous process cycles (DevOps, FinOps)
-- **Decision Tree / Flowchart** — question-driven selection flows
-- **Deployment Topology** — where software runs on infrastructure
-- **Concentric Rings / Containment** — layered protection or abstraction rings
-- **Threat Model / Attack Surface** — attack vectors and mitigations
+- **C1 System Context（系统上下文图）** — 系统 + 外部参与者/系统
+- **C2 Container（容器图）** — 按关注点分组的内部可部署单元
+- **C3 Component（组件图）** — 单个容器的内部结构
+- **Network & Security（网络与安全图）** — 访问路径、信任边界、私有端点
+- **Data Flow（数据流图）** — 带编号步骤的端到端请求生命周期
+- **Sequence（时序图）** — 组件之间的时间编排
+- **Use Case Map（用例图）** — 功能/能力矩阵
+- **Comparison / Split-Screen（对比图 / 分屏图）** — 前/后、当前/未来、方案 A 与方案 B
+- **Layered Ecosystem Map（分层生态图）** — 产品在技术栈中的定位
+- **Cyclical / Measurement Loop（循环 / 度量闭环图）** — 持续的流程循环（DevOps、FinOps）
+- **Decision Tree / Flowchart（决策树 / 流程图）** — 由问题驱动的选择流程
+- **Deployment Topology（部署拓扑图）** — 软件运行在哪些基础设施上
+- **Concentric Rings / Containment（同心环 / 包含图）** — 分层防护或抽象环
+- **Threat Model / Attack Surface（威胁模型 / 攻击面图）** — 攻击向量和缓解措施
 
-## Prerequisites
+## 前置条件
 
-| Requirement | Details |
+| 要求 | 说明 |
 |-------------|---------|
-| **ADC / Vertex** (recommended) | `GOOGLE_GENAI_USE_VERTEXAI=1`, `GOOGLE_CLOUD_PROJECT` — no API key on GCP |
-| **or** `GEMINI_API_KEY` | Local dev via [AI Studio](https://aistudio.google.com/apikey) |
-| `python3` | `scripts/build-request.py`, `scripts/generate.py` |
+| **ADC / Vertex**（推荐） | `GOOGLE_GENAI_USE_VERTEXAI=1`、`GOOGLE_CLOUD_PROJECT` — 在 GCP 上无需 API key |
+| **或** `GEMINI_API_KEY` | 通过 [AI Studio](https://aistudio.google.com/apikey) 进行本地开发 |
+| `python3` | `scripts/build-request.py`、`scripts/generate.py` |
 
-## Installation
+## 安装
 
 ### Claude Code
 
-Clone into your skills directory:
+克隆到你的 skills 目录：
 
 ```bash
 git clone https://github.com/smwitkowski/tech-diagrams.git ~/.claude/skills/tech-diagrams
 ```
 
-The skill auto-registers via `SKILL.md` and appears as `/tech-diagrams`.
+本 skill 通过 `SKILL.md` 自动注册，并显示为 `/tech-diagrams`。
 
 ### Cursor
 
-Clone the repo into your project (or as a submodule), then the `.cursor/rules/tech-diagrams.mdc` adapter loads automatically when relevant.
+把仓库克隆到你的项目中（或作为 submodule），之后 `.cursor/rules/tech-diagrams.mdc` 适配器会在相关时自动加载。
 
 ```bash
 git clone https://github.com/smwitkowski/tech-diagrams.git .cursor/tech-diagrams
 ```
 
-Or copy `.cursor/rules/tech-diagrams.mdc` into your project's `.cursor/rules/` directory and adjust paths.
+也可以把 `.cursor/rules/tech-diagrams.mdc` 复制到你项目的 `.cursor/rules/` 目录，并调整路径。
 
 ### GitHub Copilot
 
-The `.github/instructions/tech-diagrams.instructions.md` file activates when working with diagram-related files. Clone the repo and copy the instructions file:
+处理与图相关的文件时，`.github/instructions/tech-diagrams.instructions.md` 文件会激活。克隆仓库并复制该说明文件：
 
 ```bash
 cp tech-diagrams/.github/instructions/tech-diagrams.instructions.md your-project/.github/instructions/
@@ -63,7 +63,7 @@ cp tech-diagrams/.github/instructions/tech-diagrams.instructions.md your-project
 
 ### Windsurf
 
-The `.windsurf/rules/tech-diagrams.md` adapter activates on model decision. Clone and copy:
+`.windsurf/rules/tech-diagrams.md` 适配器由模型判断是否激活。克隆并复制：
 
 ```bash
 cp tech-diagrams/.windsurf/rules/tech-diagrams.md your-project/.windsurf/rules/
@@ -71,84 +71,84 @@ cp tech-diagrams/.windsurf/rules/tech-diagrams.md your-project/.windsurf/rules/
 
 ### Continue.dev
 
-Copy the prompt file into your Continue configuration:
+把 prompt 文件复制到你的 Continue 配置中：
 
 ```bash
 cp tech-diagrams/.continue/prompts/tech-diagrams.md ~/.continue/prompts/
 ```
 
-Then invoke with `@tech-diagrams` in Continue.
+然后在 Continue 中用 `@tech-diagrams` 调用。
 
 ### Aider
 
-Add to your `.aider.conf.yml`:
+添加到你的 `.aider.conf.yml`：
 
 ```yaml
 read: path/to/tech-diagrams/SKILL.md
 ```
 
-### Roo Code / Generic Agent Skills
+### Roo Code / 通用 Agent Skills
 
-Any tool that reads `SKILL.md` or `AGENTS.md` at the repo root will pick up the skill automatically. Clone the repo and point your tool at it.
+任何会读取仓库根目录下 `SKILL.md` 或 `AGENTS.md` 的工具都会自动识别本 skill。克隆仓库，并让你的工具指向它即可。
 
-## Examples
+## 示例
 
-All examples generated with `gemini-3.1-flash-image-preview`. Each prompt is in the corresponding `.prompt.txt` file in `examples/`.
+所有示例均由 `gemini-3.1-flash-image-preview` 生成。每个 prompt 位于 `examples/` 中对应的 `.prompt.txt` 文件。
 
-### Network & Security — GCP Enterprise Landing Zone
+### 网络与安全 — GCP 企业级 Landing Zone
 
-Hub-and-spoke VPC architecture with Cloud Armor, IAP, VPN, and workload VPCs across three trust zones.
+Hub-and-spoke VPC 架构，包含 Cloud Armor、IAP、VPN，以及跨三个信任区的工作负载 VPC。
 
-![Network & Security diagram](examples/network-security-gcp.png)
+![网络与安全图](examples/network-security-gcp.png)
 
-### Comparison — Monolith to Microservices Migration
+### 对比 — 单体到微服务迁移
 
-Split-screen showing on-premises Java/Oracle monolith vs. GCP Cloud Run microservices with Cloud SQL and Pub/Sub.
+分屏展示本地部署的 Java/Oracle 单体，与使用 Cloud SQL 和 Pub/Sub 的 GCP Cloud Run 微服务。
 
-![Comparison diagram](examples/comparison-migration.png)
+![对比图](examples/comparison-migration.png)
 
-### Layered Ecosystem — AI/ML Platform Stack
+### 分层生态 — AI/ML 平台技术栈
 
-Five-layer technology stack from infrastructure to applications, with Vertex AI, BigQuery, GKE, and cross-cutting security/observability sidebars.
+从基础设施到应用的五层技术栈，包含 Vertex AI、BigQuery、GKE，以及横切的安全/可观测性侧栏。
 
-![Layered Ecosystem diagram](examples/layered-ecosystem-aiml.png)
+![分层生态图](examples/layered-ecosystem-aiml.png)
 
-## Usage
+## 用法
 
-Ask your AI coding assistant to create a diagram:
+让你的 AI 编程助手创建一张图：
 
-> "Create a C2 container diagram of our payment processing system"
+> "Create a C2 container diagram of our payment processing system"（为我们的支付处理系统创建一张 C2 容器图）
 
-The skill will:
-1. Read your codebase to extract component names and relationships
-2. Select the appropriate diagram type and visual style
-3. Compose a detailed prompt with ASCII layout and spatial instructions
-4. Auto-inject matching brand icons from the 536-icon library
-5. Generate a publication-quality PNG via Gemini
+本 skill 会：
+1. 阅读你的代码库，提取组件名称和关系
+2. 选择合适的图类型和视觉风格
+3. 撰写带有 ASCII 布局和空间说明的详细 prompt
+4. 从包含 536 个图标的库中自动注入匹配的品牌图标
+5. 通过 Gemini 生成达到出版质量的 PNG
 
-Output is saved adjacent to the source document with a descriptive filename like `payment-c2-container.png`.
+输出保存在源文档旁边，使用描述性文件名，例如 `payment-c2-container.png`。
 
-## Icon library
+## 图标库
 
-The `icons/` directory contains 536 verified brand icons across four providers:
+`icons/` 目录包含 536 个经过核实的品牌图标，涵盖四个提供方：
 
-| Provider | Directory | Examples |
+| 提供方 | 目录 | 示例 |
 |----------|-----------|----------|
-| Google Cloud | `icons/gcp/` | Cloud Run, BigQuery, Pub/Sub |
-| Azure | `icons/azure/` | App Service, Cosmos DB, Event Hub |
-| AWS | `icons/aws/` | Lambda, DynamoDB, SQS |
-| Material Design | `icons/google/material/` | Universal fallbacks (database, API, user) |
+| Google Cloud | `icons/gcp/` | Cloud Run、BigQuery、Pub/Sub |
+| Azure | `icons/azure/` | App Service、Cosmos DB、Event Hub |
+| AWS | `icons/aws/` | Lambda、DynamoDB、SQS |
+| Material Design | `icons/google/material/` | 通用回退（数据库、API、用户） |
 
-Icons are automatically matched and injected into Gemini requests by `scripts/build-request.py`, ensuring consistent brand logos across all generated diagrams.
+`scripts/build-request.py` 会自动匹配图标并注入 Gemini 请求，确保所有生成的图中品牌 logo 一致。
 
-## Gemini Enterprise remote agent (internal)
+## Gemini Enterprise 远程 agent（内部）
 
-Hosting for the **Gemini Enterprise** A2A remote agent (Cloud Run, Terraform, CI) lives in the private **66degrees** repo — not in this public skill tree:
+**Gemini Enterprise** A2A 远程 agent 的托管部分（Cloud Run、Terraform、CI）位于私有的 **66degrees** 仓库，不在这个公开的 skill 目录树中：
 
-**[github.com/66degrees/tech-diagrams-agent](https://github.com/66degrees/tech-diagrams-agent)** (66degrees engineers only).
+**[github.com/66degrees/tech-diagrams-agent](https://github.com/66degrees/tech-diagrams-agent)**（仅限 66degrees 工程师）。
 
-This public repository remains the **skill + icon library** consumed by that agent at a pinned git ref.
+本公开仓库仍是 **skill + 图标库**，由该 agent 以固定的 git ref 引用。
 
-## License
+## 许可证
 
 [MIT](LICENSE)

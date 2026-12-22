@@ -1,32 +1,32 @@
 ---
 name: scientific-figure-making
-description: Publication-ready matplotlib figures for academic papers, slides, and reports, including bars, trends, scatter plots, heatmaps, and multi-panel layouts.
+description: 为学术论文、幻灯片和报告制作发表级 matplotlib 图表，包括柱状图、趋势图、散点图、热图和多 panel 布局。触发词：scientific figure、publication-ready figure、matplotlib、bar、trend、scatter plot、heatmap、multi-panel、科研绘图、论文图表、柱状图、趋势图、散点图、热图。
 ---
 
 
-# Scientific figure making
+# 科学图表制作
 
-Open `references/` only as needed; do not preload every file. Start from the table below, then follow links inside the document you opened (and into `figure_*` code via [references/demos.md](references/demos.md)) instead of loading the full reference set up front.
+仅在需要时打开 `references/`；不要预先加载所有文件。从下表开始，再沿已打开文档中的链接继续（并通过 [references/demos.md](references/demos.md) 进入 `figure_*` 代码），而不是一开始就加载整套参考资料。
 
-## When to load this skill
+## 何时加载本 skill
 
-- Matplotlib figures for **papers, slides, or reports** that must match **this repo’s publication look** (fonts, palette, spines, legends, export).
-- Requests involving **grouped bars, trend lines, heatmaps, multi-panel grids**, or **PDF/SVG/high-DPI** output in a scientific-figure context.
-- References to **figures4papers** `figure_*` projects or “same style as the repo figures.”
+- 用于**论文、幻灯片或报告**、且必须符合**本仓库发表级外观**（字体、配色、spine、图例、导出）的 Matplotlib 图表。
+- 在科学图表场景中涉及**分组柱状图、趋势线、热图、多 panel 网格**或 **PDF/SVG/高 DPI** 输出的请求。
+- 提到 **figures4papers** 的 `figure_*` 项目，或要求“与仓库图表同样的风格”。
 
-## When not to load
+## 何时不要加载
 
-- **Plotly, Altair, Bokeh**, or other interactive / web-first plotting.
-- **EDA-only** plots where seaborn or pandas is enough until there is a publication target.
-- Primary workflow is **3D, GIS**, or **non-matplotlib** tooling.
-- **Illustrator / Figma–first** layout or infographic (not matplotlib data plots).
+- **Plotly、Altair、Bokeh** 或其他交互式 / 以 Web 为先的绘图。
+- **仅用于 EDA** 的图：在有发表目标之前，seaborn 或 pandas 已经够用。
+- 主要工作流是 **3D、GIS** 或**非 matplotlib** 工具。
+- **以 Illustrator / Figma 为先**的排版或信息图（不是 matplotlib 数据图）。
 
-## Related files
+## 相关文件
 
-| File | Open when |
+| 文件 | 何时打开 |
 |------|-----------|
-| [references/tutorials.md](references/tutorials.md) | End-to-end walkthroughs (bar, trends, heatmap) |
-| [references/api.md](references/api.md) | Function signatures, `PALETTE`, validation rules |
-| [references/common-patterns.md](references/common-patterns.md) | Layout patterns, legend panel, print-safe bars |
-| [references/design-theory.md](references/design-theory.md) | Typography, export policy, palette rationale |
-| [references/demos.md](references/demos.md) | Canonical `figure_*` demo links in figures4papers |
+| [references/tutorials.md](references/tutorials.md) | 端到端演练（柱状图、趋势图、热图） |
+| [references/api.md](references/api.md) | 函数签名、`PALETTE`、校验规则 |
+| [references/common-patterns.md](references/common-patterns.md) | 布局模式、图例 panel、印刷可辨的柱状图 |
+| [references/design-theory.md](references/design-theory.md) | 字体排印、导出策略、配色理由 |
+| [references/demos.md](references/demos.md) | figures4papers 中规范的 `figure_*` 演示链接 |

@@ -1,245 +1,209 @@
-# Data Flow Diagram Reference
+# 数据流图（Data Flow）参考
 
-> Deep reference for Data Flow diagrams. Supplements `diagram-types.md` with guidance from traditional DFD theory, Google Cloud Architecture patterns, C4 dynamic diagrams, and AI/ML system conventions.
+> 数据流图的深度参考。在 `diagram-types.md` 的基础上，补充来自传统 DFD 理论、Google Cloud 架构模式、C4 动态图和 AI/ML 系统惯例的指导。
 >
-> **Sources**: Miro, Visual Paradigm, GeeksforGeeks, Lucidchart, SmartDraw, c4model.com, Google Cloud Architecture Center, cognitive load research (Sweller, Mayer & Moreno, Yoghourdjian et al.).
+> **来源**：Miro、Visual Paradigm、GeeksforGeeks、Lucidchart、SmartDraw、c4model.com、Google Cloud Architecture Center、认知负荷研究（Sweller、Mayer & Moreno、Yoghourdjian et al.）。
 
-## What is a Data Flow Diagram?
+## 什么是数据流图？
 
-A data flow diagram shows **how data moves through a system** — from external sources, through processing steps, into and out of data stores, and back to external consumers. It answers: "What happens to data when it enters the system?"
+数据流图展示**数据如何在系统中流动**——从外部来源出发，经过处理步骤，进出数据存储，再回到外部消费者。它回答的问题是：“数据进入系统后会发生什么？”
 
-- **Scope**: One end-to-end request lifecycle or data pipeline
-- **Primary elements**: Processes, data stores, external entities, data flows (arrows)
-- **Audience**: Everyone — the most accessible diagram type
-- **C4 alignment**: Equivalent to a C4 Dynamic Diagram with a data-centric lens
+- **范围**：一个端到端的请求生命周期或数据管道
+- **主要元素**：处理过程、数据存储、外部实体、数据流（箭头）
+- **受众**：所有人——最易理解的图类型
+- **与 C4 的对应**：等价于以数据为中心视角的 C4 动态图
 
-## When to Use
+## 何时使用
 
-- Showing the **end-to-end request lifecycle** (user question → answer)
-- Documenting **data transformations** between systems
-- Explaining **multi-source data aggregation** (e.g., multiple APIs feeding into context assembly)
-- Communicating to **non-technical stakeholders** who need to understand what the system does
+- 展示**端到端请求生命周期**（用户提问 → 回答）
+- 记录系统之间的**数据转换**
+- 解释**多源数据聚合**（例如多个 API 汇入上下文组装）
+- 向需要了解系统做什么的**非技术干系人**沟通
 
-## Core Elements
+## 核心元素
 
-| Element | Shape | Description |
+| 元素 | 形状 | 说明 |
 |---------|-------|-------------|
-| **Process** | Rounded rectangle | Transforms data — verb-noun name (e.g., "Classify Intent", "Assemble Context") |
-| **External Entity** | Rectangle (or person card) | Source/sink outside the system boundary (e.g., "Business User", "MicroStrategy") |
-| **Data Store** | Cylinder or open-ended rectangle | Persists data (e.g., "Vector Index", "Session Store") |
-| **Data Flow** | Named arrow | Data in transit — label with what's being transmitted |
+| **处理过程（Process）** | 圆角矩形 | 转换数据——用动词-名词命名（如 "Classify Intent"、"Assemble Context"） |
+| **外部实体（External Entity）** | 矩形（或人物卡片） | 系统边界之外的来源／去向（如 "Business User"、"MicroStrategy"） |
+| **数据存储（Data Store）** | 圆柱体或开口矩形 | 持久化数据（如 "Vector Index"、"Session Store"） |
+| **数据流（Data Flow）** | 带名称的箭头 | 传输中的数据——标注所传输的内容 |
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 建议值 | 硬上限 |
 |--------|-------------|--------------|
-| Processes per diagram | 5–7 | 9 |
-| Data stores per diagram | 3–5 | 7 |
-| External entities per diagram | 3–5 | 7 |
-| Total elements (all types) | 12–15 | 20 |
-| Data flows (arrows) | 15–20 | 30 |
+| 每张图的处理过程 | 5–7 | 9 |
+| 每张图的数据存储 | 3–5 | 7 |
+| 每张图的外部实体 | 3–5 | 7 |
+| 元素总数（所有类型） | 12–15 | 20 |
+| 数据流（箭头） | 15–20 | 30 |
 
-The 7 ± 2 heuristic applies: any single diagram should not require the viewer to hold more than ~7 distinct conceptual chunks in working memory.
+适用 7 ± 2 启发式：任何单张图都不应要求读者在工作记忆中同时保持超过约 7 个不同的概念块。
 
-## Naming Conventions
+## 命名惯例
 
-### Processes
-- **Verb-noun format**: "Validate Claim", "Generate Response", "Retrieve Context"
-- Never leave a process unnamed or use generic labels ("Process 1")
-- Use consistent abstraction — don't mix HTTP-level detail with conceptual labels
+### 处理过程
+- **动词-名词格式**："Validate Claim"、"Generate Response"、"Retrieve Context"
+- 绝不让处理过程没有名称，也不使用泛化标签（"Process 1"）
+- 抽象层级保持一致——不要把 HTTP 层面的细节与概念性标签混用
 
-### Data Flows (Arrows)
-- **Label EVERY arrow** with the data being transmitted
-- Use noun phrases: "operational metrics JSON", "prediction request", "natural language response"
-- Unlabeled arrows are the #1 DFD anti-pattern
-- Use the same name for the same data everywhere it appears
+### 数据流（箭头）
+- **给每一条箭头标注**所传输的数据
+- 使用名词短语："operational metrics JSON"、"prediction request"、"natural language response"
+- 未标注的箭头是 DFD 的头号反模式
+- 同一份数据在任何地方出现都使用同一名称
 
-### Data Stores
-- Noun phrases describing stored content: "Session History", "Bot Configuration", "Vector Index"
+### 数据存储
+- 用名词短语描述所存内容："Session History"、"Bot Configuration"、"Vector Index"
 
-### External Entities
-- Name by role or system identity: "Business User", "MicroStrategy", "Azure Databricks"
+### 外部实体
+- 按角色或系统身份命名："Business User"、"MicroStrategy"、"Azure Databricks"
 
-## Layout Rules
+## 布局规则
 
-### Flow Direction
-- **Left-to-right** for request paths (primary flow direction)
-- **Top-to-bottom** for hierarchy or persistence (data going to storage)
-- **Never mix directions** within a single diagram
-- Response/return flows go right-to-left, shown lighter or dashed
+### 流向
+- 请求路径**从左到右**（主流向）
+- 层级或持久化（数据进入存储）**从上到下**
+- 单张图内**绝不混用方向**
+- 响应／返回流从右到左，用更浅的颜色或虚线表示
 
-### Spatial Arrangement
-- **User/initiator on far left**
-- **Primary system processing in the center**
-- **External dependencies on the right**
-- **Data stores below** or along the bottom
-- Align elements on an implicit grid
+### 空间安排
+- **用户／发起者放在最左侧**
+- **主系统处理放在中央**
+- **外部依赖放在右侧**
+- **数据存储放在下方**或沿底部排列
+- 元素对齐到隐含的网格
 
-### Swim Lanes / Tiers
-Group elements into horizontal bands by architectural concern:
-- **Ingestion**: Entry points, API gateways, chat interfaces
-- **Processing**: Business logic, transformation, orchestration
-- **Intelligence**: LLM inference, ML model invocation
-- **Storage/Retrieval**: Data stores, caches, external data APIs
-- **Delivery**: Response formatting, output channels
+### 泳道／层级
+按架构关注点把元素分组到水平带中：
+- **摄取（Ingestion）**：入口点、API 网关、聊天界面
+- **处理（Processing）**：业务逻辑、转换、编排
+- **智能（Intelligence）**：LLM 推理、ML 模型调用
+- **存储／检索（Storage/Retrieval）**：数据存储、缓存、外部数据 API
+- **交付（Delivery）**：响应格式化、输出渠道
 
-### Whitespace
-- Generous spacing (≥40px between elements)
-- At least one element-width of spacing between nodes
-- Crossing minimization — rearrange layout rather than allowing crossings
+### 留白
+- 间距宽裕（元素之间 ≥40px）
+- 节点之间至少留出一个元素宽度的间距
+- 尽量减少交叉——重新安排布局，而不是容忍交叉
 
-## Arrow Conventions
+## 箭头惯例
 
-| Arrow Style | Meaning |
+| 箭头样式 | 含义 |
 |-------------|---------|
-| Solid, filled arrowhead | Synchronous data flow / direct call |
-| Dashed, open arrowhead | Asynchronous flow / return response |
-| Labeled with data name | What data is being transmitted |
-| Numbered circle on arrow | Step order in the request lifecycle |
+| 实线，实心箭头 | 同步数据流／直接调用 |
+| 虚线，空心箭头 | 异步流／返回响应 |
+| 标注数据名称 | 正在传输什么数据 |
+| 箭头上的编号圆圈 | 请求生命周期中的步骤顺序 |
 
-### Numbered Steps (Google Cloud Pattern)
-- Blue filled circles (#4285F4) with white numbers on each arrow
-- Follow temporal order of the request lifecycle
-- Include a numbered prose legend below the diagram explaining each step
-- This is the hallmark of Google Cloud reference architecture diagrams
+### 编号步骤（Google Cloud 模式）
+- 每条箭头上放蓝色实心圆（#4285F4），内写白色数字
+- 遵循请求生命周期的时间顺序
+- 在图下方附带编号的文字图例，解释每个步骤
+- 这是 Google Cloud 参考架构图的标志性特征
 
-## AI/ML System Patterns
+## AI/ML 系统模式
 
-For systems with LLM inference, RAG, or agent orchestration:
+用于带有 LLM 推理、RAG 或 agent 编排的系统：
 
-### Show the Context Assembly Pipeline
-The most important thing to diagram is not the model call itself, but the **data preparation** that feeds it:
+### 展示上下文组装管道
+最值得画的不是模型调用本身，而是为它供料的**数据准备**：
 
-1. **Query Understanding** — User query enters, pre-processing (intent classification, query rewriting)
-2. **Retrieval Fan-out** — Parallel retrieval from multiple sources (vector DB, relational DB, cached results)
-3. **Context Assembly** — All retrieved data + system instructions + conversation history converge into assembled context
-4. **LLM Inference** — Model call (distinct visual treatment — e.g., different icon or zone color)
-5. **Post-processing** — Output parsing, validation, citation extraction
-6. **Response Delivery** — Formatted output to user
+1. **查询理解（Query Understanding）**——用户查询进入，进行预处理（意图分类、查询改写）
+2. **检索扇出（Retrieval Fan-out）**——从多个来源并行检索（向量数据库、关系数据库、缓存结果）
+3. **上下文组装（Context Assembly）**——所有检索到的数据 + 系统指令 + 对话历史汇聚为组装好的上下文
+4. **LLM 推理（LLM Inference）**——模型调用（使用有区别的视觉处理，如不同的图标或区域颜色）
+5. **后处理（Post-processing）**——输出解析、验证、引用提取
+6. **响应交付（Response Delivery）**——把格式化的输出交给用户
 
-### Data Transformation Steps
-When data passes through transformation logic (grain alignment, derived fields, pivots):
-- Show each transformation as a labeled process
-- Label incoming arrow with raw format, outgoing arrow with transformed format
-- Annotate transformation rules (e.g., "TopBoxPct = Satisfied / Total")
+### 数据转换步骤
+当数据经过转换逻辑（粒度对齐、派生字段、透视）时：
+- 把每个转换画成带标签的处理过程
+- 传入箭头标注原始格式，传出箭头标注转换后的格式
+- 注明转换规则（如 "TopBoxPct = Satisfied / Total"）
 
-### LLM as Infrastructure
-If every component uses the LLM (e.g., via a proxy):
-- Show the LLM proxy as a **horizontal infrastructure band** at the bottom (not a peer process)
-- Don't route every arrow through it — just annotate that "All agents use LLM via proxy"
-- This matches the pattern established in C3 component diagrams
+### 把 LLM 作为基础设施
+如果每个组件都使用 LLM（例如通过代理）：
+- 把 LLM 代理画成底部的**水平基础设施带**（而不是对等的处理过程）
+- 不要让每条箭头都经过它——只需注明 "All agents use LLM via proxy"
+- 这与 C3 组件图中确立的模式一致
 
-### Multi-Source Aggregation
-When multiple data sources feed into a single process:
-- Use a **convergence point** — multiple arrows entering one process from different sources
-- Label each arrow with its specific data contribution
-- The process that receives them does the merging/assembly
+### 多源聚合（Multi-Source Aggregation）
+当多个数据源汇入单个处理过程时：
+- 使用**汇聚点**——多条箭头从不同来源进入同一个处理过程
+- 每条箭头标注它具体贡献的数据
+- 由接收这些数据的处理过程完成合并／组装
 
-## Reconciliation / Exception Routing (subpattern)
+## 对账／异常路由（Reconciliation / Exception Routing，子模式）
 
-A specialization of multi-source aggregation for the case where the sources carry
-the **same fact** and the point of the diagram is to **check whether they agree and
-route each disagreement**. This is the classic accounts-payable **three-way match**
-(PO ↔ receipt ↔ invoice) and general **data reconciliation** (control-total /
-source-vs-target comparison) flow.
+多源聚合的一种特化，适用于各来源承载**同一事实**，且图的重点是**检查它们是否一致，并对每个不一致进行路由**的情况。这就是经典的应付账款**三方匹配**（PO ↔ 收货单 ↔ 发票）以及通用的**数据对账**（控制总数／源与目标比较）流程。
 
-> **Sources**: AP three-way match (PO ↔ goods-receipt ↔ invoice); IBM data
-> reconciliation (source-vs-target verification).
+> **来源**：应付账款三方匹配（PO ↔ 收货单 ↔ 发票）；IBM 数据对账（源与目标核验）。
 
-**Shape of the pattern**:
+**模式的形态**：
 
-> N independent sources of the same fact **converge** → **align/normalize** to a
-> common key & grain → **compare** (an emphasized "pivot" process node) → **classify**
-> each discrepancy → **route** to an outcome/recommendation.
+> 同一事实的 N 个独立来源**汇聚** → **对齐／归一化**到共同的键和粒度 → **比较**（被强调的“枢纽”处理节点）→ 对每个差异**分类** → **路由**到某个结果／建议。
 
-### Front half — convergence (stays in data-flow grammar)
-- Follow this reference's **Multi-Source Aggregation** rules: 2–4 peer source entities
-  on the left, each arrow labeled with the noun it carries (the specific value each
-  source asserts).
-- All sources flow into one **Align/Normalize** process that states the join key/grain
-  — comparing before aligning is the reconciliation equivalent of the "apples to
-  oranges" error. Attach tolerance/materiality here as an **annotation callout** (what
-  variance counts as a discrepancy, e.g. "ignore < $X / < N units").
-- Alignment flows into ONE **Compare** node — the pivot. Make it an **emphasized process
-  node** (heavier border or its own tinted zone); it is the diagram's centre of gravity.
+### 前半部分——汇聚（仍使用数据流语法）
+- 遵循本参考中的**多源聚合（Multi-Source Aggregation）** 规则：左侧放 2–4 个对等的来源实体，每条箭头标注它承载的名词（每个来源所断言的具体值）。
+- 所有来源流入一个 **Align/Normalize** 处理过程，由它写明连接键／粒度——未对齐就比较，相当于对账中的“拿苹果比橘子”错误。在此以**注释标注框**附上容差／重要性水平（多大的偏差算作差异，如 "ignore < $X / < N units"）。
+- 对齐后流入唯一一个 **Compare** 节点——即枢纽。把它画成**被强调的处理节点**（更粗的边框或独立的着色区域）；它是整张图的重心。
 
-### Back half — classification (hand off to `decision-tree.md`)
-This reference **forbids control flow as data flow** (see Anti-Patterns) — so the
-comparison result exits into decision territory. **Do not draw the classification rules
-here.** The compare node has two exits:
-- a short, visually **quiet** clean path to a **"matched — no action"** terminal, and
-- a **"discrepancy"** path that hands off to a **decision tree** for root-cause
-  classification. Use `references/decision-tree.md` for the classification logic
-  (MECE branches, one-line rationale, outcomes column). Keeping the rule matrix in a
-  sibling decision diagram is the correct decomposition, not a shortcut.
+### 后半部分——分类（交给 `decision-tree.md`）
+本参考**禁止把控制流当作数据流**（见“常见反模式”）——因此比较结果会离开数据流，进入决策领域。**不要在这里画分类规则。** 比较节点有两个出口：
+- 一条简短、视觉上**安静**的正常路径，通向 **"matched — no action"** 终端；以及
+- 一条 **"discrepancy"** 路径，交给**决策树**做根因分类。分类逻辑使用 `references/decision-tree.md`（MECE 分支、一行理由、结果列）。把规则矩阵放在同级的决策图中是正确的分解方式，不是偷懒。
 
-### Outcome terminals — generic labeled badges
-- Classify by **root cause**, not symptom, into **mutually exclusive & collectively
-  exhaustive** categories. Each terminal states **category → meaning → action**
-  (e.g. "Source-of-record error → upstream value wrong → correct the record").
-- Label outcomes with the shared **Status badge** primitive
-  (`styles/google-cloud.md` → Shared Visual Primitives) plus a **text label** — never a
-  bare color. **Reserve green for "matched / no action."** Use the badge palette + a
-  written cause label for each category; do **not** hard-code a fixed
-  color→cause mapping (that is project-specific).
-- **Anti-pattern**: two same-color terminals with two different meanings in one view
-  (e.g. green for both "matched" and a "customer-behaviour" cause). Disambiguate by
-  text label and column position, or recolor one; state the choice in the legend.
+### 结果终端——通用的带标签徽章
+- 按**根因**而非症状，归入**相互独立且完全穷尽**的类别。每个终端写明**类别 → 含义 → 动作**（如 "Source-of-record error → upstream value wrong → correct the record"）。
+- 用共享的**状态徽章（Status badge）** 原语（`styles/google-cloud.md` → Shared Visual Primitives）加**文字标签**标注结果——绝不只用颜色。**绿色专留给 "matched / no action"。** 每个类别使用徽章调色板 + 书面的原因标签；**不要**硬编码固定的颜色→原因映射（那是项目特定的）。
+- **反模式**：同一视图中两个同色终端含义不同（例如 "matched" 和 "customer-behaviour" 原因都用绿色）。用文字标签和列位置消除歧义，或给其中一个换色；在图例中说明所做的选择。
 
-### Sinks & routing note
-- Add an optional **audit-log / exception-queue sink** — a data store that captures
-  every break and its classification. This is standard for reconciliation (the run is
-  auditable) and keeps discrepancies off the happy path.
-- **Process-flow vs. DMN**: draw this as a data-flow + decision-tree pair when the value
-  is the **operational handoff** (who receives which exception). When the **rule matrix
-  itself dominates** — many conditions × outcomes — express the classification as a
-  **decision table / DMN** instead of fanning out branches, and reference it from the
-  compare node.
-- Use a **Scope / posture callout** (`styles/google-cloud.md`) to bound the subject to
-  **one reconciliation unit** (one contract/account/object) — not the batch
-  orchestration, which is a separate data-flow or sequence diagram.
+### 汇点与路由说明
+- 可选地添加**审计日志／异常队列汇点**——一个记录每次不一致及其分类的数据存储。这是对账的标准做法（运行可审计），也让差异不出现在正常路径上。
+- **流程图与 DMN 的取舍**：当价值在于**运营交接**（谁接收哪种异常）时，画成数据流 + 决策树的组合。当**规则矩阵本身占主导**（条件多 × 结果多）时，用**决策表／DMN** 表达分类，而不是把分支铺开，并从比较节点引用它。
+- 使用**范围／态势标注框（Scope / posture callout）**（`styles/google-cloud.md`）把主题限定在**一个对账单元**（一份合同／一个账户／一个对象）——不包括批次编排，后者应是单独的数据流图或时序图。
 
-**Density**: this subpattern is tighter than a full data flow — target **8–12 elements**
-and **8–14 arrows**. If it grows past that, the classification has outgrown a fan-out;
-move it to a dedicated decision tree or DMN table.
+**密度**：该子模式比完整的数据流图更紧凑——目标是 **8–12 个元素**和 **8–14 条箭头**。如果超出这个范围，说明分类已不适合用扇出表达；把它移到专门的决策树或 DMN 表中。
 
-## DFD Levels
+## DFD 层级
 
-| Level | Name | What It Shows |
+| 层级 | 名称 | 展示内容 |
 |-------|------|---------------|
-| Context (Level 0) | System as single process | All external entities, all boundary-crossing data flows |
-| Level 1 | Major processes | Primary processes, data stores, flows between them |
-| Level 2 | Sub-processes | Decomposition of one Level 1 process into detail |
+| Context（Level 0） | 把系统作为单个处理过程 | 所有外部实体、所有跨边界的数据流 |
+| Level 1 | 主要处理过程 | 主要处理过程、数据存储及其间的流 |
+| Level 2 | 子处理过程 | 把一个 Level 1 处理过程分解到细节 |
 
-**Balancing rule**: Every data flow entering/leaving a parent process must appear in the child diagram.
+**平衡规则**：进入／离开父处理过程的每条数据流，都必须出现在子图中。
 
-For our purposes, most diagrams are **Level 1** — showing the major processing steps within the system boundary with numbered steps for the request lifecycle.
+就我们的用途而言，大多数图是 **Level 1**——展示系统边界内的主要处理步骤，并用编号步骤表示请求生命周期。
 
-## Common Anti-Patterns
+## 常见反模式
 
-| Anti-Pattern | Why It's Bad | Fix |
+| 反模式 | 为什么不好 | 修正 |
 |---|---|---|
-| **Unlabeled arrows** | Readers guess at data content | Label every arrow with data name |
-| **Entity-to-entity flow** | Data can't flow directly between externals | Route through a process |
-| **Data store-to-store flow** | Data can't teleport between stores | Route through a process |
-| **Black hole process** | Inputs but no outputs | Add output or remove process |
-| **Miracle process** | Outputs but no inputs | Add input or remove process |
-| **Control flow as data flow** | DFDs show data, not decisions | Keep conditionals out; use separate diagrams per path |
-| **Too many elements** | Cognitive overload beyond 15 elements | Decompose into sub-diagrams |
-| **Inconsistent naming** | Same data called different things | Use one name per data item everywhere |
-| **Mixing abstraction levels** | HTTP verbs mixed with business concepts | Pick one level per diagram |
+| **箭头未标注** | 读者只能猜测数据内容 | 给每条箭头标注数据名称 |
+| **实体到实体的流** | 数据不能在外部实体之间直接流动 | 经由处理过程 |
+| **数据存储到数据存储的流** | 数据不能在存储之间瞬移 | 经由处理过程 |
+| **黑洞处理过程** | 有输入但没有输出 | 添加输出或移除该处理过程 |
+| **奇迹处理过程** | 有输出但没有输入 | 添加输入或移除该处理过程 |
+| **把控制流当作数据流** | DFD 展示数据，不展示决策 | 不要放入条件判断；每条路径用单独的图 |
+| **元素过多** | 超过 15 个元素会造成认知过载 | 分解为子图 |
+| **命名不一致** | 同一数据有不同叫法 | 每个数据项在所有地方只用一个名称 |
+| **混用抽象层级** | HTTP 动词与业务概念混杂 | 每张图只选一个层级 |
 
-## Checklist
+## 检查清单
 
-Before finalizing a data flow diagram, verify:
+定稿数据流图之前，核实：
 
-- [ ] **Single story** — diagram shows one end-to-end lifecycle or pipeline
-- [ ] **≤15 total elements**, ≤20 arrows
-- [ ] **Every arrow labeled** with data being transmitted
-- [ ] **Every process named** with verb-noun format
-- [ ] **Numbered steps** with blue circles for temporal ordering
-- [ ] **No entity-to-entity or store-to-store flows** (everything routes through a process)
-- [ ] **Consistent flow direction** (left-to-right primary, top-to-bottom for persistence)
-- [ ] **External entities match C4 model** — same names from C1/C2/C3
-- [ ] **Legend included** explaining shapes, colors, line styles
-- [ ] **Title follows format**: `PROJECT — Data Flow: [Scenario Name]`
+- [ ] **单一故事**——图只展示一个端到端生命周期或管道
+- [ ] **元素总数 ≤15**，箭头 ≤20
+- [ ] **每条箭头都标注**了所传输的数据
+- [ ] **每个处理过程都命名**，采用动词-名词格式
+- [ ] **步骤已编号**，用蓝色圆圈表示时间顺序
+- [ ] **没有实体到实体或存储到存储的流**（一切都经由处理过程）
+- [ ] **流向一致**（主流向从左到右，持久化从上到下）
+- [ ] **外部实体与 C4 模型一致**——使用 C1/C2/C3 中的相同名称
+- [ ] **包含图例**，解释形状、颜色、线型
+- [ ] **标题符合格式**：`PROJECT — Data Flow: [Scenario Name]`

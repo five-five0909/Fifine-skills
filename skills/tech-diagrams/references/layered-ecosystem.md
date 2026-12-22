@@ -1,81 +1,81 @@
-# Layered Ecosystem Map Reference
+# 分层生态图参考
 
-> Deep reference for Layered Ecosystem diagrams that show how a product/framework sits within a larger technology stack. Supplements `diagram-types.md` with guidance from cloud platform models, analyst firm conventions, and strategic positioning patterns.
+> 分层生态（Layered Ecosystem）图的深度参考，这类图展示产品/框架在更大的技术栈中处于什么位置。本文补充 `diagram-types.md`，内容取自云平台模型、分析机构惯例和战略定位模式。
 >
-> **Sources**: Google Cloud Enterprise GenAI Blueprint, Forrester three-plane model, PlatformSpec.io canonical layers, AIMultiple agentic AI stack, Wardley mapping concepts, Gartner AI Control Plane.
+> **来源**：Google Cloud Enterprise GenAI Blueprint、Forrester 三平面模型、PlatformSpec.io 规范分层、AIMultiple agentic AI 技术栈、Wardley mapping 概念、Gartner AI Control Plane。
 
-## What is a Layered Ecosystem Map?
+## 什么是分层生态图？
 
-A layered ecosystem map shows **where a product/framework sits within a technology stack** using horizontal layers that represent abstraction levels, dependencies, or ownership boundaries. It answers: "How does this fit into the bigger picture?"
+分层生态图用代表抽象级别、依赖关系或归属边界的水平层，展示**产品/框架在技术栈中的位置**。它回答的问题是：“它如何融入全局？”
 
-- **Scope**: Full technology stack from infrastructure to application/user layer
-- **Primary elements**: Horizontal layers, services/components within layers, cross-cutting sidebars
-- **Audience**: Executives, practice leaders, sales — anyone needing to understand strategic positioning
-- **Key insight**: The diagram's value is in showing what you own vs. what you depend on vs. what customers bring
+- **范围**：从基础设施到应用/用户层的完整技术栈
+- **主要元素**：水平层、层内的服务/组件、横切侧栏
+- **受众**：高管、业务线负责人、销售，以及任何需要理解战略定位的人
+- **关键点**：这种图的价值在于展示你拥有什么、你依赖什么、客户自带什么
 
-## When to Use
+## 何时使用
 
-- **Product positioning**: Showing where your framework sits relative to cloud provider services
-- **Technology stack overview**: Full view from infrastructure up to application delivery
-- **Dependency mapping**: What layers depend on what
-- **Sales enablement**: Communicating value-add relative to existing customer investments
-- **Strategic planning**: Identifying gaps, overlaps, and build-vs-buy decisions
+- **产品定位**：展示你的框架相对于云服务商服务所处的位置
+- **技术栈总览**：从基础设施一直到应用交付的完整视图
+- **依赖映射**：哪些层依赖哪些层
+- **销售赋能**：说明相对于客户现有投资的附加价值
+- **战略规划**：识别缺口、重叠以及自建还是采购的决策
 
-## Core Elements
+## 核心元素
 
-| Element | Visual Treatment | Description |
+| 元素 | 视觉处理 | 说明 |
 |---------|-----------------|-------------|
-| **Layer** | Full-width horizontal band with label | Abstraction level (e.g., "Infrastructure", "AI Platform", "Application") |
-| **Service/Component** | Rounded rectangle within a layer | Individual technology or capability (e.g., "Cloud Run", "Agent Engine", "Model Armor") |
-| **Cross-cutting Concern** | Vertical sidebar spanning multiple layers | Capability that applies across layers (e.g., "Security", "Observability", "Governance") |
-| **Ownership indicator** | Color coding | Distinguishes "our layer" from "platform" from "customer" |
-| **Integration point** | Small connector icon between layers | Where layers interact — APIs, events, shared data |
+| **层** | 带标签的全宽水平带 | 抽象级别（例如 "Infrastructure"、"AI Platform"、"Application"） |
+| **服务/组件** | 层内的圆角矩形 | 单项技术或能力（例如 "Cloud Run"、"Agent Engine"、"Model Armor"） |
+| **横切关注点** | 跨越多个层的垂直侧栏 | 适用于多个层的能力（例如 "Security"、"Observability"、"Governance"） |
+| **归属标识** | 颜色编码 | 区分“我们的层”、“平台”和“客户” |
+| **集成点** | 层与层之间的小连接图标 | 各层交互的位置：API、事件、共享数据 |
 
-## Layer Composition Rules
+## 分层构图规则
 
-### Layer Count
-| Count | Use When |
+### 层数
+| 数量 | 适用情况 |
 |-------|----------|
-| 3 layers | Executive summary — maximum simplification |
-| 4–5 layers | Standard presentation — balances detail and clarity |
-| 6–7 layers | Technical deep dive — only with expert audience |
-| 8+ layers | Almost never — decompose into multiple diagrams instead |
+| 3 层 | 高管摘要：最大程度简化 |
+| 4–5 层 | 标准演示：兼顾细节与清晰 |
+| 6–7 层 | 技术深入讲解：仅面向专家受众 |
+| 8 层以上 | 几乎从不使用：改为拆成多张图 |
 
-### Layer Ordering
-- **Bottom**: Infrastructure / foundation (closest to hardware/cloud primitives)
-- **Middle**: Platform services, orchestration, shared capabilities
-- **Top**: Application layer, user-facing experiences, business logic
-- **Reading direction**: Bottom-up for "what supports what", top-down for "what the user sees first"
+### 层的顺序
+- **底部**：基础设施 / 基础（最接近硬件/云原语）
+- **中部**：平台服务、编排、共享能力
+- **顶部**：应用层、面向用户的体验、业务逻辑
+- **阅读方向**：自下而上表示“什么支撑什么”，自上而下表示“用户最先看到什么”
 
-### Layer Content
-- **3–7 items per layer** — enough to communicate capability without overwhelming
-- Items within a layer are **peers** (same abstraction level, same ownership tier)
-- If a layer has more than 7 items, consider splitting the layer or grouping related items
+### 层的内容
+- **每层 3–7 项**：足以传达能力，又不至于让人应接不暇
+- 同一层内的各项是**同级**的（相同抽象级别、相同归属层级）
+- 如果某层超过 7 项，考虑拆分该层或把相关项分组
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 推荐值 | 硬上限 |
 |--------|-------------|--------------|
-| Layers | 4–5 | 7 |
-| Items per layer | 3–5 | 7 |
-| Total items across all layers | 15–25 | 35 |
-| Cross-cutting sidebars | 1–2 | 3 |
-| Integration point annotations | 3–5 | 8 |
+| 层数 | 4–5 | 7 |
+| 每层项数 | 3–5 | 7 |
+| 所有层的总项数 | 15–25 | 35 |
+| 横切侧栏 | 1–2 | 3 |
+| 集成点注释 | 3–5 | 8 |
 
-## Layout Rules
+## 布局规则
 
-### Standard Layout
+### 标准布局
 ```
 ┌─────────────────────────────────────────────┐
-│  APPLICATION LAYER                          │  ← User-facing
+│  APPLICATION LAYER                          │  ← 面向用户
 │  ┌─────┐  ┌──────┐  ┌──────┐              │
 │  │App A│  │App B │  │App C │              │
 │  └─────┘  └──────┘  └──────┘              │
 ├─────────────────────────────────────────────┤
 │  PLATFORM SERVICES            ┌──────────┐ │
 │  ┌──────┐ ┌──────┐ ┌──────┐  │          │ │
-│  │Svc 1 │ │Svc 2 │ │Svc 3 │  │ SECURITY │ │  ← Cross-cutting
-│  └──────┘ └──────┘ └──────┘  │          │ │     sidebar
+│  │Svc 1 │ │Svc 2 │ │Svc 3 │  │ SECURITY │ │  ← 横切
+│  └──────┘ └──────┘ └──────┘  │          │ │     侧栏
 ├──────────────────────────────│          │─┤
 │  INFRASTRUCTURE               │          │ │
 │  ┌──────┐ ┌──────┐ ┌──────┐  │          │ │
@@ -84,47 +84,47 @@ A layered ecosystem map shows **where a product/framework sits within a technolo
 └─────────────────────────────────────────────┘
 ```
 
-### Spatial Rules
-- Layers span **full diagram width** — no partial layers
-- Items within a layer are **left-aligned or evenly distributed**
-- Cross-cutting sidebars sit on the **right edge** as a vertical bar
-- Layer labels on the **left side** outside the layer boundary, or as a bold header inside
+### 空间规则
+- 每层横跨**整张图的宽度**，不使用只占部分宽度的层
+- 层内各项**左对齐或均匀分布**
+- 横切侧栏位于**右边缘**，呈垂直条形
+- 层标签放在层边界外的**左侧**，或作为层内的粗体标题
 
-### Ownership Coloring
-- **Blue (#4285F4 family)**: Cloud provider / platform services you depend on
-- **Green (#34A853 family)** or **Orange (#F29900 family)**: Your value-add layer — what you build/own
-- **Grey (#9AA0A6 family)**: Customer-owned or third-party components
-- **Saturated color** for the focal layer (your product); **muted tones** for surrounding context
+### 归属配色
+- **蓝色（#4285F4 色系）**：你所依赖的云服务商 / 平台服务
+- **绿色（#34A853 色系）**或**橙色（#F29900 色系）**：你的增值层，即你构建/拥有的部分
+- **灰色（#9AA0A6 色系）**：客户拥有的组件或第三方组件
+- 焦点层（你的产品）用**饱和色**；周围的上下文用**柔和色调**
 
-### Emphasis Technique
-The layer where your product/framework lives should be visually prominent:
-- Slightly taller band height
-- Stronger border
-- Saturated fill color
-- Items within it labeled with more detail
+### 强调手法
+你的产品/框架所在的层在视觉上应当突出：
+- 层带高度略高
+- 边框更粗
+- 使用饱和填充色
+- 其中各项的标签更详细
 
-## Arrow Conventions
+## 箭头约定
 
-- **Vertical arrows between layers**: Show dependencies (lower layers support upper layers)
-- Use sparingly — implied by layer ordering. Only draw arrows when the dependency path is non-obvious
-- **Horizontal arrows within a layer**: Show peer interactions (generally avoid — clutters the diagram)
-- If showing data flow, use thin grey arrows with labels; don't let flow arrows dominate the layer structure
+- **层间垂直箭头**：表示依赖关系（下层支撑上层）
+- 谨慎使用，因为层的顺序已经隐含了依赖。只有依赖路径不明显时才画箭头
+- **层内水平箭头**：表示同级交互（一般应避免，会让图变得杂乱）
+- 如需展示数据流，使用带标签的灰色细箭头；不要让流向箭头盖过分层结构
 
-## Title Format
+## 标题格式
 
 `PROJECT — Technology Ecosystem [optional: for AUDIENCE]`
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正方法 |
 |-------------|-----|
-| Too many layers (8+) | Collapse related layers or split into multiple diagrams |
-| All layers same visual weight | Emphasize the focal layer (your product) with color and detail |
-| No ownership differentiation | Color-code by who owns/operates each layer |
-| Items at wrong abstraction level | Ensure items within a layer are true peers — don't mix "Kubernetes" and "Cloud Run" with "Python" |
-| Missing cross-cutting concerns | Security, observability, and governance typically span all layers — show as sidebars |
-| Arrows everywhere | Only draw dependency arrows when the relationship is non-obvious |
-| Generic labels | Use specific names ("Vertex AI Agent Engine", not "Agent Platform") |
-| No legend | Include a legend mapping colors to ownership tiers |
-| Mixing implementation and conceptual | Either show specific products (implementation) or capability categories (conceptual), not both |
-| Layer boundaries unclear | Use distinct background colors or clear separator lines between layers |
+| 层数过多（8 层以上） | 合并相关的层，或拆成多张图 |
+| 所有层的视觉权重相同 | 用颜色和细节强调焦点层（你的产品） |
+| 没有区分归属 | 按每层由谁拥有/运营进行颜色编码 |
+| 条目的抽象级别不对 | 确保层内各项是真正的同级；不要把 "Kubernetes" 和 "Cloud Run" 与 "Python" 混在一起 |
+| 缺少横切关注点 | 安全、可观测性和治理通常跨越所有层，用侧栏展示 |
+| 到处都是箭头 | 只有关系不明显时才画依赖箭头 |
+| 标签过于笼统 | 使用具体名称（"Vertex AI Agent Engine"，而不是 "Agent Platform"） |
+| 没有图例 | 加入说明颜色与归属层级对应关系的图例 |
+| 混用实现与概念 | 要么展示具体产品（实现），要么展示能力类别（概念），不要两者兼有 |
+| 层边界不清晰 | 层与层之间使用不同的背景色或清晰的分隔线 |

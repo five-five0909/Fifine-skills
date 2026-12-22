@@ -1,43 +1,41 @@
-# 2026 Nature Sample Observations
+# 2026 年 Nature 样本观察
 
-This note captures page-level figure patterns observed from a local 2026 sample of `Nature`
-papers, plus one `Nature Biomedical Engineering` paper used as a clinical / ML-adjacent
-cross-check.
+本笔记记录从本地 2026 年 `Nature` 论文样本中观察到的页面级图模式，另有一篇 `Nature Biomedical Engineering` 论文用作临床/ML 相关方向的交叉核对。
 
-Sampled figure sources:
+抽样的图来源：
 
-- `s41586-026-10408-8` — wide schematic-led materials figure with supporting quant panels
-- `s41586-026-10426-6` — dark whole-brain image plate with repeated views
-- `s41586-026-10393-y` — clinical triptych: longitudinal lines, forest plots, summary bars
-- `s41586-026-10257-5` — dense categorical stacked-area panels with direct labels
-- `s41586-026-10439-1` — asymmetric genomics figure with one dominant circular panel
-- `Expert-level detection of pathologies...` — compact medical / ML figure conventions
+- `s41586-026-10408-8` — 示意图主导的宽幅材料图，配有支持性定量 panel
+- `s41586-026-10426-6` — 重复多视图的暗色全脑图像版
+- `s41586-026-10393-y` — 临床三段式图：纵向折线、森林图、汇总柱状图
+- `s41586-026-10257-5` — 密集的分类堆叠面积 panel，采用直接标注
+- `s41586-026-10439-1` — 非对称基因组学图，有一个占主导的环形 panel
+- `Expert-level detection of pathologies...` — 紧凑的医学/ML 图惯例
 
-## Archetype 1: Schematic-led composite
+## 原型 1：示意图主导的组合图
 
-Seen in the printable meta-assemblies paper.
+见于可打印超组装体（meta-assemblies）论文。
 
-Actionable rules:
+可执行规则：
 
-- Let the schematic occupy roughly `45–60%` of figure height.
-- Use the **same physical/material palette** in the supporting plots; do not switch to generic method colors below the schematic.
-- Zoom callouts should use one repeated accent style across the figure, for example a single dashed red outline family.
-- Reserve at least one supporting panel for a real-world photograph or experimental snapshot when the story needs scale validation.
-- Supporting quantitative panels should be smaller, cleaner and less saturated than the schematic so the eye reads the page in the intended order.
+- 让示意图占图高的大约 `45–60%`。
+- 在支持性图中使用**相同的物理/材料配色**；不要在示意图下方改用通用的方法配色。
+- 放大引出框在整张图中应使用一种重复的强调样式，例如统一的红色虚线轮廓。
+- 当叙事需要验证尺度时，至少留出一个支持性 panel 放真实照片或实验快照。
+- 支持性定量 panel 应比示意图更小、更干净、饱和度更低，让视线按预期顺序阅读页面。
 
-## Archetype 2: Dark image plate
+## 原型 2：暗色图像版
 
-Seen in the astrocyte brain-network figure.
+见于星形胶质细胞脑网络图。
 
-Actionable rules:
+可执行规则：
 
-- Use a black facecolor only for the image plate region, not for the whole page.
-- Pair grayscale context with one or two fluorescent channels; the sample repeatedly used cyan and magenta.
-- Keep crops, scale bars and view boxes geometrically consistent across rows and columns.
-- Use white gutters and white scale bars so the plate stays legible after print/export compression.
-- Put row labels and channel labels directly on the image plate; avoid detached legends.
+- 只在图像版区域使用黑色背景（facecolor），不要用于整个页面。
+- 用灰度背景搭配一到两个荧光通道；样本中反复使用青色和品红色。
+- 裁剪图、比例尺和视图框在各行各列之间保持几何一致。
+- 使用白色间隔和白色比例尺，让图像版在印刷/导出压缩后仍清晰可辨。
+- 把行标签和通道标签直接放在图像版上；避免分离的图例。
 
-Recommended accent set for this modality:
+这种模态的推荐强调色组：
 
 ```python
 CYAN = "#22D7E6"
@@ -45,68 +43,68 @@ MAGENTA = "#FF2AD4"
 GREY_CONTEXT = "#B8B8B8"
 ```
 
-## Archetype 3: Clinical triptych
+## 原型 3：临床三段式图
 
-Seen in the OTOF gene-therapy paper.
+见于 OTOF 基因治疗论文。
 
-Actionable rules:
+可执行规则：
 
-- Top row: line plots or longitudinal summaries, usually sharing one legend strip above the row.
-- Middle row: forest-plot style effects with a dashed vertical reference line and light category bands.
-- Bottom row: compact summary bars, often binary or stacked-percentage bars.
-- Keep columns semantically parallel. If the first column is `ABR`, the next columns should reuse the same row logic rather than introducing a new layout.
-- Baseline / reference series can be black or dark grey; follow-up or intervention groups can use a restrained warm/cool sequence.
+- 顶行：折线图或纵向汇总，通常在该行上方共用一条图例带。
+- 中行：森林图式的效应展示，带垂直虚线参考线和浅色类别条带。
+- 底行：紧凑的汇总柱状图，通常是二分类或百分比堆叠柱状图。
+- 各列在语义上保持平行。如果第一列是 `ABR`，后面各列应复用相同的行逻辑，而不是引入新布局。
+- 基线/参考系列可用黑色或深灰色；随访或干预组可用克制的暖色/冷色序列。
 
-Recommended design signal:
+推荐的设计信号：
 
-- Legends belong outside the data region when there are many timepoints.
-- Group bands in forest plots should be pale and subordinate, never more salient than the confidence intervals.
+- 时间点较多时，图例应放在数据区之外。
+- 森林图中的分组条带应浅淡且处于从属地位，绝不能比置信区间更醒目。
 
-## Archetype 4: Dense categorical physical-science panel
+## 原型 4：密集分类的物理科学 panel
 
-Seen in the condensation-sequence figure.
+见于凝聚序列图。
 
-Actionable rules:
+可执行规则：
 
-- Direct-label regions when the plot has many semantically intrinsic categories.
-- Use hatching or texture overlays when neighboring fills are close in luminance or may print poorly.
-- Reuse the exact same axis limits and panel geometry across the full grid.
-- Prefer embedded labels over a detached mega-legend when each panel repeats the same categorical structure.
+- 当图中有许多语义上固有的类别时，直接标注各区域。
+- 当相邻填充的亮度接近，或打印效果可能不佳时，使用填充纹理（hatching）或纹理叠加。
+- 在整个网格中复用完全相同的坐标轴范围和 panel 几何。
+- 当每个 panel 重复相同的类别结构时，优先使用内嵌标签，而不是分离的巨型图例。
 
-## Archetype 5: Asymmetric mixed-modality figure
+## 原型 5：非对称混合模态图
 
-Seen in the rediploidization genomics figure.
+见于再二倍体化（rediploidization）基因组学图。
 
-Actionable rules:
+可执行规则：
 
-- Do not force equal panel sizes. Let the biologically central panel dominate.
-- Use small supporting plots around the hero panel to answer narrower questions.
-- Keep a tight, reused color mapping across all modalities, for example `wave 1 / wave 2 / wave 3` or `baseline / highlight / neutral`.
-- Use whitespace and alignment, not decorative frames, to signal grouping.
+- 不要强求 panel 等大。让生物学上居于中心的 panel 占主导。
+- 在主 panel 周围使用小型支持性图，回答更具体的问题。
+- 在所有模态中保持紧凑且复用的颜色映射，例如 `wave 1 / wave 2 / wave 3` 或 `baseline / highlight / neutral`。
+- 用留白和对齐表示分组，不用装饰性边框。
 
-## Cross-cutting Nature rules from the sample
+## 样本中贯穿各类图的 Nature 规则
 
-- Panel labels are small bold lowercase letters near the top-left corner, not large badges.
-- Figure pages are narrative, not dashboard-like. A dominant panel is normal.
-- Legends are often omitted if direct labeling is possible.
-- Background discipline matters more than ornament. White for charts, black only for image plates.
-- Saturated colors are used sparingly and usually mean either a true experimental channel or a highlighted subgroup.
-- When several modalities coexist, keep axis-heavy plots visually quieter than schematics or imaging panels.
-- Gutters are slightly larger when dark panels touch light panels or when modalities change.
+- Panel 标签是靠近左上角的小号粗体小写字母，不是大徽章。
+- 图页是叙事性的，不像仪表盘。有一个占主导的 panel 很正常。
+- 能直接标注时，图例常被省略。
+- 背景的克制比装饰更重要。图表用白色，只有图像版用黑色。
+- 高饱和颜色用得很少，通常表示真实的实验通道或突出显示的亚组。
+- 多种模态并存时，让坐标轴较多的图在视觉上比示意图或成像 panel 更安静。
+- 当暗色 panel 与浅色 panel 相邻，或模态发生变化时，间隔略大一些。
 
-## Palette guidance by modality
+## 按模态划分的配色指导
 
-- Materials / mechanism pages:
-  `aqua`, `teal`, `lilac`, `soft violet`, with one red accent for callouts only.
-- Imaging plates:
-  `black` + `grey context` + `cyan` + `magenta`.
-- Clinical quantitative figures:
-  `black baseline`, then restrained warm/cool follow-up hues, with pale group shading.
-- Genomics / systems figures:
-  `neutral greys` plus one `red family` and one `blue family` for highlighted biological states.
+- 材料/机制页面：
+  `aqua`、`teal`、`lilac`、`soft violet`，另有一种仅用于引出框的红色强调色。
+- 成像图像版：
+  `black` + `grey context` + `cyan` + `magenta`。
+- 临床定量图：
+  `black baseline`，然后是克制的暖色/冷色随访色调，并配浅色分组底纹。
+- 基因组学/系统图：
+  `neutral greys` 加一个 `red family` 和一个 `blue family`，用于突出显示的生物学状态。
 
-## What not to copy blindly
+## 不要盲目照搬的内容
 
-- Do not import a bright multi-hue palette just because one sampled physical-science figure used many fills. That only works when the categories are intrinsic phases/materials and directly labeled.
-- Do not place all Nature figures on black backgrounds; that was specific to the imaging plate archetype.
-- Do not force a legend into every panel. Many sampled figures read better with direct labels or one shared legend strip.
+- 不要仅仅因为某张抽样的物理科学图用了许多填充色，就引入明亮的多色相配色。这只在类别是固有的相/材料且直接标注时才有效。
+- 不要把所有 Nature 图都放在黑色背景上；这是图像版原型特有的做法。
+- 不要在每个 panel 中强塞图例。许多抽样图采用直接标注或一条共享图例带时更易读。

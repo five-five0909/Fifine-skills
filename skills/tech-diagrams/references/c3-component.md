@@ -1,104 +1,104 @@
-# C3 — Component Diagram Reference
+# C3 — 组件图参考（Component Diagram）
 
-> Deep reference for C3 Component diagrams. Supplements `diagram-types.md` with authoritative guidance from Simon Brown's C4 model, Visual C4 best practices, and multi-agent architecture patterns.
+> C3 组件图的深度参考。补充 `diagram-types.md`，提供来自 Simon Brown 的 C4 模型、Visual C4 最佳实践和多 agent 架构模式的权威指引。
 >
-> **Sources**: c4model.com, Simon Brown GOTO 2024 talk, Visual C4, Revision.app, LangChain multi-agent patterns, Zylos orchestration research.
+> **来源**：c4model.com、Simon Brown GOTO 2024 演讲、Visual C4、Revision.app、LangChain 多 agent 模式、Zylos 编排研究。
 
-## What is a C3 Diagram?
+## 什么是 C3 图？
 
-A C3 component diagram zooms into **a single container** from C2. The outer boundary IS the container. Everything inside is a **component** — a grouping of related functionality encapsulated behind a well-defined interface. Everything outside is a **supporting element** that components interact with.
+C3 组件图放大 C2 中的**单个容器**。外层边界**就是**该容器。内部的一切都是**组件**——封装在明确定义的接口之后的一组相关功能。外部的一切都是组件与之交互的**支撑元素**。
 
-- **Scope**: One container (one deployable unit)
-- **Primary elements**: Components within the container
-- **Supporting elements**: Other containers (same system), external systems, people
-- **Audience**: Software architects and developers (not business stakeholders)
+- **范围**：一个容器（一个可部署单元）
+- **主要元素**：容器内的组件
+- **支撑元素**：其他容器（同一系统）、外部系统、人
+- **受众**：软件架构师和开发者（不是业务利益相关者）
 
-## What is a "Component"?
+## 什么是“组件（Component）”？
 
-Per Simon Brown: a component is **one level of abstraction above code**. It groups code-level building blocks into a coherent, named unit with a clear responsibility.
+按 Simon Brown 的定义：组件是**比代码高一级的抽象**。它把代码级构件归并为一个连贯、有名称、职责清晰的单元。
 
-| Language | Component maps to |
+| 语言 | 组件对应 |
 |----------|-------------------|
-| Java/C# | Collection of classes behind an interface |
-| TypeScript/JS | A module (logical grouping of related exports) |
-| Python | A package or module with a clear public interface |
-| Go | A package |
+| Java/C# | 接口背后的一组类 |
+| TypeScript/JS | 一个模块（相关导出的逻辑分组） |
+| Python | 具有清晰公共接口的包或模块 |
+| Go | 一个包 |
 
-**Components are NOT:**
-- Individual classes, functions, or files
-- Utility/helper modules
-- DTOs or configuration objects
-- Every single module in the codebase
+**以下不是组件：**
+- 单个类、函数或文件
+- 工具/辅助模块
+- DTO 或配置对象
+- 代码库中的每一个模块
 
-## Element Count and Granularity
+## 元素数量与粒度
 
-**Sweet spot: 5–15 components per diagram.** (Max 20 hard limit.)
+**最佳区间：每张图 5–15 个组件。**（硬性上限 20。）
 
-- Fewer than 5 → fold into C2
-- More than 15 → split by functional area, flow, or team ownership
-- Ask: "Would a developer need to know about this component to understand the high-level internal structure?" If no, omit it.
-- Only show **architecturally significant** building blocks
+- 少于 5 个 → 并入 C2
+- 多于 15 个 → 按功能领域、流程或团队归属拆分
+- 问自己：“开发者需要了解这个组件，才能理解高层内部结构吗？”如果不需要，就省略。
+- 只展示**在架构上重要**的构件
 
-## Labeling Convention
+## 标签约定
 
-Every element on a C3 diagram needs **three pieces of information**:
+C3 图上的每个元素都需要**三项信息**：
 
-1. **Name**: Short, descriptive (e.g., "Root Agent", "LiteLLM Proxy")
-2. **Technology/Type**: Implementation technology or stereotype (e.g., "Google ADK LlmAgent", "OpenAI-compatible router")
-3. **Description/Responsibility**: One sentence on what it does (e.g., "Classifies intent and routes to specialist sub-agents")
+1. **名称**：简短、描述性（例如 "Root Agent"、"LiteLLM Proxy"）
+2. **技术/类型**：实现技术或构造型（例如 "Google ADK LlmAgent"、"OpenAI-compatible router"）
+3. **描述/职责**：一句话说明它做什么（例如 "Classifies intent and routes to specialist sub-agents"）
 
-Every **arrow** needs:
-1. **Verb phrase**: What the interaction does ("Delegates data queries to", "Queries bot APIs")
-2. **Technology** (optional): Protocol or mechanism ("[REST API]", "[ADK delegation]", "[in-process]")
+每个**箭头**都需要：
+1. **动词短语**：该交互做什么（"Delegates data queries to"、"Queries bot APIs"）
+2. **技术**（可选）：协议或机制（"[REST API]"、"[ADK delegation]"、"[in-process]"）
 
-## Layout Rules
+## 布局规则
 
-### Spatial Arrangement
-- **Entry points at top or left** — controllers, routers, orchestrators
-- **Data stores and external integrations at bottom or right**
-- **Group related components spatially** — components that collaborate heavily should be near each other
-- **Align to an implicit grid** — even in freeform layouts, grid alignment improves readability
-- **The container boundary is the primary visual frame** — draw it explicitly with name + technology label
+### 空间安排
+- **入口放在顶部或左侧** — 控制器、路由器、编排器
+- **数据存储和外部集成放在底部或右侧**
+- **在空间上把相关组件归在一起** — 协作密切的组件应彼此靠近
+- **对齐到隐式网格** — 即使是自由布局，网格对齐也能提升可读性
+- **容器边界是主要的视觉框架** — 明确画出，并标注名称 + 技术
 
-### Flow Direction
-- **Top-to-bottom or left-to-right** for the primary request flow
-- **Consistent direction within the diagram** — don't mix left-to-right in one part and right-to-left in another
-- For agent architectures: orchestrator at top, specialist agents in middle, infrastructure at bottom, external systems on the right
+### 流向
+- 主请求流采用**从上到下或从左到右**
+- **图内方向一致** — 不要一部分从左到右，另一部分从右到左
+- 对于 agent 架构：编排器在顶部，专家 agent 在中间，基础设施在底部，外部系统在右侧
 
-### Shared Infrastructure
-- **External shared infrastructure** (Redis, message queues, databases) → outside the container boundary
-- **Internal shared infrastructure** (in-process cache, logging, proxy) → inside boundary but positioned to the side or bottom, out of the main flow
-- Draw shared elements **once** and route multiple arrows to them — never duplicate
+### 共享基础设施
+- **外部共享基础设施**（Redis、消息队列、数据库）→ 容器边界外
+- **内部共享基础设施**（进程内缓存、日志、代理）→ 边界内，但放在侧边或底部，避开主流程
+- 共享元素只画**一次**，把多个箭头引向它——绝不重复
 
-## Arrow Best Practices
+## 箭头最佳实践
 
-- **Every arrow MUST have a label** — unlabeled arrows are the #1 source of confusion
-- **Unidirectional arrows** in the direction of the call/request, not the data return
-- **Minimize crossings** — rearrange layout to prevent crossings; if unavoidable, split the diagram
-- **Eliminate trivial arrows** — if every component uses logging, don't draw that arrow
-- **Line style convention:**
-  - Solid → synchronous call / direct invocation
-  - Dashed → asynchronous, delegation, or infrastructure relationship
-- **Arrow direction follows the request**, not the data return
+- **每个箭头都必须有标签** — 无标签箭头是造成困惑的头号原因
+- **单向箭头**，方向为调用/请求方向，而不是数据返回方向
+- **尽量减少交叉** — 重新排布布局以避免交叉；如无法避免，拆分该图
+- **去掉琐碎箭头** — 如果每个组件都使用日志，就不要画那个箭头
+- **线型约定：**
+  - 实线 → 同步调用 / 直接调用
+  - 虚线 → 异步、委派或基础设施关系
+- **箭头方向跟随请求**，而不是数据返回
 
-## Agent-Specific Patterns
+## agent 专用模式
 
-When the container hosts a multi-agent system, apply these additional conventions:
+当容器承载多 agent 系统时，还要应用以下约定：
 
-### Element Types
-Use the technology/type label to distinguish:
+### 元素类型
+用技术/类型标签来区分：
 
-| Element | Type Label | Position |
+| 元素 | 类型标签 | 位置 |
 |---------|-----------|----------|
-| Orchestrator/Root Agent | `[Orchestrator Agent]` or `[LlmAgent]` | Top-center, prominent |
-| Specialist/Sub-Agent | `[Sub-Agent]` or `[Agent]` | Middle row, near their external targets |
-| Tool group | `[Tool]` or `[Tools]` | Grouped near owning agent |
-| Infrastructure (proxy, state) | `[Infrastructure]` | Bottom or side |
-| External system | (same as C2 cards) | Outside boundary, right side |
+| 编排器/Root Agent | `[Orchestrator Agent]` 或 `[LlmAgent]` | 顶部居中，突出 |
+| 专家/Sub-Agent | `[Sub-Agent]` 或 `[Agent]` | 中间行，靠近其外部目标 |
+| 工具组 | `[Tool]` 或 `[Tools]` | 归在所属 agent 附近 |
+| 基础设施（代理、状态） | `[Infrastructure]` | 底部或侧边 |
+| 外部系统 | （与 C2 卡片相同） | 边界外，右侧 |
 
-### Orchestration Patterns to Show
+### 要展示的编排模式
 
-**Hierarchical (Supervisor/Worker)** — most common for production agent systems:
+**层级式（Supervisor/Worker）** — 生产级 agent 系统中最常见：
 ```
         Root Agent
        /          \
@@ -107,92 +107,85 @@ Use the technology/type label to distinguish:
   External A    External B
 ```
 
-Position the supervisor/root at top, workers below, externals on the right.
+把 supervisor/root 放在顶部，worker 放在下方，外部系统放在右侧。
 
-**Two-step delegation** — when one agent delegates to another before calling external:
+**两步委派** — 一个 agent 在调用外部之前先委派给另一个 agent：
 ```
   Forecasting Agent --step 1--> MSTR Agent --> MicroStrategy
        |
        +--step 2--> Databricks
 ```
-Label steps explicitly ("Step 1: ...", "Step 2: ...") so the orchestration order is clear.
+明确标注步骤（"Step 1: ..."、"Step 2: ..."），使编排顺序清晰。
 
-### Tool Ownership
-- Draw tools **grouped near their owning agent** (or note tool count in the agent's type label: "Sub-Agent — 7 bot tools")
-- If tools are individually significant, show them as separate components with `[Tool]` type
-- If tools are a homogeneous group (e.g., 7 MSTR bot tools that all work the same way), represent as a single card with a count
+### 工具归属
+- 把工具画在**所属 agent 附近并归为一组**（或在 agent 的类型标签中注明工具数量："Sub-Agent — 7 bot tools"）
+- 如果各工具单独看也很重要，把它们展示为 `[Tool]` 类型的独立组件
+- 如果工具是同质的一组（例如 7 个工作方式相同的 MSTR bot 工具），用一张带数量的卡片表示
 
-### LLM Routing
-- An LLM proxy/router (like LiteLLM) is an **infrastructure component** inside the container
-- The actual LLM endpoint (Azure OpenAI, Claude API) is an **external system** outside the boundary
-- Show: Agent → LLM Proxy → External LLM Endpoint
+### LLM 路由
+- LLM 代理/路由器（如 LiteLLM）是容器内的**基础设施组件**
+- 实际的 LLM 端点（Azure OpenAI、Claude API）是边界外的**外部系统**
+- 展示：Agent → LLM Proxy → External LLM Endpoint
 
-### Agent Roster (stakeholder) variant
+### agent 成员清单（Agent Roster，利益相关者）变体
 
-A **stakeholder-facing "roster" mode** of the same supervisor/worker topology
-above — for sponsors and delivery leads, not just developers. It answers "who is
-on the agent team, what does each own, and what are we building?" Use it when the
-point is scope and ownership rather than internal wiring.
+上述 supervisor/worker 拓扑的一种**面向利益相关者的“roster（成员清单）”模式**——
+面向发起人和交付负责人，而不只是开发者。它回答“agent 团队里有谁，各自负责什么，
+我们在构建什么？”当重点是范围和归属而不是内部连线时使用。
 
-Differences from the standard developer C3 layout:
+与标准的开发者版 C3 布局的区别：
 
-- **Symmetric fan, one system.** One supervisor top-center; specialists in an
-  evenly spaced, equal-sized fan (e.g. a **2×3 grid for 6**) — peers, never
-  staggered or unequal in size. Enclose the supervisor **and** all specialists in
-  a **single** system-boundary zone so the "one system" reading is unmissable.
-- **Uniform delegation arrows.** One arrow from the supervisor to each
-  specialist, all labeled identically ("Supervises / routes to") or annotated once
-  for the whole fan. Do **not** invent a distinct verb per arrow — uniform arrows
-  reinforce "one team" (this deliberately relaxes the verb-variety norm above).
-- **Two-field specialist card body.** Each specialist carries exactly two labeled
-  micro-rows instead of a one-line responsibility. **The two field labels are
-  supplied per prompt** to fit the domain (e.g. "Owns / Uses",
-  "Capability / Inputs", "Scope / Reconciles") — there is no fixed pair.
-- **Build-scope emphasis.** Mark net-new agents with the **Status badge**
-  primitive (lifecycle family: `NEW`/`BUILD` vs `EXISTING`; see
-  `styles/google-cloud.md` → Shared Visual Primitives) and include the matching
-  legend row. The legend is what kills the "are these external integrations?"
-  ambiguity — do not redefine the colors here.
-- **Data sources recede.** Show the systems specialists read as **muted
-  supporting/external cards outside the boundary** (grey, `EXTERNAL`/`EXISTING`),
-  using the standard product-card grammar — **not** a new "chip" style (per
-  best-practices §7 single-card-grammar rule). Keeping them subordinate keeps the
-  agents-we-build in the foreground.
+- **对称扇形，一个系统。** 一个 supervisor 位于顶部居中；专家 agent 以等间距、等大小
+  的扇形排列（例如 **6 个用 2×3 网格**）——彼此平级，绝不错落或大小不一。把
+  supervisor **和**所有专家 agent 包在**单一**的系统边界区域内，让“一个系统”的读法
+  一目了然。
+- **统一的委派箭头。** supervisor 到每个专家 agent 各一个箭头，全部使用相同标签
+  （"Supervises / routes to"），或为整个扇形只标注一次。**不要**为每个箭头发明不同的
+  动词——统一的箭头强化“一个团队”（这里有意放宽上文的动词多样性规范）。
+- **两字段的专家卡片正文。** 每个专家 agent 恰好带两个有标签的小行，而不是一行职责
+  描述。**这两个字段标签由每次的 prompt 提供**，以适配领域（例如 "Owns / Uses"、
+  "Capability / Inputs"、"Scope / Reconciles"）——没有固定的配对。
+- **强调构建范围。** 用**状态徽章（Status badge）**原语标记全新的 agent（生命周期组：
+  `NEW`/`BUILD` 对 `EXISTING`；见 `styles/google-cloud.md` → 共享视觉原语（Shared Visual
+  Primitives）），并包含对应的图例行。消除“这些是外部集成吗？”歧义的正是图例——不要
+  在这里重新定义颜色。
+- **数据源后退。** 把专家 agent 读取的系统展示为**边界外弱化的支撑/外部卡片**（灰色，
+  `EXTERNAL`/`EXISTING`），使用标准产品卡片语法——**不要**新造 “chip” 样式（依据
+  best-practices §7 的单一卡片语法规则）。让它们保持从属，使我们构建的 agent 处于前景。
 
-**Density**: 1 supervisor + 4–6 (≤8) specialists; beyond 8, split into sub-teams.
+**密度**：1 个 supervisor + 4–6（≤8）个专家 agent；超过 8 个则拆成子团队。
 
-**Routing**: use this roster mode for **static agent ownership/scope**; use a
-**Sequence** diagram for interaction order, **Data Flow** for data paths, and the
-**Use Case Map** for capability/status coverage.
+**选用**：本成员清单模式用于**静态的 agent 归属/范围**；交互顺序用 **Sequence** 图，
+数据路径用 **Data Flow**，能力/状态覆盖用 **Use Case Map**。
 
-## Common Anti-Patterns
+## 常见反模式
 
-1. **Mixing abstraction levels** — showing both agents (components) and individual tool functions (code) on the same diagram
-2. **Missing container boundary** — forgetting to draw the outer container box
-3. **Missing labels** — boxes or arrows without descriptions
-4. **Every class is a component** — C3 is NOT a UML class diagram
-5. **Missing supporting elements** — showing internal components without the external systems they connect to
-6. **Too many arrows** — if everything connects to everything, components are too granular; merge them
-7. **Creating C3 when unnecessary** — Simon Brown: "Only create component diagrams if they add value"
+1. **混用抽象层级** — 在同一张图上既展示 agent（组件）又展示单个工具函数（代码）
+2. **缺少容器边界** — 忘记画外层的容器框
+3. **缺少标签** — 方框或箭头没有描述
+4. **把每个类都当作组件** — C3 **不是** UML 类图
+5. **缺少支撑元素** — 展示内部组件，却没有展示它们连接的外部系统
+6. **箭头过多** — 如果所有东西都连接所有东西，说明组件粒度太细；合并它们
+7. **在不必要时创建 C3** — Simon Brown："Only create component diagrams if they add value"（只有在组件图能带来价值时才创建）
 
-## When to Split
+## 何时拆分
 
-Split a single C3 into multiple diagrams when:
-- **>15 components** — split by functional area or domain boundary
-- **Distinct flows** — e.g., "user request" flow vs "background processing" flow
-- **Different team ownership** — each team's component group gets its own diagram
-- **Pair with Dynamic diagrams** — static C3 showing all components + Dynamic diagrams tracing specific scenarios
+在以下情况把单张 C3 拆成多张图：
+- **>15 个组件** — 按功能领域或领域边界拆分
+- **流程截然不同** — 例如“用户请求”流程与“后台处理”流程
+- **团队归属不同** — 每个团队的组件组各有一张图
+- **与动态图配对** — 用静态 C3 展示所有组件 + 用动态图追踪具体场景
 
-## Checklist
+## 检查清单
 
-Before finalizing a C3 diagram, verify:
+C3 图定稿前确认：
 
-- [ ] Container boundary drawn and labeled (name + technology)
-- [ ] Every component has name, technology/type, and responsibility
-- [ ] Every arrow has a verb-phrase label (+ optional protocol)
-- [ ] Only architecturally significant components shown (5–15)
-- [ ] Supporting elements (other containers, external systems) shown outside boundary
-- [ ] Layout follows logical flow (top-to-bottom or left-to-right)
-- [ ] Arrow crossings minimized through positioning
-- [ ] Legend included if custom notation is used
-- [ ] Answers: "What are the major building blocks inside this container?"
+- [ ] 已画出容器边界并加标签（名称 + 技术）
+- [ ] 每个组件都有名称、技术/类型和职责
+- [ ] 每个箭头都有动词短语标签（+ 可选协议）
+- [ ] 只展示在架构上重要的组件（5–15 个）
+- [ ] 支撑元素（其他容器、外部系统）展示在边界外
+- [ ] 布局遵循逻辑流向（从上到下或从左到右）
+- [ ] 通过调整位置尽量减少箭头交叉
+- [ ] 如使用自定义标记，已包含图例
+- [ ] 能回答：“这个容器内部有哪些主要构件？”

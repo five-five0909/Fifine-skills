@@ -1,6 +1,6 @@
 ---
 name: fifine-file-naming-organizer
-description: 'Use this skill when the user creates a file or folder that should follow the 【状态标签】+YYYYMMDD+核心信息+版本号 convention, or asks to audit, tidy, unify, version-bump, or rename existing files and folders. Trigger: /fifine-file-naming-organizer, file naming, naming convention, folder structure, rename files, 整理文件, 整理文件夹, 命名规范, 文件重命名, 状态标签, 版本号, 定稿锁定. Produces compliance diagnostics, proposed target names, and an executed rename/move plan with mapping log and rollback. Not for research-PDF title renaming — use fifine-pdf-ref-rename; not for literature topic buckets — use fifine-pdf-ref-classify.'
+description: '当用户新建的文件或文件夹应遵循“【状态标签】+YYYYMMDD+核心信息+版本号”规范，或要求对现有文件和文件夹做体检、整理、统一、升版本或重命名时使用。触发词：/fifine-file-naming-organizer、file naming、naming convention、folder structure、rename files、整理文件、整理文件夹、命名规范、文件重命名、状态标签、版本号、定稿锁定。产出合规诊断、建议的目标名称，以及附带映射日志和回滚能力的重命名/移动执行方案。不适用于按标题重命名研究文献 PDF（改用 fifine-pdf-ref-rename），也不适用于按主题归类文献（改用 fifine-pdf-ref-classify）。'
 ---
 
 # 文件与文件夹命名整理
@@ -12,7 +12,7 @@ description: 'Use this skill when the user creates a file or folder that should 
 
 依赖：Python 3.7+ 标准库，无需安装任何第三方包。
 
-## Trigger check
+## 触发检查
 
 本 skill 只在两类需求下生效：①新建文件/文件夹需要按上述公式命名；②需要体检、统一、改名或升降级存量的文件与目录。
 
@@ -133,7 +133,7 @@ plan 条目格式：`{"old_path", "new_name", "new_dir"(可选)}`。不给 `new_
 | 日期无法确定 | 用文件 mtime 或上级目录日期作候选，并在 `依据` 列写明来源 |
 | 用户只要求「给个名字」 | 停在模式 A，不要调用脚本 |
 
-## Final response
+## 最终回复
 
 报告以下要点，不要只说「整理完成」：
 

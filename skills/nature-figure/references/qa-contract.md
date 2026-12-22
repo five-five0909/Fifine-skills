@@ -1,92 +1,85 @@
-# QA Contract
+# QA 契约
 
-Use this before final delivery, before a revision package, and whenever the figure
-contains microscopy, blots, gels, clinical subgroup analysis, or statistical claims.
-Journal rules change, so verify the latest target journal author guide for final
-submission. The values below are conservative defaults for Nature-family style work.
+在最终交付之前、提交返修材料之前，以及图中包含显微图像、印迹、凝胶、临床亚组分析或统计论断时，使用本参考。期刊规则会变化，因此最终投稿时要核实目标期刊最新的作者指南。以下数值是面向 Nature 系列风格工作的保守默认值。
 
-## Current official references to verify
+## 需要核实的现行官方参考
 
-- Nature research figure guide: `https://research-figure-guide.nature.com/`
-- Nature building/exporting panels: `https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/`
-- Nature preparing figures/specifications: `https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/`
-- Nature initial submission and statistics guidance: `https://www.nature.com/nature/for-authors/initial-submission`
-- Nature formatting guide: `https://www.nature.com/nature/for-authors/formatting-guide`
-- Journal of Cell Biology figure/video guidelines for microscopy-oriented image QA: `https://rupress.org/jcb/pages/fig-vid-guidelines`
-- Elsevier/Cell-family image-manipulation baseline: `https://www.sciencedirect.com/journal/the-cell-surface/publish/guide-for-authors`
+- Nature 研究图指南：`https://research-figure-guide.nature.com/`
+- Nature 制作/导出 panel：`https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/`
+- Nature 图的准备/规格：`https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/`
+- Nature 首次投稿与统计指南：`https://www.nature.com/nature/for-authors/initial-submission`
+- Nature 格式指南：`https://www.nature.com/nature/for-authors/formatting-guide`
+- Journal of Cell Biology 图/视频指南，用于以显微为主的图像 QA：`https://rupress.org/jcb/pages/fig-vid-guidelines`
+- Elsevier/Cell 系列图像处理基准：`https://www.sciencedirect.com/journal/the-cell-surface/publish/guide-for-authors`
 
-## Pre-submission checklist
+## 投稿前清单
 
-| Check | Pass condition |
+| 检查项 | 通过条件 |
 |---|---|
-| Core conclusion | One-sentence claim exists and every panel maps to it |
-| Archetype | Figure has a declared archetype and panel hierarchy |
-| Backend exclusivity | The selected backend produced all plotting, previews, exports, and visual QA renders |
-| Final size | Single-column about 89 mm or double-column about 183 mm, height not above target journal limit |
-| Text size | Body/tick/legend text is readable at final size, usually 5-7 pt for dense journal figures |
-| Panel labels | Lowercase, bold, near top-left, typically 8 pt at final size |
-| Editable text | SVG/PDF text remains editable; no outlined text unless unavoidable for special symbols |
-| Font | Arial/Helvetica/sans-serif fallback is used consistently |
-| Color | No rainbow color maps; red/green is not the only encoding; grayscale print remains interpretable |
-| Legend strategy | Shared or direct labels where possible; no repeated redundant legends |
-| Statistics | `n`, biological/technical repeat definition, center, spread, test, correction, and exact comparison are documented |
-| Source data | Quantitative panels can be traced to a clean CSV/TSV/XLSX or script output |
-| Raster resolution | Photos/microscopy are high-resolution enough for final size; line art uses vector where possible |
-| Microscopy scale | Scale bar is present, calibrated, and not only a magnification factor |
-| Image integrity | Crop, contrast, pseudo-color, stitching, reuse, and raw-file provenance are recorded |
-| Export bundle | Script, source data, SVG, PDF, TIFF/PNG preview, and QA notes are delivered together when requested |
+| 核心结论 | 有一句话论断，且每个 panel 都与之对应 |
+| 原型 | 图已声明原型和 panel 层级 |
+| 后端独占 | 所有绘图、预览、导出和视觉 QA 渲染都由选定的后端产出 |
+| 最终尺寸 | 单栏约 89 mm 或双栏约 183 mm，高度不超过目标期刊的上限 |
+| 文本大小 | 正文/刻度/图例文本在最终尺寸下可读，密集的期刊图通常为 5-7 pt |
+| Panel 标签 | 小写、粗体、靠近左上角，最终尺寸下通常为 8 pt |
+| 可编辑文本 | SVG/PDF 文本保持可编辑；除非特殊符号无法避免，否则不把文本转为轮廓 |
+| 字体 | 一致使用 Arial/Helvetica/sans-serif 回退 |
+| 颜色 | 不用彩虹色图；红/绿不是唯一的编码方式；灰度打印仍可解读 |
+| 图例策略 | 尽可能共享图例或直接标注；没有重复冗余的图例 |
+| 统计 | 已记录 `n`、生物学/技术重复的定义、中心、离散程度、检验、校正和确切的比较 |
+| 源数据 | 定量 panel 可追溯到干净的 CSV/TSV/XLSX 或脚本输出 |
+| 栅格分辨率 | 照片/显微图像的分辨率足以满足最终尺寸；线条图尽可能使用矢量 |
+| 显微比例 | 有经过校准的比例尺，而不只是放大倍数 |
+| 图像完整性 | 已记录裁剪、对比度、伪彩、拼接、重复使用和原始文件来源 |
+| 导出包 | 按要求一并交付脚本、源数据、SVG、PDF、TIFF/PNG 预览和 QA 说明 |
 
-## Statistics legend minimum
+## 统计图注的最低要求
 
-For each quantitative panel, capture:
-
-```text
-n definition:
-biological replicates:
-technical replicates:
-center statistic:
-spread/interval:
-test:
-multiple-comparison correction:
-p-value display:
-source-data file:
-```
-
-For machine-learning/model figures, also capture:
+对每个定量 panel，记录：
 
 ```text
-train/validation/test split:
-number of seeds or folds:
-metric definition:
-confidence interval or variability definition:
-baseline definition:
+n 的定义：
+生物学重复：
+技术重复：
+中心统计量：
+离散程度/区间：
+检验：
+多重比较校正：
+p 值显示方式：
+源数据文件：
 ```
 
-## Image-integrity minimum
-
-For each image panel, capture:
+对机器学习/模型图，还要记录：
 
 ```text
-raw file:
-processed file:
-crop:
-brightness/contrast/gamma:
-pseudo-color:
-scale calibration:
-stitching:
-reuse in other figures:
-quantification link:
+训练/验证/测试划分：
+随机种子数或折数：
+指标定义：
+置信区间或变异性定义：
+基线定义：
 ```
 
-Global adjustments are generally safer than local selective edits. If an adjustment
-changes the visibility of relevant background or bands, flag it instead of silently
-normalizing it away.
+## 图像完整性的最低要求
 
-## Export checks
+对每个图像 panel，记录：
 
-Run only the export block for the selected backend. If that backend is unavailable,
-stop and report the missing runtime/package instead of producing a substitute export
-with the other language.
+```text
+原始文件：
+处理后文件：
+裁剪：
+亮度/对比度/gamma：
+伪彩：
+比例校准：
+拼接：
+在其他图中的重复使用：
+对应的定量：
+```
+
+全局调整通常比局部选择性编辑更稳妥。如果某项调整改变了相关背景或条带的可见性，要明确标出，而不是悄悄把它归一化掉。
+
+## 导出检查
+
+只运行选定后端对应的导出代码块。如果该后端不可用，停下并报告缺失的运行时/包，而不是用另一种语言生成替代导出。
 
 ### Python
 
@@ -115,5 +108,4 @@ print(plot)
 dev.off()
 ```
 
-Open the SVG/PDF after export and verify that text can be selected, labels do not
-overlap, and the figure still reads at final printed size.
+导出后打开 SVG/PDF，确认文本可以选中、标签不重叠，且图在最终印刷尺寸下仍可读。

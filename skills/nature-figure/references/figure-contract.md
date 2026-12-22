@@ -1,93 +1,81 @@
-# Figure Contract
+# 图契约
 
-Use this reference before writing plotting code. The goal is to make the figure
-serve the paper's scientific logic.
+编写绘图代码之前使用本参考。目标是让图服务于论文的科学逻辑。
 
-## Privacy rule
+## 隐私规则
 
-Keep the figure contract user-facing, but keep the working trail private. Do not mention
-private paths, source filenames, internal reference documents, template identifiers, or
-where a private draft came from unless the user explicitly asks for provenance.
+图契约可以面向用户，但工作过程的线索要保密。除非用户明确询问来源，否则不要提及私有路径、源文件名、内部参考文档、模板标识或私有草稿的出处。
 
-## Required contract
+## 必需的契约
 
-Create a short contract in working notes or in the response:
+在工作笔记或回复中写一份简短的契约：
 
 ```text
-Core conclusion:
-Figure archetype:
-Target journal/output:
-Backend: Python or R
-Final size:
-Panel map:
+核心结论：
+图的原型：
+目标期刊/输出：
+后端：Python 或 R
+最终尺寸：
+Panel 规划：
   a:
   b:
   c:
-Evidence hierarchy:
-  hero evidence:
-  validation evidence:
-  controls/robustness:
-Statistics needed:
-Source data needed:
-Image-integrity notes:
-Reviewer risk:
+证据层级：
+  主证据（hero evidence）：
+  验证证据：
+  对照/稳健性：
+所需统计：
+所需源数据：
+图像完整性说明：
+审稿风险：
 ```
 
-Do not start from a favorite template. Start from the conclusion, then choose the
-minimum set of panels that make the conclusion clear and defensible.
+不要从喜欢的模板出发。从结论出发，再选出让结论清晰且站得住脚的最少一组 panel。
 
-## Core conclusion rules
+## 核心结论规则
 
-- The core conclusion should be one sentence with a verb: "Treatment X reduces
-  Y by restoring Z", not "Treatment results".
-- Every panel must answer a unique question. If covering a panel would not weaken
-  the argument, remove or merge it.
-- Separate primary evidence from supporting evidence. The primary evidence gets
-  the hero panel or the clearest axis; controls and robustness panels should be
-  visually quieter.
-- If the user provides data but no claim, infer a provisional claim from the data
-  request and ask for confirmation before final styling.
+- 核心结论应当是一句带动词的话：写“处理 X 通过恢复 Z 降低 Y”，而不是“处理结果”。
+- 每个 panel 必须回答一个独立的问题。如果遮住某个 panel 不会削弱论证，就删除或合并它。
+- 把主要证据与支持性证据分开。主要证据占据主 panel（hero panel）或最清晰的坐标轴；对照和稳健性 panel 在视觉上应更安静。
+- 如果用户提供了数据但没有给出论断，从数据请求中推断一个暂定论断，并在最终样式调整之前请用户确认。
 
-## Archetype selection
+## 原型选择
 
-| Archetype | Use when | Hero panel | Supporting panels |
+| 原型 | 适用情况 | 主 panel | 支持性 panel |
 |---|---|---|---|
-| `quantitative grid` | The claim is mainly numerical comparison | Optional; often a dominant summary metric | Shared axes, aligned scales, compact legends |
-| `schematic-led composite` | A workflow, mechanism, device, or experimental design must be understood first | Left or top schematic, 35-60% of area | 2-4 quantitative validation panels |
-| `image plate + quant` | Microscopy, imaging, histology, spatial overlays, segmentation, or blots lead the evidence | Image plate or representative image | Scale bars, overlays, crops, quantification |
-| `asymmetric mixed-modality figure` | The figure combines schematic, raster images, heatmaps, and quantitative plots | One panel spans rows/columns | Smaller panels ranked by evidence value |
+| `quantitative grid`（定量网格） | 论断主要是数值比较 | 可选；通常是一个主导的汇总指标 | 共享坐标轴、对齐的刻度、紧凑的图例 |
+| `schematic-led composite`（示意图主导的组合图） | 必须先理解工作流、机制、器件或实验设计 | 左侧或顶部的示意图，占 35-60% 面积 | 2-4 个定量验证 panel |
+| `image plate + quant`（图像板 + 定量） | 显微、成像、组织学、空间叠加、分割或印迹是首要证据 | 图像板或代表性图像 | 比例尺、叠加图、裁剪图、定量 |
+| `asymmetric mixed-modality figure`（非对称混合模态图） | 图中组合了示意图、栅格图像、热图和定量图 | 一个跨行/跨列的 panel | 按证据价值排序的较小 panel |
 
-## Panel logic
+## Panel 逻辑
 
-Use this order unless the manuscript story clearly requires another:
+除非论文叙事明确需要其他顺序，否则按以下顺序：
 
-1. Establish the system: sample, method, cohort, device, or experimental design.
-2. Show the main effect or primary comparison.
-3. Show mechanism or localization.
-4. Quantify the representative image or qualitative observation.
-5. Add robustness, controls, subgroup analysis, or sensitivity analysis.
+1. 建立系统：样本、方法、队列、器件或实验设计。
+2. 展示主要效应或主要比较。
+3. 展示机制或定位。
+4. 对代表性图像或定性观察做定量。
+5. 加入稳健性、对照、亚组分析或敏感性分析。
 
-For Fig. 1 or a method figure, the first panel often defines the visual vocabulary:
-colors, symbols, workflow direction, sample classes, and scale. Reuse that vocabulary
-through the whole figure and, where possible, through the manuscript.
+对于 Fig. 1 或方法图，第一个 panel 往往定义了视觉词汇：颜色、符号、工作流方向、样本类别和比例。在整张图中复用这套词汇，并尽可能在全文中复用。
 
-## Aesthetic integration
+## 美学整合
 
-- Use one neutral family, one signal family, and one accent family.
-- Keep the same condition/method color across all panels.
-- Prefer direct labels for stable line identities, channels, and fixed spatial regions.
-- Use a shared legend area when repeated legends would waste space.
-- Avoid equal-sized panels when the evidence is not equally important.
-- Keep schematic colors and quantitative plot colors related. A schematic-led
-  figure should look like one integrated argument, not a pasted collage.
+- 使用一个中性色系、一个信号色系和一个强调色系。
+- 同一条件/方法在所有 panel 中保持相同颜色。
+- 对于固定的线条身份、通道和固定的空间区域，优先直接标注。
+- 当重复的图例会浪费空间时，使用共享图例区。
+- 当证据的重要性不等时，避免使用等大的 panel。
+- 让示意图的颜色与定量图的颜色相互关联。示意图主导的图应当看起来是一个整合的论证，而不是拼贴。
 
-## Reviewer-risk prompts
+## 审稿风险提示
 
-Before finalizing, ask what a skeptical reviewer would challenge:
+定稿之前，问自己持怀疑态度的审稿人会质疑什么：
 
-- Is the sample size visible in the legend or source data?
-- Are error bars, intervals, and statistical tests defined?
-- Are axes comparable across panels that invite comparison?
-- Are representative images quantified and traceable to raw files?
-- Are image adjustments global and documented?
-- Could the same conclusion be made from fewer panels?
+- 图注或源数据中能看到样本量吗？
+- 误差棒、区间和统计检验都有定义吗？
+- 会让人相互比较的 panel 之间，坐标轴是否可比？
+- 代表性图像是否有定量，并可追溯到原始文件？
+- 图像调整是否是全局的，且有记录？
+- 能否用更少的 panel 得出相同的结论？

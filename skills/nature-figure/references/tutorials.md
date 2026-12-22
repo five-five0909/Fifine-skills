@@ -1,14 +1,12 @@
-# Tutorials — Nature Figure Making
+# 教程 — Nature 图表制作
 
-End-to-end walkthroughs for the most common publication figure types.
-All examples use helpers from [api.md](api.md) and patterns from [common-patterns.md](common-patterns.md).
+最常见的发表级图表类型的端到端演练。所有示例都使用 [api.md](api.md) 中的辅助函数和 [common-patterns.md](common-patterns.md) 中的模式。
 
 ---
 
-## Tutorial 1: Grouped bar chart (multi-metric comparison)
+## 教程 1：分组柱状图（多指标比较）
 
-**Goal**: Several methods compared across multiple metrics. Legend in a dedicated panel.
-When methods belong to related families, use one coherent baseline family plus one coherent hero family.
+**目标**：在多个指标上比较若干方法，图例放在专用 panel 中。方法属于相关家族时，使用一个协调的 baseline 色系加一个协调的 hero 色系。
 
 ```python
 import os
@@ -16,7 +14,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import gridspec
 
-# --- Style ---
+# --- 样式 ---
 plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['font.sans-serif'] = ['Arial']
 plt.rcParams['svg.fonttype'] = 'none'
@@ -25,7 +23,7 @@ plt.rcParams['axes.spines.right'] = False
 plt.rcParams['axes.spines.top'] = False
 plt.rcParams['axes.linewidth'] = 3
 
-# --- Data ---
+# --- 数据 ---
 methods = ['ResNet1d18', 'ResNet1d34', 'ECGFounder', 'CSFM-Tiny', 'CSFM-Base', 'CSFM-Large']
 colors  = ['#484878', '#7884B4', '#B4C0E4', '#E4E4F0', '#E4CCD8', '#F0C0CC']
 metrics = ['Metric 1', 'Metric 2', 'Metric 3']
@@ -34,11 +32,11 @@ mean = {
     'Metric 2': np.array([0.63, 0.67, 0.71, 0.74, 0.77, 0.79]),
     'Metric 3': np.array([0.41, 0.45, 0.49, 0.53, 0.56, 0.58]),
 }
-std  = {k: v * 0.03 for k, v in mean.items()}  # placeholder
+std  = {k: v * 0.03 for k, v in mean.items()}  # 占位数据
 
-# --- Figure ---
+# --- 绘图 ---
 fig = plt.figure(figsize=(28, 6))
-gs = gridspec.GridSpec(1, len(metrics) + 1)  # +1 for legend panel
+gs = gridspec.GridSpec(1, len(metrics) + 1)  # +1 用于图例 panel
 
 handles, labels = None, None
 for col, metric in enumerate(metrics):
@@ -60,7 +58,7 @@ for col, metric in enumerate(metrics):
     ax.set_ylim([y_vals.min() - margin, y_vals.max() + margin])
     ax.set_ylabel(metric, fontsize=32)
 
-# Legend-only panel
+# 仅图例的 panel
 ax_leg = fig.add_subplot(gs[-1])
 ax_leg.legend(handles, labels, fontsize=28, loc='center', frameon=False)
 ax_leg.set_axis_off()
@@ -74,9 +72,9 @@ plt.close(fig)
 
 ---
 
-## Tutorial 2: Ablation bar chart (alpha-graduated, horizontal)
+## 教程 2：消融柱状图（alpha 渐变、水平）
 
-**Goal**: Same method with components progressively added; alpha encodes completeness.
+**目标**：同一方法逐步添加组件；用 alpha 编码完整程度。
 
 ```python
 import os
@@ -116,9 +114,9 @@ plt.close(fig)
 
 ---
 
-## Tutorial 3: Multi-panel trend with shared legend
+## 教程 3：共用图例的多 panel 趋势图
 
-**Goal**: Two trend panels (e.g., train/val curves) and a legend-only third panel.
+**目标**：两个趋势 panel（例如训练/验证曲线），外加第三个仅放图例的 panel。
 
 ```python
 import os
@@ -157,7 +155,7 @@ for panel_idx, (ax, panel_name) in enumerate(zip(axes[:2], ['Training', 'Validat
     if panel_idx == 0:
         handles, labels = ax.get_legend_handles_labels()
 
-# Legend-only panel
+# 仅图例的 panel
 axes[2].legend(handles, labels, fontsize=14, loc='center', frameon=False)
 axes[2].set_axis_off()
 
@@ -170,9 +168,9 @@ plt.close(fig)
 
 ---
 
-## Tutorial 4: Heatmap with dual colormaps (positive/negative columns)
+## 教程 4：双 colormap 热图（正向/负向列）
 
-**Goal**: Score matrix where positive = Reds, negative = Blues_r. Cell text auto-contrasted.
+**目标**：得分矩阵，正向 = Reds，负向 = Blues_r。单元格文字自动调整对比度。
 
 ```python
 import os
@@ -188,7 +186,7 @@ plt.rcParams['axes.spines.right'] = False
 plt.rcParams['axes.spines.top'] = False
 plt.rcParams['axes.linewidth'] = 2
 
-# matrix: rows = methods, cols = metrics (alternating positive/negative directions)
+# matrix：行 = 方法，列 = 指标（正向/负向交替）
 methods = ['Method A', 'Method B', 'Method C', 'Method D']
 metrics = ['Score (+)', 'Error (-)', 'F1 (+)', 'Loss (-)']
 matrix  = np.array([
@@ -241,10 +239,10 @@ plt.close(fig)
 
 ---
 
-## Related files
+## 相关文件
 
-- [SKILL.md](../SKILL.md) — When to use this skill
-- [api.md](api.md) — Reusable helper implementations
-- [common-patterns.md](common-patterns.md) — Layout and encoding patterns used above
-- [design-theory.md](design-theory.md) — Why these choices exist
-- [chart-types.md](chart-types.md) — Radar, 3D sphere, scatter, fill_between
+- [SKILL.md](../SKILL.md) — 何时使用本 skill
+- [api.md](api.md) — 可复用的辅助函数实现
+- [common-patterns.md](common-patterns.md) — 上文用到的布局与编码模式
+- [design-theory.md](design-theory.md) — 这些选择的理由
+- [chart-types.md](chart-types.md) — 雷达图、3D 球体、散点图、fill_between

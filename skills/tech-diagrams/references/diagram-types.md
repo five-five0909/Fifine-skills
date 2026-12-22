@@ -1,504 +1,504 @@
-# Diagram Type Guidelines
+# 图类型指南
 
-> **Prerequisite**: Read `references/best-practices.md` before composing any diagram. It covers labeling rules, boundary decisions, scope discipline, honesty/provenance, and anti-patterns that apply across all types. Also see `styles/google-cloud.md` → **Shared Visual Primitives** for reusable building blocks (stat card, status badge + colors, milestone / "you are here" markers, collapsed-subsystem card, scope/posture callout) — reuse these across types rather than reinventing them.
+> **前置要求**：构思任何图之前，先读 `references/best-practices.md`。它涵盖适用于所有类型的标注规则、边界决策、范围纪律、诚实性／来源以及反模式。另见 `styles/google-cloud.md` → **共享视觉原语（Shared Visual Primitives）**，其中有可复用的构件（统计卡片、状态徽章 + 颜色、里程碑／“你在这里”标记、折叠子系统卡片、范围／态势标注框）——在各类型之间复用它们，不要重新发明。
 
-## C1 — System Context
+## C1 — 系统上下文（System Context）
 
-**Audience**: Stakeholders, PMs, anyone unfamiliar with the system — both technical and non-technical.
-**Purpose**: Show the system as a single black box surrounded by the people and external systems it directly interacts with. Answer: "What is this thing and what does it talk to?"
-**Quality bar**: A VP and a new team member can both understand it in under 60 seconds.
+**受众**：干系人、PM、任何不熟悉该系统的人——包括技术和非技术人员。
+**目的**：把系统展示为单个黑盒，周围是与它直接交互的人和外部系统。回答：“这是什么东西，它和什么通信？”
+**质量标准**：VP 和新团队成员都能在 60 秒内看懂。
 
-### Composition Rules
-- ONE central element (the system) as the focal point — largest box, center of diagram
-- Person elements for human actors — placed at TOP or LEFT
-- External systems as smaller boxes around the perimeter
-- 4-6 external systems maximum; under 10 total elements
-- **Unidirectional arrows only** — no bidirectional arrows. Use verb-led labels that imply the response.
-- Every arrow label starts with a verb: "Retrieves data from", "Sends queries to" — never bare nouns or "Uses"
+### 构图规则
+- 以一个中心元素（系统）为焦点——最大的方框，位于图中央
+- 人类参与者用人物元素——放在顶部或左侧
+- 外部系统用较小的方框，环绕在四周
+- 外部系统最多 4-6 个；元素总数少于 10 个
+- **只用单向箭头**——不用双向箭头。使用动词开头、隐含响应的标签。
+- 每条箭头标签都以动词开头："Retrieves data from"、"Sends queries to"——绝不用光秃秃的名词或 "Uses"
 
-### Element Labels (required on every box)
-- **Name**: The actual name (e.g., "AI Insights PoC", "MicroStrategy")
-- **Type**: Explicitly shown — `[Person]`, `[Software System]`
-- **Description**: One sentence on key responsibility or purpose
+### 元素标签（每个方框必需）
+- **名称**：实际名称（如 "AI Insights PoC"、"MicroStrategy"）
+- **类型**：明确标出——`[Person]`、`[Software System]`
+- **描述**：一句话说明关键职责或用途
 
-### Layout
-- Central system occupies ~30% of diagram area
-- External systems evenly distributed (not all on one side)
-- Left-to-right primary flow: Users → System → Dependencies
-- No arrow should cross another — rearrange layout if needed
+### 布局
+- 中心系统约占图面积的 30%
+- 外部系统均匀分布（不要全在一侧）
+- 主流向从左到右：用户 → 系统 → 依赖
+- 箭头不得相互交叉——必要时重新安排布局
 
-### Title Format
+### 标题格式
 `System Context diagram for PROJECT`
 
-### Include
-- System name, type label, and one-line description
-- Actor roles (not individual names), with type and description
-- External system names, types, and what they provide
-- Verb-led arrow labels describing business-level interactions
+### 包含
+- 系统名称、类型标签和一行描述
+- 参与者角色（不是个人姓名），附类型和描述
+- 外部系统的名称、类型及其提供的内容
+- 描述业务级交互的动词开头箭头标签
 
-### Exclude
-- Internal components, databases, services, or agents (this is a black box)
-- Technology choices, frameworks, or libraries (no "Python", "Google ADK", "GPT-5.2")
-- Authentication details, protocols, ports (unless identity is the main story)
-- Deployment or hosting details (no "Hosted on Azure")
-- Second-degree dependencies (systems your externals talk to, but you don't)
+### 排除
+- 内部组件、数据库、服务或 agent（这是黑盒）
+- 技术选型、框架或库（不写 "Python"、"Google ADK"、"GPT-5.2"）
+- 认证细节、协议、端口（除非身份是主要内容）
+- 部署或托管细节（不写 "Hosted on Azure"）
+- 二级依赖（你的外部系统会与之通信、但你不会直接通信的系统）
 
 ---
 
-## C2 — Container
+## C2 — 容器（Container）
 
-**Audience**: Infrastructure team, DevOps, architects.
-**Purpose**: Zoom into the system box from C1. Show the major deployable units (containers, services, databases) and how they communicate. Answer: "What are the big building blocks?"
-**Deep reference**: `references/c2-container.md` — ownership boundary, protocol labels, and the **Executive / Input-Process-Output (IPO) layout variant** for a single-page stakeholder solution-overview.
+**受众**：基础设施团队、DevOps、架构师。
+**目的**：放大 C1 中的系统方框。展示主要的可部署单元（容器、服务、数据库）及其通信方式。回答：“有哪些大的构件？”
+**深度参考**：`references/c2-container.md`——所有权边界、协议标签，以及用于单页干系人方案概览的 **高管／输入-处理-输出（Executive / Input-Process-Output, IPO）布局变体**。
 
-### Composition Rules
-- Outer boundary box (dashed) representing the system from C1
-- Containers as rounded rectangles, data stores as cylinders
-- Group related containers into labeled zones with light grey backgrounds
-- Each container shows: **name**, **type** (including technology), and **one-line purpose**
-- Frameworks/libraries go in the container's subtitle, not as separate boxes (e.g., "Agent Runtime [Container: Python / Google ADK]")
-- External systems from C1 reappear at the perimeter for context
-- **Unidirectional arrows only** with verb-led labels; technology/protocol can appear here (e.g., "Pulls images via HTTPS")
+### 构图规则
+- 外层边界框（虚线）代表 C1 中的系统
+- 容器用圆角矩形，数据存储用圆柱体
+- 把相关容器归入带标签的区域，使用浅灰色背景
+- 每个容器展示：**名称**、**类型**（含技术）和**一行用途**
+- 框架／库写在容器的副标题里，不作为单独的方框（如 "Agent Runtime [Container: Python / Google ADK]"）
+- C1 中的外部系统在四周再次出现，以提供上下文
+- **只用单向箭头**，标签以动词开头；此处可以出现技术／协议（如 "Pulls images via HTTPS"）
 
-### Density Management
-- **Maximum 8 containers per diagram**
-- Split by concern: "Compute & Data Flow", "Security & Identity", "Observability"
-- Title each split: "C2a — Compute & Data Flow", "C2b — Security & Identity"
-- Each split should be self-contained with its own legend
+### 密度管理
+- **每张图最多 8 个容器**
+- 按关注点拆分："Compute & Data Flow"、"Security & Identity"、"Observability"
+- 给每张拆分图加标题："C2a — Compute & Data Flow"、"C2b — Security & Identity"
+- 每张拆分图应自成一体，带有自己的图例
 
-### Layout
-- Zones in a grid or left-to-right flow
-- External systems outside the boundary on the right
-- Trust boundaries as dashed grey borders
-- People from C1 can reappear at the left/top for context
+### 布局
+- 区域按网格排列或从左到右流动
+- 外部系统放在边界外的右侧
+- 信任边界用灰色虚线边框
+- C1 中的人物可在左侧／顶部再次出现，以提供上下文
 
-### Title Format
+### 标题格式
 `Container diagram for PROJECT [optional: concern]`
 
-### Include
-- Actual resource names (not "the database" — use "devkvmstraiagent")
-- Container types with technology choice ("Container: Python / FastAPI")
-- Key relationships: image pull, secrets, RBAC, telemetry
-- Private endpoints, NAT gateways, egress paths
-- Internal databases, caches, message queues
+### 包含
+- 实际资源名称（不写 "the database"——用 "devkvmstraiagent"）
+- 带技术选型的容器类型（"Container: Python / FastAPI"）
+- 关键关系：镜像拉取、机密、RBAC、遥测
+- 私有端点、NAT 网关、出站路径
+- 内部数据库、缓存、消息队列
 
-### Exclude
-- Internal code structure or agent topology (save for C3)
-- Detailed RBAC role names (save for security diagram)
-- Code-level details (classes, functions)
+### 排除
+- 内部代码结构或 agent 拓扑（留给 C3）
+- 详细的 RBAC 角色名称（留给安全图）
+- 代码级细节（类、函数）
 
 ---
 
-## C3 — Component
+## C3 — 组件（Component）
 
-**Audience**: Dev team, technical leads, software architects.
-**Purpose**: Zoom into one container from C2. Show internal logical components — architecturally significant groupings of related functionality. Answer: "What's inside this service?"
-**Deep reference**: `references/c3-component.md` — comprehensive rules, agent-specific patterns, layout checklist; includes the **Agent Roster (stakeholder) variant** for a build-scope agent-team map.
+**受众**：开发团队、技术负责人、软件架构师。
+**目的**：放大 C2 中的一个容器。展示内部逻辑组件——相关功能在架构上有意义的分组。回答：“这个服务里面有什么？”
+**深度参考**：`references/c3-component.md`——全面的规则、agent 专用模式、布局检查清单；包括用于构建范围 agent 团队地图的 **Agent 名册（Agent Roster，面向干系人）变体**。
 
-### Composition Rules
-- Outer boundary is the container from C2, labeled with container name + technology
-- Components as rounded rectangles — each with name, technology/type, and one-line responsibility
-- **5–15 components** per diagram (sweet spot). Max 20. Fewer than 5 → fold into C2.
-- External dependencies (other containers, external systems) placed outside the boundary as supporting elements
-- Every arrow labeled with verb phrase + optional protocol
-- Components are **one level above code** — NOT individual classes, functions, or files
+### 构图规则
+- 外层边界是 C2 中的容器，标注容器名称 + 技术
+- 组件用圆角矩形——每个都有名称、技术／类型和一行职责
+- 每张图 **5–15 个组件**（最佳范围）。最多 20 个。少于 5 个 → 并入 C2。
+- 外部依赖（其他容器、外部系统）作为辅助元素放在边界外
+- 每条箭头用动词短语标注，可附协议
+- 组件**比代码高一层**——不是单个类、函数或文件
 
-### Layout
-- Top-to-bottom or left-to-right internal flow
-- Entry points (controllers, orchestrators, routers) at top or left
-- Data stores and external integrations at bottom or right
-- Shared internal infrastructure (proxies, caches) at bottom or side
-- External dependencies on the right, outside the container boundary
-- **Include an ASCII layout diagram** in the prompt to ground spatial positions
+### 布局
+- 内部流向从上到下或从左到右
+- 入口点（控制器、编排器、路由器）放在顶部或左侧
+- 数据存储和外部集成放在底部或右侧
+- 共享的内部基础设施（代理、缓存）放在底部或侧边
+- 外部依赖放在右侧、容器边界之外
+- 在 prompt 中**包含 ASCII 布局图**，以固定空间位置
 
-### Agent-Specific Rules
-When the container hosts a multi-agent system:
-- Each agent is a component; use type label to distinguish `[Orchestrator Agent]` vs `[Sub-Agent]` vs `[Tool]`
-- Orchestrator/root agent positioned prominently at top-center
-- Specialist agents in middle row, positioned near their external targets
-- Tools grouped near owning agent (or represented as a count in agent's type label)
-- Infrastructure (LLM proxy, state manager) at bottom
-- Dashed arrows for internal delegation; solid for external API calls
-- Label multi-step orchestrations explicitly ("Step 1: ...", "Step 2: ...")
+### Agent 专用规则
+当容器承载多 agent 系统时：
+- 每个 agent 是一个组件；用类型标签区分 `[Orchestrator Agent]`、`[Sub-Agent]` 和 `[Tool]`
+- 编排／根 agent 放在顶部中央的显著位置
+- 专业 agent 放在中间行，靠近各自的外部目标
+- 工具归在所属 agent 附近（或以数量形式写在 agent 的类型标签中）
+- 基础设施（LLM 代理、状态管理器）放在底部
+- 内部委派用虚线箭头；外部 API 调用用实线
+- 明确标注多步编排（"Step 1: ..."、"Step 2: ..."）
 
-### Title Format
+### 标题格式
 `Component diagram for [Container Name]`
 
-### Include
-- Component names, technology/type, and one-line responsibilities
-- Data flow and delegation between components
-- External API calls with protocol labels
-- Shared infrastructure (proxy layers, caches, state managers)
+### 包含
+- 组件名称、技术／类型和一行职责
+- 组件之间的数据流和委派
+- 带协议标签的外部 API 调用
+- 共享基础设施（代理层、缓存、状态管理器）
 
-### Exclude
-- Code-level details (classes, functions, methods)
-- Database schemas
-- Trivial/obvious relationships (e.g., every component → logging)
-- Detailed error handling paths
+### 排除
+- 代码级细节（类、函数、方法）
+- 数据库 schema
+- 琐碎／显而易见的关系（如每个组件 → 日志）
+- 详细的错误处理路径
 
-### When to Split
-- >15 components → split by functional area or domain
-- Distinct flows (user request vs background processing) → separate diagrams
-- Different team ownership → separate diagrams per team
-- Pair with Dynamic/Sequence diagrams for specific scenario walkthroughs
+### 何时拆分
+- 超过 15 个组件 → 按功能领域或业务域拆分
+- 流程不同（用户请求与后台处理）→ 使用单独的图
+- 团队归属不同 → 每个团队一张单独的图
+- 具体场景的走查可搭配动态图／时序图
 
 ---
 
-## Network & Security
+## 网络与安全（Network & Security）
 
-**Audience**: Networking, security, compliance teams.
-**Purpose**: Show traffic flow, trust boundaries, and access controls. Answer: "How is this secured?"
+**受众**：网络、安全、合规团队。
+**目的**：展示流量走向、信任边界和访问控制。回答：“它是如何保护的？”
 
-### Composition Rules
-- Organize into labeled swim lanes/zones
-- Show full access chain from user to resource
-- Trust boundaries as dashed borders
-- Private endpoints as green boxes
-- Blocked paths shown explicitly (red box with X or strikethrough)
+### 构图规则
+- 组织成带标签的泳道／区域
+- 展示从用户到资源的完整访问链
+- 信任边界用虚线边框
+- 私有端点用绿色方框
+- 明确展示被阻断的路径（带 X 或删除线的红色方框）
 
-### Layout
-- Left-to-right: External access → Network boundary → Internal resources → External egress
-- Subnets as nested boxes with CIDR notation where known
-- PaaS services connected via Private Link labels
+### 布局
+- 从左到右：外部访问 → 网络边界 → 内部资源 → 外部出站
+- 子网用嵌套方框，已知时标注 CIDR
+- PaaS 服务用 Private Link 标签连接
 
-### Title Format
+### 标题格式
 `PROJECT — Network & Security`
 
-### Key Elements
-- VPN, conditional access chain
-- Hub & spoke or VNet topology with peering
-- Subnet CIDRs and purposes
-- Private endpoints with service mapping
-- NAT Gateway for outbound
-- Private DNS Zone hostnames
-- "publicNetworkAccess: disabled" annotations
+### 关键元素
+- VPN、条件访问链
+- 中心辐射（hub & spoke）或带对等互连的 VNet 拓扑
+- 子网 CIDR 和用途
+- 带服务映射的私有端点
+- 用于出站的 NAT 网关
+- 私有 DNS 区域的主机名
+- "publicNetworkAccess: disabled" 注释
 
 ---
 
-## Data Flow
+## 数据流（Data Flow）
 
-**Audience**: Everyone — the most accessible diagram type.
-**Purpose**: Show end-to-end request lifecycle with a concrete example. Answer: "What happens when a user asks a question?"
-**Deep reference**: `references/data-flow.md` — comprehensive rules, AI/ML patterns, DFD levels, transformation conventions; includes the **Reconciliation / Exception Routing subpattern** (three-way match → classify → route).
+**受众**：所有人——最易理解的图类型。
+**目的**：用一个具体示例展示端到端请求生命周期。回答：“用户提问时会发生什么？”
+**深度参考**：`references/data-flow.md`——全面的规则、AI/ML 模式、DFD 层级、转换惯例；包括**对账／异常路由（Reconciliation / Exception Routing）子模式**（三方匹配 → 分类 → 路由）。
 
-### Composition Rules
-- Left-to-right flow with numbered steps (blue filled circles, white numbers)
-- User/initiator on far left, external dependencies on far right
-- **5–7 processes max** per diagram (hard ceiling: 9)
-- **12–15 total elements max** (hard ceiling: 20)
-- **Label every arrow** with the data being transmitted (noun phrase)
-- Processes named with verb-noun format ("Classify Intent", "Retrieve Data", "Generate Response")
+### 构图规则
+- 从左到右流动，步骤编号（蓝色实心圆，白色数字）
+- 用户／发起者在最左侧，外部依赖在最右侧
+- 每张图**最多 5–7 个处理过程**（硬上限：9）
+- **元素总数最多 12–15 个**（硬上限：20）
+- **给每条箭头标注**所传输的数据（名词短语）
+- 处理过程用动词-名词格式命名（"Classify Intent"、"Retrieve Data"、"Generate Response"）
 
-### Layout
-- **Left-to-right** for request paths (primary flow)
-- **Top-to-bottom** for persistence (data stores below)
-- Group elements into horizontal tiers: Ingestion → Processing → Intelligence → Delivery
-- Data stores along the bottom or beneath their primary consumer
-- Minimize arrow crossings — rearrange layout rather than allowing crossings
+### 布局
+- 请求路径**从左到右**（主流向）
+- 持久化**从上到下**（数据存储在下方）
+- 把元素分组到水平层级：摄取 → 处理 → 智能 → 交付
+- 数据存储沿底部排列，或放在其主要消费者下方
+- 尽量减少箭头交叉——重新安排布局，而不是容忍交叉
 
-### AI/ML System Pattern
-For systems with LLM inference or agent orchestration, show the context assembly pipeline:
-1. Query Understanding — intent classification, routing
-2. Retrieval Fan-out — parallel data retrieval from multiple sources
-3. Context Assembly — all data converges into assembled context
-4. LLM Inference — model call (shown with distinct visual treatment or infrastructure band)
-5. Post-processing — validation, formatting
-6. Response Delivery — formatted output to user
+### AI/ML 系统模式
+对于带有 LLM 推理或 agent 编排的系统，展示上下文组装管道：
+1. 查询理解（Query Understanding）——意图分类、路由
+2. 检索扇出（Retrieval Fan-out）——从多个来源并行检索数据
+3. 上下文组装（Context Assembly）——所有数据汇聚为组装好的上下文
+4. LLM 推理（LLM Inference）——模型调用（用有区别的视觉处理或基础设施带展示）
+5. 后处理（Post-processing）——验证、格式化
+6. 响应交付（Response Delivery）——把格式化的输出交给用户
 
-### Arrow Conventions
-- Solid arrows for synchronous data flow / direct calls
-- Dashed arrows for async flow / return responses
-- Label every arrow with data content ("operational metrics JSON", "prediction request")
-- Numbered blue circles on arrows for temporal ordering
+### 箭头惯例
+- 实线箭头表示同步数据流／直接调用
+- 虚线箭头表示异步流／返回响应
+- 给每条箭头标注数据内容（"operational metrics JSON"、"prediction request"）
+- 箭头上用带编号的蓝色圆圈表示时间顺序
 
-### Title Format
+### 标题格式
 `PROJECT — Data Flow: [Scenario Name]`
 
 ---
 
-## Sequence
+## 时序图（Sequence）
 
-**Audience**: Developers, architects, technical leads.
-**Purpose**: Show temporal orchestration between components for a specific scenario. Answer: "In what order do things happen?" Equivalent to a C4 Dynamic Diagram in sequence style.
-**Deep reference**: `references/sequence.md` — comprehensive rules, agent-specific conventions, density limits, anti-patterns.
+**受众**：开发者、架构师、技术负责人。
+**目的**：展示特定场景下组件之间的时间编排。回答：“事情按什么顺序发生？”等价于以时序图风格呈现的 C4 动态图。
+**深度参考**：`references/sequence.md`——全面的规则、agent 专用惯例、密度限制、反模式。
 
-### Composition Rules
-- Participants as labeled cards across the top with vertical lifelines
-- Horizontal arrows between lifelines showing interactions, numbered with blue circles
-- **6–9 participants max** (7 ± 2 sweet spot). Fewer is better.
-- **15–20 messages max**. Beyond ~20, split or use `ref` fragments.
-- **Always show return arrows** (dashed) — omitting creates sync/async ambiguity
-- Activation bars (thin rectangles) on lifelines during synchronous processing
-- **One scenario per diagram** — separate diagrams for alternate paths
+### 构图规则
+- 参与者用带标签的卡片横排在顶部，下方有垂直生命线
+- 生命线之间用水平箭头表示交互，以蓝色圆圈编号
+- **最多 6–9 个参与者**（7 ± 2 为最佳范围）。越少越好。
+- **最多 15–20 条消息**。超过约 20 条时，拆分或使用 `ref` 片段。
+- **始终展示返回箭头**（虚线）——省略会造成同步／异步歧义
+- 同步处理期间在生命线上画激活条（细矩形）
+- **每张图一个场景**——备选路径用单独的图
 
-### Layout
-- **Left-to-right**: Initiator (person) far left → orchestrators → sub-agents → external systems far right
-- Order participants by **first appearance** in the flow (minimizes arrow crossing)
-- Time flows **top-to-bottom**
-- Solid arrows for synchronous calls, dashed for returns and delegation
-- Return arrows placed **below** their corresponding request (parallel, slight vertical gap)
-- Group related interactions with vertical whitespace between phases
+### 布局
+- **从左到右**：发起者（人）在最左侧 → 编排器 → 子 agent → 外部系统在最右侧
+- 参与者按在流程中**首次出现**的顺序排列（尽量减少箭头交叉）
+- 时间**从上到下**流动
+- 同步调用用实线箭头，返回和委派用虚线
+- 返回箭头放在对应请求的**下方**（平行，留少量垂直间隙）
+- 用阶段之间的垂直留白给相关交互分组
 
-### Agent-Specific Rules
-When diagramming multi-agent orchestration:
-- Dashed arrows for internal delegation (orchestrator → sub-agent)
-- Solid arrows for external calls (agent → API endpoint)
-- Label multi-step orchestrations explicitly ("Step 1: Data request", "Step 2: Predict")
-- Show LLM infrastructure as unnumbered band or note (not a participant) if every agent uses it
-- Self-arrows for internal reasoning only if it's the diagram's focus
+### Agent 专用规则
+绘制多 agent 编排时：
+- 内部委派用虚线箭头（编排器 → 子 agent）
+- 外部调用用实线箭头（agent → API 端点）
+- 明确标注多步编排（"Step 1: Data request"、"Step 2: Predict"）
+- 如果每个 agent 都使用 LLM，把 LLM 基础设施画成不编号的带或备注（不作为参与者）
+- 只有当内部推理是图的焦点时，才用自指箭头表示
 
-### Fragment Rules
-- Use `alt`/`opt`/`loop`/`par` fragments **sparingly** — max 1–2 nesting levels
-- Prefer separate diagrams per scenario over complex alt fragments
-- Use `ref` to point to sub-sequences defined in other diagrams
+### 片段规则
+- **谨慎**使用 `alt`/`opt`/`loop`/`par` 片段——最多 1–2 层嵌套
+- 优先为每个场景单独画图，而不是用复杂的 alt 片段
+- 用 `ref` 指向在其他图中定义的子时序
 
-### Title Format
+### 标题格式
 `PROJECT — Sequence: [Scenario Name]`
 
-### Include
-- Participant names matching C4 static model elements
-- Every arrow labeled with verb phrase (2–6 words)
-- Every interaction numbered (blue filled circles, white numbers)
-- Return arrows for every synchronous call
-- Activation bars for blocking calls
+### 包含
+- 与 C4 静态模型元素一致的参与者名称
+- 每条箭头都用动词短语标注（2–6 个词）
+- 每次交互都编号（蓝色实心圆，白色数字）
+- 每次同步调用都有返回箭头
+- 阻塞调用的激活条
 
-### Exclude
-- Error handling paths (unless that's the point of the diagram)
-- Internal processing details within a participant (unless focus of diagram)
-- Every LLM inference call (show as infrastructure if ubiquitous)
+### 排除
+- 错误处理路径（除非这正是图的重点）
+- 参与者内部的处理细节（除非是图的焦点）
+- 每一次 LLM 推理调用（如果无处不在，画成基础设施）
 
 ---
 
-## Use Case Map
+## 用例地图（Use Case Map）
 
-**Audience**: Product managers, stakeholders.
-**Purpose**: Show feature/capability coverage as a structured matrix. Answer: "What capabilities exist and what's their scope?"
+**受众**：产品经理、干系人。
+**目的**：以结构化矩阵展示功能／能力的覆盖情况。回答：“有哪些能力，各自的范围是什么？”
 
-### Composition Rules
-- Matrix/grid layout with categories as columns or rows
-- Color-coded cells indicating status (active, planned, out of scope)
-- Clean headers with category labels
-- Optional grouping rows for related capabilities
+### 构图规则
+- 矩阵／网格布局，类别作为列或行
+- 单元格用颜色表示状态（进行中、已规划、范围外）
+- 表头简洁，带类别标签
+- 可选地为相关能力添加分组行
 
-### Layout
-- Categories across the top as column headers
-- Features/capabilities listed as rows
-- Cells filled with status indicators (colored dots, checkmarks, or fill colors)
+### 布局
+- 类别横排在顶部作为列标题
+- 功能／能力列为行
+- 单元格填入状态指示（彩色圆点、对勾或填充色）
 
-### Title Format
+### 标题格式
 `PROJECT — Use Case Map`
 
-### Colors for Status
-- Green (#34A853): In scope / active / implemented
-- Blue (#4285F4): Planned / in progress
-- Orange (#F29900): Stretch goal / conditional
-- Grey (#9AA0A6): Out of scope / deferred
-- Red (#EA4335): Blocked / risk
+### 状态颜色
+- 绿色（#34A853）：范围内／启用中／已实现
+- 蓝色（#4285F4）：已规划／进行中
+- 橙色（#F29900）：延伸目标／有条件
+- 灰色（#9AA0A6）：范围外／已推迟
+- 红色（#EA4335）：受阻／有风险
 
 ---
 
-## Comparison / Split-Screen
+## 对比／分屏（Comparison / Split-Screen）
 
-**Audience**: Executives, steering committees, decision-makers evaluating a change.
-**Purpose**: Show two states side-by-side — current vs. future, option A vs. option B, or before vs. after migration. Answer: "What changes and what stays the same?"
-**Deep reference**: `references/comparison.md` — shared structure principle, change marking conventions, color conventions.
+**受众**：高管、指导委员会、评估变更的决策者。
+**目的**：并排展示两种状态——现状与未来、方案 A 与方案 B，或迁移前与迁移后。回答：“什么变了，什么没变？”
+**深度参考**：`references/comparison.md`——共享结构原则、变更标记惯例、配色惯例。
 
-### Composition Rules
-- Two equal-width panels separated by a dashed grey vertical divider
-- **Identical spatial layout** for shared elements across both panels (same position, same size)
-- New elements highlighted (green border), removed elements ghosted (grey/dashed), modified elements marked (amber border)
-- **5–7 elements per panel** (hard ceiling: 9)
-- Include a **change summary callout** listing key differences with directional indicators
-- Unchanged elements in muted grey — present for context, not the focus
+### 构图规则
+- 两个等宽 panel，中间用灰色虚线垂直分隔
+- 两个 panel 中的共有元素**空间布局完全相同**（相同位置、相同大小）
+- 新增元素高亮（绿色边框），移除的元素虚化（灰色／虚线），修改的元素加标记（琥珀色边框）
+- **每个 panel 5–7 个元素**（硬上限：9）
+- 包含一个**变更摘要标注框**，列出关键差异并带方向指示
+- 未变更的元素用低调的灰色——用于提供上下文，不是焦点
 
-### Layout
-- Equal panel width — never bias by size
-- Clear panel headers: "Current State" / "Target State"
-- Shared legend at bottom (not duplicated)
-- Apply the same spatial grammar (C2-style, network-style) identically to both panels
+### 布局
+- panel 宽度相等——绝不通过大小制造偏向
+- 清晰的 panel 标题："Current State" / "Target State"
+- 底部放共享图例（不重复）
+- 对两个 panel 应用同一套空间语法（C2 风格、网络风格）
 
-### Title Format
+### 标题格式
 `PROJECT — Comparison: [Current/Future | Option A/Option B]`
 
 ---
 
-## Roadmap / Milestone Timeline
+## 路线图／里程碑时间线（Roadmap / Milestone Timeline）
 
-**Audience**: Executives, steering committees, delivery leads, sponsors funding the work.
-**Purpose**: Show a linear progression of phases toward an end state over time, with milestones/gates. Answer: "What's the journey from here to the target, and in what order?"
-**Deep reference**: `references/roadmap.md` — phase bands, milestone / current-position markers, swimlanes, prior-art conventions (SAFe / product roadmaps / Mermaid timeline).
+**受众**：高管、指导委员会、交付负责人、出资发起人。
+**目的**：展示随时间推进、通向最终状态的线性阶段进展，并带里程碑／关卡。回答：“从这里到目标的旅程是怎样的，按什么顺序？”
+**深度参考**：`references/roadmap.md`——阶段带、里程碑／当前位置标记、泳道、既有惯例（SAFe / 产品路线图 / Mermaid timeline）。
 
-### Composition Rules
-- **3–5 phases** (hard ceiling: 6) as left-to-right bands; each phase **named** (not "Phase 1/2/3" alone) with one concrete progress signal
-- **2–4 key activities** per phase; **1 gating milestone per phase boundary** (usually 2–6 total, with exit criteria)
-- Phases **advance toward the target state** (cumulative growth only for rollout/maturity journeys)
-- Reuse shared primitives: **milestone markers**, **"you are here" marker**, **status badge + colors** (see `styles/google-cloud.md`)
-- Strictly left-to-right toward one destination — never a loop; mark uncommitted dates "illustrative — TBD"
+### 构图规则
+- **3–5 个阶段**（硬上限：6），画成从左到右的带；每个阶段都要**命名**（不能只写 "Phase 1/2/3"），并带一个具体的进展信号
+- 每个阶段 **2–4 项关键活动**；**每个阶段边界 1 个关卡里程碑**（通常总共 2–6 个，附退出标准）
+- 各阶段**朝目标状态推进**（只有推广／成熟度旅程才用累积增长）
+- 复用共享原语：**里程碑标记（milestone markers）**、**“你在这里”（"you are here"）标记**、**状态徽章（status badge）+ 颜色**（见 `styles/google-cloud.md`）
+- 严格从左到右，通向一个终点——绝不画成循环；未承诺的日期标注 "illustrative — TBD"
 
-### Exclude
-- Detailed task schedules / dependency-heavy Gantt charts
-- Repeating processes (use Cyclical / Measurement Loop); two-state before/after (use Comparison)
+### 排除
+- 详细的任务排期／依赖繁重的甘特图
+- 重复的过程（用循环／度量闭环）；两种状态的前后对比（用对比图）
 
-### Title Format
+### 标题格式
 `PROJECT — Roadmap: [Journey Name]`
 
 ---
 
-## Layered Ecosystem Map
+## 分层生态地图（Layered Ecosystem Map）
 
-**Audience**: Executives, practice leaders, sales — strategic positioning audience.
-**Purpose**: Show where a product/framework sits within a technology stack using horizontal layers. Answer: "How does this fit into the bigger picture?"
-**Deep reference**: `references/layered-ecosystem.md` — layer count guidance, ownership coloring, cross-cutting sidebars.
+**受众**：高管、业务线负责人、销售——关注战略定位的受众。
+**目的**：用水平层展示产品／框架在技术栈中的位置。回答：“它在更大的图景中处于什么位置？”
+**深度参考**：`references/layered-ecosystem.md`——层数指导、所有权着色、横切侧栏。
 
-### Composition Rules
-- **4–5 horizontal layers** (hard ceiling: 7). Bottom = infrastructure, top = application/user
-- **3–5 items per layer** (hard ceiling: 7). Items within a layer are peers (same abstraction)
-- Color-code by ownership: blue = cloud provider, green/orange = your value-add, grey = customer
-- **1–2 cross-cutting sidebars** on the right edge for concerns that span layers (Security, Observability)
-- Focal layer (your product) gets saturated color, extra height, and more label detail
+### 构图规则
+- **4–5 个水平层**（硬上限：7）。底部 = 基础设施，顶部 = 应用／用户
+- **每层 3–5 项**（硬上限：7）。同一层内的项是对等的（抽象层级相同）
+- 按所有权着色：蓝色 = 云服务商，绿色／橙色 = 你的增值部分，灰色 = 客户
+- 右边缘放 **1–2 个横切侧栏**，表示跨层的关注点（安全、可观测性）
+- 焦点层（你的产品）使用饱和色、更大的高度和更详细的标签
 
-### Layout
-- Layers span full diagram width
-- Items evenly distributed within layers
-- Cross-cutting sidebars as vertical bars on the right edge
-- Layer labels on the left side or as bold headers inside
+### 布局
+- 各层横跨整张图的宽度
+- 项在层内均匀分布
+- 横切侧栏画成右边缘的竖条
+- 层标签放在左侧，或作为粗体标题放在层内
 
-### Title Format
+### 标题格式
 `PROJECT — Technology Ecosystem`
 
 ---
 
-## Cyclical / Measurement Loop
+## 循环／度量闭环（Cyclical / Measurement Loop）
 
-**Audience**: Operations teams, leadership — anyone understanding a continuous process.
-**Purpose**: Show a repeating process that feeds back into itself. Answer: "How does this process sustain and improve itself?"
-**Deep reference**: `references/cyclical-loop.md` — node count rules, center element patterns, tokconomics-specific guidance.
+**受众**：运营团队、管理层——任何需要理解持续性过程的人。
+**目的**：展示一个反馈回自身的重复过程。回答：“这个过程如何自我维持、自我改进？”
+**深度参考**：`references/cyclical-loop.md`——节点数量规则、中心元素模式、tokconomics 专用指导。
 
-### Composition Rules
-- **4–6 stage nodes** arranged in a circle (hard ceiling: 8)
-- **Always clockwise flow**, starting at 12 o'clock
-- Center element: core purpose, key metric, or primary artifact
-- Curved arrows following the arc (never straight lines cutting across)
-- **Dual-label pattern** for measurement loops: stage name + KPI annotation
-- Annotation callouts outside the circle, connected by thin leader lines
-- At most 1–2 feedback arrows cutting across the circle (dashed)
+### 构图规则
+- **4–6 个阶段节点**排成一圈（硬上限：8）
+- **始终按顺时针流动**，从 12 点钟方向开始
+- 中心元素：核心目的、关键指标或主要产物
+- 弧形箭头沿圆弧走（绝不用直线横穿）
+- 度量闭环使用**双标签模式**：阶段名称 + KPI 注释
+- 注释标注框放在圆环外，用细引线连接
+- 最多 1–2 条反馈箭头横穿圆环（虚线）
 
-### Layout
-- Equal angular intervals between nodes
-- Even node sizing
-- Annotations outside the circle
-- External inputs/outputs shown as arrows entering/exiting the circle
+### 布局
+- 节点之间角度间隔相等
+- 节点大小一致
+- 注释放在圆环外
+- 外部输入／输出用进入／离开圆环的箭头表示
 
-### Title Format
+### 标题格式
 `PROJECT — [Cycle Name] Loop`
 
 ---
 
-## Decision Tree / Flowchart
+## 决策树／流程图（Decision Tree / Flowchart）
 
-**Audience**: Architects, developers, decision-makers evaluating options.
-**Purpose**: Show a series of questions leading to recommended outcomes. Answer: "Given my constraints, which option should I choose?"
-**Deep reference**: `references/decision-tree.md` — ISO 5807 shapes, clinical algorithm conventions, convergence patterns.
+**受众**：架构师、开发者、评估各选项的决策者。
+**目的**：展示一系列通向推荐结果的问题。回答：“在我的约束下，应该选哪个方案？”
+**深度参考**：`references/decision-tree.md`——ISO 5807 形状、临床算法惯例、汇聚模式。
 
-### Composition Rules
-- **Top-to-bottom layout** with binary (Yes/No) decision diamonds
-- Decision nodes phrase as **questions** in plain language, not abstract conditions
-- **Consistent branch convention**: "Yes" always goes down, "No" always goes right
-- Terminal nodes (rounded rectangles) name the **recommended outcome + one-line rationale**
-- **5–7 levels deep** maximum (hard ceiling: 7). Decompose into linked sub-trees if deeper.
-- **15–20 total nodes** (hard ceiling: 30). **5–8 terminal outcomes** (hard ceiling: 12).
-- Color-code terminals by complexity: green (simple), yellow (moderate), red (advanced)
-- Highlight the "happy path" with thicker line weight or accent color
+### 构图规则
+- **从上到下布局**，使用二元（Yes/No）决策菱形
+- 决策节点用通俗语言写成**问题**，不写抽象条件
+- **分支惯例一致**："Yes" 始终向下，"No" 始终向右
+- 终端节点（圆角矩形）写明**推荐结果 + 一行理由**
+- 最多 **5–7 层深**（硬上限：7）。更深时分解为相互链接的子树。
+- **总共 15–20 个节点**（硬上限：30）。**5–8 个终端结果**（硬上限：12）。
+- 终端按复杂度着色：绿色（简单）、黄色（中等）、红色（高级）
+- 用更粗的线或强调色突出“正常路径（happy path）”
 
-### Layout
-- Root at top center
-- Standard ISO 5807 shapes: rounded rectangle (start/end), diamond (decision), rectangle (process), small circle (connector)
-- Even spacing, consistent node sizing
-- Minimize line crossings — use connectors if needed
+### 布局
+- 根节点位于顶部中央
+- 标准 ISO 5807 形状：圆角矩形（开始／结束）、菱形（决策）、矩形（处理）、小圆（连接符）
+- 间距均匀，节点大小一致
+- 尽量减少线条交叉——必要时使用连接符
 
-### Title Format
+### 标题格式
 `PROJECT — Decision Tree: [Decision Domain]`
 
 ---
 
-## Deployment Topology
+## 部署拓扑（Deployment Topology）
 
-**Audience**: DevOps, infrastructure engineers, operations, architects.
-**Purpose**: Show where software runs within infrastructure — mapping logical containers to physical/virtual deployment targets. Answer: "What runs where?"
-**Deep reference**: `references/deployment-topology.md` — GCP resource hierarchy, C4 deployment conventions, scaling annotations.
+**受众**：DevOps、基础设施工程师、运维、架构师。
+**目的**：展示软件在基础设施中的运行位置——把逻辑容器映射到物理／虚拟部署目标。回答：“什么运行在哪里？”
+**深度参考**：`references/deployment-topology.md`——GCP 资源层级、C4 部署惯例、扩缩容注释。
 
-### Composition Rules
-- **Nested rectangles** showing containment: Organization → Folder → Project → Service
-- **One diagram per environment** (dev, staging, prod) — per C4 guidance
-- Map C2 containers to **named service instances** within GCP projects
-- **3–4 nesting levels** (hard ceiling: 5)
-- **4–6 services per project** (hard ceiling: 8), **15–20 total elements** (hard ceiling: 25)
-- Scaling shown as annotations ("x3", "min 1 / max 10"), not by drawing N copies
-- Communication paths labeled with protocol ("HTTPS", "gRPC", "Pub/Sub")
-- **Keep separate from C2** — don't merge logical architecture with physical deployment
+### 构图规则
+- 用**嵌套矩形**展示包含关系：Organization → Folder → Project → Service
+- **每个环境一张图**（dev、staging、prod）——遵循 C4 指导
+- 把 C2 容器映射到 GCP 项目中**具名的服务实例**
+- **3–4 层嵌套**（硬上限：5）
+- **每个项目 4–6 个服务**（硬上限：8），**元素总数 15–20 个**（硬上限：25）
+- 扩缩容用注释表示（"x3"、"min 1 / max 10"），不要画 N 个副本
+- 通信路径标注协议（"HTTPS"、"gRPC"、"Pub/Sub"）
+- **与 C2 分开**——不要把逻辑架构与物理部署合并
 
-### Layout
-- Outermost boundary: cloud region or organization
-- Load balancers and gateways at infrastructure boundaries
-- Data stores at bottom or right
-- Supporting infrastructure (DNS, CDN) along edges
-- Use GCP product icons alongside text labels with a legend
+### 布局
+- 最外层边界：云区域或组织
+- 负载均衡器和网关放在基础设施边界上
+- 数据存储放在底部或右侧
+- 辅助基础设施（DNS、CDN）沿边缘排列
+- GCP 产品图标与文字标签并用，并附图例
 
-### Title Format
+### 标题格式
 `PROJECT — Deployment Topology: [Environment Name]`
 
 ---
 
-## Concentric Rings / Containment
+## 同心环／包含关系（Concentric Rings / Containment）
 
-**Audience**: Security teams, architects, executives — anyone assessing layered protection.
-**Purpose**: Show layers radiating from a central element, each representing a boundary of protection, abstraction, or containment. Answer: "What layers surround the core?"
-**Deep reference**: `references/concentric-rings.md` — defense-in-depth models, agent containment patterns, ring vs. rectangle decision.
+**受众**：安全团队、架构师、高管——任何评估分层防护的人。
+**目的**：展示从中心元素向外辐射的各层，每层代表一道防护、抽象或包含的边界。回答：“核心外面包着哪些层？”
+**深度参考**：`references/concentric-rings.md`——纵深防御模型、agent 包含模式、圆环与矩形的取舍。
 
-### Composition Rules
-- **3–5 concentric rings** (hard ceiling: 7). Center = most protected/valuable/abstract
-- Center element is the **most visually distinctive**: strongest color, largest text
-- **Equal ring width** — don't let inner rings be proportionally tiny
-- Boundary gates (shield/lock icons) on ring borders where verification occurs
-- **2–4 labels per ring** (hard ceiling: 6)
-- At most 1–2 breach/attack arrows crossing rings
-- Include a legend mapping ring colors to their meaning
+### 构图规则
+- **3–5 个同心环**（硬上限：7）。中心 = 最受保护／最有价值／最抽象
+- 中心元素**视觉上最醒目**：颜色最强，文字最大
+- **环宽相等**——不要让内环按比例变得过小
+- 在进行验证的环边界上放边界关卡（盾牌／锁图标）
+- **每个环 2–4 个标签**（硬上限：6）
+- 最多 1–2 条突破／攻击箭头穿越各环
+- 包含图例，把环的颜色映射到其含义
 
-### Layout
-- Inside-out or outside-in reading order — pick one and label clearly
-- Ring labels inside the ring band (curved or straight)
-- Detailed annotations outside the outermost ring with leader lines
-- Boundary labels on the ring border, not inside the ring
+### 布局
+- 阅读顺序由内向外或由外向内——选定一种并清楚标注
+- 环标签放在环带内（弧形或直排）
+- 详细注释放在最外环之外，用引线连接
+- 边界标签放在环的边界上，不放在环内
 
-### Specific Pattern: Agent Blast Radius
-Rings (inside-out): Model Inference → Memory & State → Agent Runtime → Tool Access → External Systems. Boundary gates: Model Armor, guardrails, sandboxing, auth/RBAC.
+### 特定模式：Agent 爆炸半径（Agent Blast Radius）
+各环（由内向外）：Model Inference → Memory & State → Agent Runtime → Tool Access → External Systems。边界关卡：Model Armor、护栏、沙箱、认证/RBAC。
 
-### Title Format
+### 标题格式
 `PROJECT — [Containment Model | Blast Radius | Architecture Layers]: [Focus]`
 
 ---
 
-## Threat Model / Attack Surface
+## 威胁模型／攻击面（Threat Model / Attack Surface）
 
-**Audience**: Security teams, compliance reviewers, architects assessing risk.
-**Purpose**: Show attack vectors, threat categories, and mitigations mapped to system architecture. Answer: "Where are we vulnerable and what controls are in place?"
-**Deep reference**: `references/threat-model.md` — OWASP Agentic Top 10, STRIDE, MAESTRO, attack trees, bow-tie diagrams.
+**受众**：安全团队、合规评审者、评估风险的架构师。
+**目的**：展示映射到系统架构的攻击向量、威胁类别和缓解措施。回答：“我们在哪里脆弱，已有哪些控制措施？”
+**深度参考**：`references/threat-model.md`——OWASP Agentic Top 10、STRIDE、MAESTRO、攻击树、领结图。
 
-### Composition Rules
-- Choose layout by goal: **Radial** (multi-threat overview), **DFD overlay** (architecture-mapped), **Attack tree** (single threat deep dive), **Bow-tie** (cause → event → consequence)
-- **Radial**: Central system + 6–10 threat spokes + mitigation barriers on spokes
-- **DFD overlay**: Standard DFD + trust boundaries (dashed boxes) + threat annotations at boundary crossings
-- **Attack tree**: Root goal at top, OR/AND branching, defense nodes (green) paired with attack nodes (red)
-- Always show **threats AND mitigations** — threats without mitigations is just a scary list
-- Color by risk level: red (unmitigated), yellow (partial), green (controlled)
-- Tag threats with framework IDs (ASI01, STRIDE category, MAESTRO layer)
-- **20–30 total elements** (hard ceiling: 50)
+### 构图规则
+- 按目标选择布局：**辐射图**（多威胁概览）、**DFD 叠加**（映射到架构）、**攻击树**（单个威胁深入分析）、**领结图**（原因 → 事件 → 后果）
+- **辐射图**：中心系统 + 6–10 条威胁辐条 + 辐条上的缓解屏障
+- **DFD 叠加**：标准 DFD + 信任边界（虚线框）+ 边界穿越处的威胁注释
+- **攻击树**：根目标在顶部，OR/AND 分支，防御节点（绿色）与攻击节点（红色）配对
+- 始终同时展示**威胁和缓解措施**——只有威胁没有缓解措施，不过是一张吓人的清单
+- 按风险等级着色：红色（未缓解）、黄色（部分缓解）、绿色（已受控）
+- 给威胁标上框架 ID（ASI01、STRIDE 类别、MAESTRO 层）
+- **元素总数 20–30 个**（硬上限：50）
 
-### Layout
-- Radial: spokes evenly distributed, mitigations between center and threats
-- DFD: standard left-to-right with trust boundaries as dashed partitions
-- Attack tree: top-to-bottom, 3–4 levels deep
-- Always include a companion threat-mitigation table for detail
+### 布局
+- 辐射图：辐条均匀分布，缓解措施位于中心与威胁之间
+- DFD：标准的从左到右，信任边界画成虚线分区
+- 攻击树：从上到下，3–4 层深
+- 始终附带威胁-缓解对照表，提供细节
 
-### Title Format
+### 标题格式
 `PROJECT — Threat Model: [Framework] [optional: Focus Area]`

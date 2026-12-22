@@ -1,34 +1,25 @@
-# R Workflow
+# R 工作流
 
-Use this when the user chooses R, brings R data/scripts, or asks to reuse the local
-R plotting templates. The R track should still follow the same figure contract:
-claim first, evidence hierarchy second, plotting code third.
+当用户选择 R、带来 R 数据/脚本，或要求复用本地 R 绘图模板时，使用本参考。R 路线仍应遵循同一份图契约：论断第一，证据层级第二，绘图代码第三。
 
-## R-only execution rule
+## 仅用 R 执行的规则
 
-When the user has selected R, do all figure drawing, previewing, exporting, and
-visual QA in R. Do not call Python/matplotlib/seaborn/plotly to create a temporary
-preview, fallback export, or layout approximation. If R, `Rscript`, or required R
-packages are missing, stop before rendering and report the missing dependency. You
-may still write the R script, provide `install.packages()` commands, or ask permission
-to install dependencies, but do not cross-render the figure in another language.
+用户选定 R 后，所有绘图、预览、导出和视觉 QA 都在 R 中完成。不要调用 Python/matplotlib/seaborn/plotly 来制作临时预览、回退导出或布局近似图。如果缺少 R、`Rscript` 或所需的 R 包，在渲染之前停下并报告缺失的依赖。仍可编写 R 脚本、提供 `install.packages()` 命令，或请求安装依赖的许可，但不要用另一种语言交叉渲染这张图。
 
-Allowed non-R utilities are limited to non-visual tasks such as shell file inspection,
-CSV line counts, checksums, archive extraction, or text search. They must not create
-image/vector outputs or alter visual layout.
+允许使用的非 R 工具仅限于非视觉任务，例如 shell 文件检查、CSV 行数统计、校验和、归档解压或文本搜索。它们不得创建图像/矢量输出或改变视觉布局。
 
-## Required packages by task
+## 按任务划分的所需包
 
-| Task | Preferred packages |
+| 任务 | 首选包 |
 |---|---|
-| Bars, boxplots, violins, dot plots, lines, volcano plots | `ggplot2`, `ggrepel`, `dplyr`, `tidyr` |
-| Multi-panel assembly | `patchwork`; use `cowplot` only when inset alignment requires it |
-| Rich omics heatmaps | `ComplexHeatmap`, `circlize`, `grid` |
-| Survival and clinical subgroup plots | `survival`, `survminer`, `forestplot`, `ggplot2` |
-| Circular/genome plots | `circlize`, `ggtree`, `gggenes`, domain-specific packages |
-| Export | `svglite`, `grDevices::cairo_pdf`, `ragg` |
+| 柱状图、箱线图、小提琴图、点图、折线图、火山图 | `ggplot2`、`ggrepel`、`dplyr`、`tidyr` |
+| 多 panel 组装 | `patchwork`；仅当嵌入图对齐需要时才用 `cowplot` |
+| 信息丰富的组学热图 | `ComplexHeatmap`、`circlize`、`grid` |
+| 生存图和临床亚组图 | `survival`、`survminer`、`forestplot`、`ggplot2` |
+| 环形图/基因组图 | `circlize`、`ggtree`、`gggenes`、领域专用包 |
+| 导出 | `svglite`、`grDevices::cairo_pdf`、`ragg` |
 
-## Contract scaffold
+## 契约脚手架
 
 ```r
 library(ggplot2)
@@ -79,9 +70,9 @@ save_pub_r <- function(plot, filename, width_mm = 183, height_mm = 120, dpi = 60
 }
 ```
 
-## Panel labels in R
+## R 中的 panel 标签
 
-Use patchwork tags for most multi-panel figures:
+大多数多 panel 图使用 patchwork 标签：
 
 ```r
 fig <- (p_a | p_b) / (p_c | p_d) +
@@ -89,12 +80,11 @@ fig <- (p_a | p_b) / (p_c | p_d) +
   theme(plot.tag = element_text(size = 8, face = "bold"))
 ```
 
-Use manual labels only when dark image plates or inset geometry make patchwork tags
-misalign.
+只有当暗色图像版或嵌入图的几何关系导致 patchwork 标签错位时，才手动添加标签。
 
-## Patchwork layout patterns
+## Patchwork 布局模式
 
-### Quantitative grid
+### 定量网格
 
 ```r
 fig <- (p_a | p_b | guide_area()) /
@@ -103,7 +93,7 @@ fig <- (p_a | p_b | guide_area()) /
   theme(legend.position = "right")
 ```
 
-### Schematic-led composite
+### 示意图主导的组合图
 
 ```r
 design <- "
@@ -114,10 +104,9 @@ fig <- p_schematic + p_b + p_c + p_d +
   plot_layout(design = design, heights = c(1.8, 1))
 ```
 
-### Image plate plus quant
+### 图像版加定量
 
-Keep black backgrounds inside image panels only. Put scale bars on the image, then
-place quantification next to or below the representative image.
+黑色背景只留在图像 panel 内。把比例尺放在图像上，再把定量放在代表性图像的旁边或下方。
 
 ```r
 p_img <- ggplot(img_df, aes(x, y, fill = intensity)) +
@@ -130,10 +119,9 @@ p_img <- ggplot(img_df, aes(x, y, fill = intensity)) +
   theme(legend.position = "none", plot.background = element_rect(fill = "black", colour = NA))
 ```
 
-## ComplexHeatmap export
+## ComplexHeatmap 导出
 
-`ComplexHeatmap` objects are grid objects, not ggplot objects. Export them by opening
-the graphics device, drawing, then closing it.
+`ComplexHeatmap` 对象是 grid 对象，不是 ggplot 对象。导出时先打开图形设备，绘制，再关闭设备。
 
 ```r
 library(ComplexHeatmap)
@@ -148,14 +136,14 @@ draw(ht, heatmap_legend_side = "right", annotation_legend_side = "right")
 dev.off()
 ```
 
-## Template reuse rule
+## 模板复用规则
 
-The local R materials are examples, not final style. When reusing them:
+本地 R 材料是示例，不是最终样式。复用时：
 
-1. Inspect only the nearest template folder.
-2. Keep useful data wrangling, statistics, and geoms.
-3. Replace ad hoc colors, oversized fonts, dense legends, and PNG-only export.
-4. Rebuild the final script around `theme_nature_contract()` and `save_pub_r()`.
-5. Add source-data output if the figure is manuscript-facing.
+1. 只检查最接近的模板文件夹。
+2. 保留有用的数据整理、统计和 geom。
+3. 替换随意指定的颜色、过大的字体、拥挤的图例和仅 PNG 的导出。
+4. 围绕 `theme_nature_contract()` 和 `save_pub_r()` 重建最终脚本。
+5. 如果图用于论文，增加源数据输出。
 
-Open `references/r-template-index.md` for the local template atlas.
+打开 `references/r-template-index.md` 查看本地模板图谱。

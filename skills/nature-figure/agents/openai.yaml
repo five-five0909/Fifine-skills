@@ -1,5 +1,5 @@
 interface:
   display_name: "nature-figure"
-  short_description: "Create and polish Nature-style manuscript figures."
+  short_description: "创建和润色 Nature 风格的论文图。"
   icon: "chart-line"
   brand_color: "#0F766E"

@@ -1,8 +1,8 @@
-# Other Figure Types (Long-Tail Assets)
+# 其他图类型（长尾资产）
 
-Place production scripts for figure types that do NOT yet have a dedicated sub-skill. These are used by the Hub's long-tail handler for pattern-level reference.
+在此放置**尚无**专用子 skill 的图类型的生产脚本。Hub 的长尾处理器把它们用作模式级参考。
 
-Organize by figure type with clear file naming:
+按图类型组织，文件命名要清晰：
 
 ```
 other/
@@ -21,9 +21,9 @@ other/
 └── ...
 ```
 
-## When to Promote to Sub-Skill
+## 何时升级为子 skill
 
-When a figure type in this directory accumulates 5+ request patterns and 3+ production scripts, consider:
-1. Creating a dedicated sub-skill directory at the project root
-2. Moving the scripts from `other/` to the new sub-skill's `assets/figures/` directory
-3. Adding the six-section SKILL.md with domain expertise
+当本目录中某个图类型积累了 5 个以上请求模式和 3 个以上生产脚本时，考虑：
+1. 在项目根目录创建专用子 skill 目录
+2. 把脚本从 `other/` 移到新子 skill 的 `assets/figures/` 目录
+3. 添加包含领域专业知识的六节式 SKILL.md

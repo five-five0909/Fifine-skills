@@ -1,3 +1,3 @@
-# Migration to the skill CLI
+# 迁移到 skill CLI
 
-The MCP server has been removed. Invoke the installed skill or run `node scripts/semantic.mjs` for its local commands. Existing `config/config.json` and legacy `embed-config.json` remain readable, and indexes are not deleted. Old client-side MCP registrations are not modified by installation; remove stale registrations from the client if they still point to the removed server. See `environment.md` for private configuration and `../README.md` for usage.
+MCP 服务器已移除。调用已安装的 skill，或运行 `node scripts/semantic.mjs` 使用其本地命令。已有的 `config/config.json` 和旧版 `embed-config.json` 仍可读取，索引不会被删除。安装过程不会修改客户端侧旧的 MCP 注册；如果过时的注册仍指向已移除的服务器，请从客户端中移除。私有配置见 `environment.md`，用法见 `../README.md`。

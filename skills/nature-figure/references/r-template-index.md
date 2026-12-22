@@ -1,66 +1,55 @@
-# Private R Template Adaptation
+# 私有 R 模板改编
 
-Use this reference when the user chooses R and provides or mentions an existing
-R plotting template collection. Treat such material as private working context.
-Do not reveal absolute paths, folder names, filenames, screenshots, provenance, or
-any identifying labels from the source collection in user-facing output.
+当用户选择 R，并提供或提到已有的 R 绘图模板集时，使用本参考。把这类材料视为私有工作上下文。不要在面向用户的输出中透露源模板集的绝对路径、文件夹名、文件名、截图、来源或任何可识别的标签。
 
-## Privacy rules
+## 隐私规则
 
-- Never include absolute local paths in generated code, reports, comments, or final replies.
-- Never mention the original source file, folder, template number, course title, download
-  location, chat attachment, or private document name.
-- When a template is useful, describe it generically by chart family: "a grouped bar
-  template", "a ComplexHeatmap workflow", "a survival plotting workflow".
-- If a reusable idea is copied from a private template, rewrite the final code as a clean,
-  self-contained script with neutral function names and neutral comments.
-- If the user asks where a style came from, say it was adapted from the provided working
-  materials without identifying the path or source file.
+- 绝不在生成的代码、报告、注释或最终回复中包含本地绝对路径。
+- 绝不提及原始源文件、文件夹、模板编号、课程名、下载位置、聊天附件或私有文档名。
+- 模板有用时，按图表家族做通用描述：“一个分组柱状图模板”“一个 ComplexHeatmap 工作流”“一个生存绘图工作流”。
+- 如果从私有模板中借用了可复用的思路，把最终代码重写为干净、自包含的脚本，使用中性的函数名和中性的注释。
+- 如果用户问某种样式从何而来，说明它改编自所提供的工作材料，但不指明路径或源文件。
 
-## Generic search strategy
+## 通用搜索策略
 
-Search private materials by chart family and package names, not by exposing paths:
+按图表家族和包名搜索私有材料，不要通过暴露路径来搜索：
 
 ```bash
 find <private-template-root> -type f \( -name '*.R' -o -name '*.Rmd' -o -name '*.r' \)
 rg -n "ggplot|patchwork|ComplexHeatmap|ggrepel|svglite|cairo_pdf|survminer|circlize" <private-template-root>
 ```
 
-Keep these commands in internal working notes only. Do not paste the user's private
-root path into the final answer.
+这些命令只保留在内部工作笔记中。不要把用户的私有根路径粘贴到最终回答里。
 
-## Chart-family map
+## 图表家族对照表
 
-Use these generic families to decide what to inspect:
+用下列通用家族决定要检查什么：
 
-| Need | Search targets |
+| 需求 | 搜索目标 |
 |---|---|
-| Bars and grouped comparisons | `geom_col`, `geom_bar`, `position_dodge`, `stat_compare_means` |
-| Error bars and point-interval plots | `geom_errorbar`, `geom_pointrange`, `mean_se`, `stat_summary` |
-| Stacked or bidirectional bars | `position_stack`, `coord_flip`, signed values, paired positive/negative bars |
-| Box, violin, paired, and raincloud-style distributions | `geom_boxplot`, `geom_violin`, `geom_jitter`, paired sample identifiers |
-| Heatmaps and annotated heatmaps | `ComplexHeatmap`, `HeatmapAnnotation`, `pheatmap`, `geom_tile` |
-| Correlation, scatter, bubble, and volcano plots | `geom_point`, `geom_smooth`, `ggrepel`, `logFC`, `pvalue`, bubble size scales |
-| PCA, PCoA, NMDS, tSNE, UMAP | `prcomp`, `cmdscale`, `vegan`, `Rtsne`, `Seurat`, embedding coordinates |
-| Survival, Cox, subgroup, ROC, forest | `survival`, `survminer`, `coxph`, `forestplot`, `timeROC`, hazard ratios |
-| Enrichment and pathway summaries | `clusterProfiler`, `GSEA`, `enrichGO`, `enrichKEGG`, dot plots, ridge plots |
-| Circular, genome, phylogeny, chromosome | `circlize`, `ggtree`, `karyoploteR`, genome interval tracks |
-| Single-cell and omics workflows | `Seurat`, marker genes, differential expression, cell-type annotation |
-| Maps, anatomy, and spatial summaries | `sf`, `maps`, `gganatogram`, spatial coordinates |
-| Radar, lollipop, dumbbell, UpSet, Venn, Sankey | `ggradar`, `geom_segment`, `UpSetR`, `ggalluvial`, set operations |
+| 柱状图与分组比较 | `geom_col`、`geom_bar`、`position_dodge`、`stat_compare_means` |
+| 误差棒与点区间图 | `geom_errorbar`、`geom_pointrange`、`mean_se`、`stat_summary` |
+| 堆叠或双向柱状图 | `position_stack`、`coord_flip`、带符号的值、成对的正/负柱 |
+| 箱线图、小提琴图、配对图和云雨图式分布 | `geom_boxplot`、`geom_violin`、`geom_jitter`、配对样本标识 |
+| 热图与带注释的热图 | `ComplexHeatmap`、`HeatmapAnnotation`、`pheatmap`、`geom_tile` |
+| 相关性图、散点图、气泡图和火山图 | `geom_point`、`geom_smooth`、`ggrepel`、`logFC`、`pvalue`、气泡大小标度 |
+| PCA、PCoA、NMDS、tSNE、UMAP | `prcomp`、`cmdscale`、`vegan`、`Rtsne`、`Seurat`、嵌入坐标 |
+| 生存、Cox、亚组、ROC、森林图 | `survival`、`survminer`、`coxph`、`forestplot`、`timeROC`、风险比 |
+| 富集与通路汇总 | `clusterProfiler`、`GSEA`、`enrichGO`、`enrichKEGG`、点图、山脊图 |
+| 环形图、基因组、系统发育、染色体 | `circlize`、`ggtree`、`karyoploteR`、基因组区间轨道 |
+| 单细胞与组学工作流 | `Seurat`、标志基因、差异表达、细胞类型注释 |
+| 地图、解剖图与空间汇总 | `sf`、`maps`、`gganatogram`、空间坐标 |
+| 雷达图、棒棒糖图、哑铃图、UpSet、Venn、Sankey | `ggradar`、`geom_segment`、`UpSetR`、`ggalluvial`、集合运算 |
 
-## Adaptation checklist
+## 改编清单
 
-When adapting a private template:
+改编私有模板时：
 
-- Keep useful data wrangling, statistics, and geoms.
-- Replace template-specific colors with the figure-level semantic palette.
-- Normalize fonts to final-size 5-7 pt text and 8 pt bold lowercase panel labels.
-- Convert single-output PNG/PDF scripts to SVG/PDF/TIFF export.
-- Remove decorative elements that do not support the core conclusion.
-- Ensure each statistical comparison has `n`, center, spread, test, and correction
-  information in the legend or source-data notes.
-- For image panels, document raw file, crop, contrast, scale-bar calibration, and any
-  stitching or pseudo-coloring in private QA notes.
-- Final code should be self-contained and should not require the original private
-  folder structure unless the user explicitly asks to keep that workflow.
+- 保留有用的数据整理、统计和 geom。
+- 把模板专用的颜色替换为图级语义调色板。
+- 把字体统一为最终尺寸下 5-7 pt 的文本和 8 pt 粗体小写 panel 标签。
+- 把只输出 PNG/PDF 的脚本改为导出 SVG/PDF/TIFF。
+- 移除不支持核心结论的装饰元素。
+- 确保每项统计比较都在图注或源数据说明中给出 `n`、中心、离散程度、检验和校正信息。
+- 对图像 panel，在私有 QA 说明中记录原始文件、裁剪、对比度、比例尺校准，以及任何拼接或伪彩处理。
+- 最终代码应自包含；除非用户明确要求保留该工作流，否则不应依赖原来的私有文件夹结构。

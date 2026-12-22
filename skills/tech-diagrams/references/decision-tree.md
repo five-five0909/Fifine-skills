@@ -1,146 +1,146 @@
-# Decision Tree / Flowchart Diagram Reference
+# 决策树 / 流程图参考
 
-> Deep reference for Decision Tree and Flowchart diagrams used for technology selection, pattern selection, or process routing. Supplements `diagram-types.md` with guidance from ISO 5807, UML activity diagrams, clinical decision algorithms, and cloud provider decision guides.
+> 决策树（Decision Tree）和流程图（Flowchart）的深度参考，用于技术选型、模式选择或流程路由。本文补充 `diagram-types.md`，内容取自 ISO 5807、UML 活动图、临床决策算法和云服务商决策指南。
 >
-> **Sources**: ISO 5807 flowchart standard, UML activity diagram conventions, NCCN/ACEP clinical decision algorithms, Azure/AWS/GCP decision trees, flowchart design best practices.
+> **来源**：ISO 5807 流程图标准、UML 活动图惯例、NCCN/ACEP 临床决策算法、Azure/AWS/GCP 决策树、流程图设计最佳实践。
 
-## What is a Decision Tree Diagram?
+## 什么是决策树图？
 
-A decision tree shows **a series of questions or conditions that lead to a recommended outcome** — each branch point narrows the options until arriving at a specific recommendation. It answers: "Given my constraints, which option should I choose?"
+决策树展示**一系列通向推荐结果的问题或条件**：每个分支点都会缩小选项范围，直到得出具体建议。它回答的问题是：“在我的约束下，应该选哪个方案？”
 
-- **Scope**: One decision domain (e.g., "which agent pattern?" or "which database service?")
-- **Primary elements**: Decision diamonds, process rectangles, terminal rounded rectangles
-- **Audience**: Architects, developers, decision-makers evaluating options
-- **Key insight**: The tree's value is in the questions it asks, not just the answers it gives
+- **范围**：一个决策领域（例如“用哪种 agent 模式？”或“用哪种数据库服务？”）
+- **主要元素**：判断菱形、处理矩形、终端圆角矩形
+- **受众**：评估各选项的架构师、开发者、决策者
+- **关键点**：决策树的价值在于它提出的问题，而不只是它给出的答案
 
-## When to Use
+## 何时使用
 
-- **Technology selection**: Which cloud service, framework, or pattern for a given use case
-- **Pattern selection**: Which agent architecture pattern given task complexity
-- **Process routing**: Which workflow path based on input characteristics
-- **Troubleshooting**: Diagnostic flowcharts for debugging common issues
-- **Compliance checks**: Regulatory or policy decision flows
+- **技术选型**：针对给定用例，选择哪种云服务、框架或模式
+- **模式选择**：根据任务复杂度，选择哪种 agent 架构模式
+- **流程路由**：根据输入特征，选择哪条工作流路径
+- **故障排查**：用于调试常见问题的诊断流程图
+- **合规检查**：法规或政策决策流程
 
-## Core Elements
+## 核心元素
 
-| Element | Shape | Description |
+| 元素 | 形状 | 说明 |
 |---------|-------|-------------|
-| **Start** | Rounded rectangle (stadium) | Entry point — states the decision domain |
-| **Decision** | Diamond | Question node — ask a discriminating question |
-| **Process** | Rectangle | Information-gathering or intermediate action step |
-| **Terminal** | Rounded rectangle (stadium) | Recommended outcome — names the answer + brief rationale |
-| **Connector** | Small circle with label | Cross-reference to another part of the tree (avoids long crossing lines) |
-| **Annotation** | Open bracket + text (dashed line to node) | Evidence level, edge case, caveat, or footnote |
+| **起点** | 圆角矩形（胶囊形） | 入口，写明决策领域 |
+| **判断** | 菱形 | 问题节点，提出有区分度的问题 |
+| **处理** | 矩形 | 收集信息的步骤或中间操作步骤 |
+| **终端** | 圆角矩形（胶囊形） | 推荐结果，写明答案 + 简短理由 |
+| **连接符** | 带标签的小圆 | 交叉引用树的另一部分（避免长距离交叉线） |
+| **注释** | 开口括号 + 文字（用虚线连到节点） | 证据等级、边界情况、保留性说明或脚注 |
 
-## Composition Rules
+## 构图规则
 
-### Decision Node Design
-- **Phrase as questions**, not conditions: "Does the task require multiple tools?" not "[tools > 1]"
-- **Binary branching preferred** (Yes/No) — forces clarity
-- Multi-way branching allowed (up to 4 exits) when options are truly parallel
-- **Guard conditions must be mutually exclusive and collectively exhaustive** — every possible state must be covered
+### 判断节点设计
+- **写成问题**，不要写成条件：用 "Does the task require multiple tools?"，不用 "[tools > 1]"
+- **优先使用二元分支**（Yes/No）：迫使表述清晰
+- 当选项真正并列时，允许多路分支（最多 4 个出口）
+- **守卫条件必须互斥且完全穷尽**：必须覆盖每一种可能的状态
 
-### Branch Labeling
-- **Consistent direction convention**: "Yes" always goes **down** (main path continues), "No" always goes **right** (alternative)
-- If multi-way: label each exit with its condition value
-- **Never leave an exit unlabeled** — this is the #1 flowchart error
+### 分支标签
+- **方向约定保持一致**："Yes" 始终向**下**（主路径继续），"No" 始终向**右**（备选）
+- 多路分支：用条件值标注每个出口
+- **绝不留下没有标签的出口**，这是流程图的头号错误
 
-### Terminal Nodes
-- Name the **recommended outcome** (e.g., "Use Orchestrator-Worker Pattern")
-- Include a **one-line rationale** (e.g., "Best for parallel tasks with a central coordinator")
-- Color-code by complexity tier or confidence level
+### 终端节点
+- 写明**推荐结果**（例如 "Use Orchestrator-Worker Pattern"）
+- 包含**一行理由**（例如 "Best for parallel tasks with a central coordinator"）
+- 按复杂度层级或置信水平进行颜色编码
 
-### Convergence
-When multiple paths lead to the same recommendation:
-- **2–3 converging paths**: Use a shared terminal node with multiple incoming arrows
-- **4+ converging paths**: Use labeled connector circles pointing to a shared outcome
-- Place terminal nodes in a **right-side or bottom "outcomes column"** for visual clarity
+### 汇聚
+当多条路径通向同一建议时：
+- **2–3 条路径汇聚**：使用一个共享终端节点，接入多个箭头
+- **4 条以上路径汇聚**：使用带标签的连接符圆圈，指向共享结果
+- 把终端节点放在**右侧或底部的“结果列”**，让视觉更清晰
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 推荐值 | 硬上限 |
 |--------|-------------|--------------|
-| Tree depth (root to deepest terminal) | 5 levels | 7 levels |
-| Branch factor (exits per decision) | 2 (binary) | 4 |
-| Total nodes in diagram | 15–20 | 30 |
-| Terminal nodes (unique outcomes) | 5–8 | 12 |
-| Text per node | 5–15 words | 25 words |
-| Line crossings | 0 | 2–3 |
+| 树的深度（从根到最深的终端） | 5 层 | 7 层 |
+| 分支因子（每个判断的出口数） | 2（二元） | 4 |
+| 图中节点总数 | 15–20 | 30 |
+| 终端节点（不重复的结果） | 5–8 | 12 |
+| 每个节点的文字 | 5–15 个词 | 25 个词 |
+| 线条交叉 | 0 | 2–3 |
 
-### When Limits Are Exceeded
-- **Too deep (>7 levels)**: Decompose into linked sub-trees with connector circles
-- **Too wide (>4 branches at one node)**: Chain binary decisions or convert to a table
-- **Too many total nodes (>30)**: Split by decision dimension (separate tree per concern)
-- **Too many terminals (>12)**: Group recommendations into categories; two-stage decision
+### 超出限制时
+- **过深（>7 层）**：用连接符圆圈拆成相互链接的子树
+- **过宽（单个节点 >4 个分支）**：把二元判断串联起来，或改成表格
+- **节点总数过多（>30）**：按决策维度拆分（每个关注点一棵树）
+- **终端过多（>12）**：把建议归类；分两阶段决策
 
-## Layout Rules
+## 布局规则
 
-### Flow Direction
-- **Top-to-bottom** — matches natural reading order and is the dominant convention
-- Root/start node at **top center**
-- Decision nodes centered, with "Yes" going down and "No" going right
-- Terminal nodes accumulate at the **bottom or right edge**
+### 流向
+- **自上而下**：符合自然阅读顺序，也是主流惯例
+- 根/起始节点放在**顶部中央**
+- 判断节点居中，"Yes" 向下，"No" 向右
+- 终端节点集中在**底部或右边缘**
 
-### Spacing
-- **Even spacing** between nodes on the same level
-- Extra space around diamonds to accommodate branch labels
-- Consistent node sizing — all diamonds same size, all rectangles same width
-- Align nodes on an implicit grid
+### 间距
+- 同一层级的节点之间**间距均匀**
+- 菱形周围留出额外空间，用来放分支标签
+- 节点大小一致：所有菱形同样大小，所有矩形同样宽度
+- 节点对齐到隐含的网格
 
-### Readability
-- Maximum width: viewable without horizontal scrolling (~1200px at readable font sizes)
-- If wider, decompose into linked sub-diagrams
-- Minimize line crossings — use connectors or rearrange layout
+### 可读性
+- 最大宽度：无需水平滚动即可查看（在可读字号下约 1200px）
+- 如果更宽，拆成相互链接的子图
+- 尽量减少线条交叉：使用连接符或重新安排布局
 
-## Color Conventions
+## 颜色约定
 
-| Purpose | Color |
+| 用途 | 颜色 |
 |---------|-------|
-| Decision diamonds | White fill, standard border |
-| Terminal — simple/common | Green fill (#34A853) or green border |
-| Terminal — moderate complexity | Yellow/amber fill (#F29900) or amber border |
-| Terminal — advanced/complex | Red/orange fill (#EA4335) or red border |
-| Process boxes | Light grey fill (#F1F3F4) |
-| Recommended/"happy path" | Thicker line weight or accent-colored arrows |
-| Annotations | Grey text, dashed connector line |
+| 判断菱形 | 白色填充，标准边框 |
+| 终端：简单/常见 | 绿色填充（#34A853）或绿色边框 |
+| 终端：中等复杂度 | 黄色/琥珀色填充（#F29900）或琥珀色边框 |
+| 终端：高级/复杂 | 红色/橙色填充（#EA4335）或红色边框 |
+| 处理方框 | 浅灰色填充（#F1F3F4） |
+| 推荐路径/“happy path” | 更粗的线条或强调色箭头 |
+| 注释 | 灰色文字，虚线连接线 |
 
-### Happy Path Highlighting
-- Use **thicker line weight** or a distinct accent color for the most common path
-- This creates a "fast path" that experienced readers can follow without reading every decision
-- Include a callout: "Most common path: If [condition], go directly to [outcome]"
+### 突出 happy path
+- 对最常见的路径使用**更粗的线条**或醒目的强调色
+- 这样就形成一条“快速路径”，有经验的读者不必阅读每个判断也能跟随
+- 加入标注："Most common path: If [condition], go directly to [outcome]"
 
-## Annotation Conventions
+## 注释约定
 
-- **Numbered footnotes**: Superscript number next to node, detail below the tree
-- **ISO 5807 style**: Open bracket with text, connected by dashed line to the relevant node
-- **Evidence/confidence levels**: "Based on [source]", "Strong recommendation", "Emerging pattern"
-- **Edge case warnings**: "Not recommended for latency-sensitive workloads"
-- **Version/date info**: Decision trees for technology choices should include a date
+- **编号脚注**：节点旁放上标数字，细节写在树的下方
+- **ISO 5807 样式**：带文字的开口括号，用虚线连到相关节点
+- **证据/置信等级**："Based on [source]"、"Strong recommendation"、"Emerging pattern"
+- **边界情况警告**："Not recommended for latency-sensitive workloads"
+- **版本/日期信息**：用于技术选择的决策树应包含日期
 
-## Companion Materials
+## 配套材料
 
-A decision tree works best paired with:
-- **Quick-reference table**: "If your use case is X, use Pattern Y" — lets experienced users skip the tree
-- **Feature comparison matrix**: Detailed comparison of the terminal outcomes
-- **Entry-point shortcuts**: For users who already know some constraints, provide multiple entry points
+决策树最好搭配以下材料：
+- **速查表**：“如果你的用例是 X，使用模式 Y”，让有经验的用户跳过决策树
+- **功能对比矩阵**：详细比较各终端结果
+- **入口捷径**：为已经知道部分约束的用户提供多个入口
 
-## Title Format
+## 标题格式
 
 `PROJECT — Decision Tree: [Decision Domain]`
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正方法 |
 |-------------|-----|
-| Unlabeled decision branches | Every exit from a diamond MUST be labeled with its condition |
-| Ambiguous questions | "Is the system complex?" → "Does the system require more than 3 data sources?" |
-| Missing paths / dead ends | Every decision must account for all possible outcomes |
-| Inconsistent branch direction | Pick a convention (Yes=down, No=right) and maintain it throughout |
-| Process steps in diamonds | Diamonds contain ONLY questions/conditions, never actions |
-| No start/end nodes | Every tree must have a clear entry and at least one terminal |
-| Too much text in nodes | Keep to 5–15 words; use annotations for detail |
-| Spaghetti lines | Use connector circles rather than long crossing lines |
-| No "fast path" indication | Highlight the most common recommendation path |
-| Duplicate terminal nodes | Use convergence (shared terminals or connectors) instead |
-| Missing legend | Include a legend for color coding, line styles, and annotation conventions |
-| No date/version | Technology selection trees go stale — always include a version date |
+| 判断分支没有标签 | 菱形的每个出口都必须标注其条件 |
+| 问题含糊 | "Is the system complex?" → "Does the system require more than 3 data sources?" |
+| 路径缺失 / 死路 | 每个判断都必须考虑所有可能的结果 |
+| 分支方向不一致 | 选定一种约定（Yes=向下，No=向右）并始终遵守 |
+| 把处理步骤放进菱形 | 菱形中只能放问题/条件，绝不放操作 |
+| 没有起始/结束节点 | 每棵树都必须有清晰的入口和至少一个终端 |
+| 节点文字过多 | 保持在 5–15 个词；细节放进注释 |
+| 线条纠缠成一团 | 用连接符圆圈代替长距离交叉线 |
+| 没有标出“快速路径” | 突出最常见的推荐路径 |
+| 终端节点重复 | 改用汇聚（共享终端或连接符） |
+| 缺少图例 | 加入说明颜色编码、线条样式和注释约定的图例 |
+| 没有日期/版本 | 技术选型树会过时，始终写明版本日期 |

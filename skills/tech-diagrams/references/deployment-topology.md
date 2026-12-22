@@ -1,161 +1,161 @@
-# Deployment Topology Diagram Reference
+# 部署拓扑图参考
 
-> Deep reference for Deployment Topology diagrams showing how software maps to infrastructure. Supplements `diagram-types.md` with guidance from C4 deployment diagrams, cloud provider conventions, GCP resource hierarchy, Kubernetes patterns, and UML deployment notation.
+> 部署拓扑（Deployment Topology）图的深度参考，这类图展示软件如何映射到基础设施。本文补充 `diagram-types.md`，内容取自 C4 部署图、云服务商惯例、GCP 资源层级、Kubernetes 模式和 UML 部署记法。
 >
-> **Sources**: C4 model deployment diagrams (Simon Brown), Google Cloud Architecture Center deployment archetypes, GCP landing zone resource hierarchy, Azure/AWS reference architectures, UML 2.x deployment notation, Kubernetes architecture conventions.
+> **来源**：C4 模型部署图（Simon Brown）、Google Cloud Architecture Center 部署原型、GCP landing zone 资源层级、Azure/AWS 参考架构、UML 2.x 部署记法、Kubernetes 架构惯例。
 
-## What is a Deployment Topology Diagram?
+## 什么是部署拓扑图？
 
-A deployment topology shows **where software runs within infrastructure** — mapping logical containers/services from architecture diagrams to physical or virtual deployment targets. It answers: "What runs where, and how is it organized?"
+部署拓扑展示**软件在基础设施中的运行位置**：把架构图中的逻辑容器/服务映射到物理或虚拟的部署目标。它回答的问题是：“什么运行在哪里，如何组织？”
 
-- **Scope**: One deployment environment (dev, staging, prod) for one or more software systems
-- **Primary technique**: Nested containment — infrastructure nodes contain software instances
-- **Audience**: DevOps, infrastructure engineers, operations teams, architects
-- **Key distinction**: Separate from container diagrams (which are deployment-agnostic) per Simon Brown's explicit guidance
+- **范围**：一个或多个软件系统的一个部署环境（dev、staging、prod）
+- **主要手法**：嵌套包含，即基础设施节点包含软件实例
+- **受众**：DevOps、基础设施工程师、运维团队、架构师
+- **关键区别**：按照 Simon Brown 的明确指导，与容器图（和部署无关）分开
 
-## When to Use
+## 何时使用
 
-- **Infrastructure planning**: Showing GCP/Azure/AWS resource organization
-- **Environment documentation**: What's deployed where in production vs. dev
-- **Capacity planning**: Instance counts, scaling configs, regional placement
-- **Operations handoff**: Giving ops teams a map of what they're managing
-- **Migration planning**: Showing target infrastructure for a cloud migration
+- **基础设施规划**：展示 GCP/Azure/AWS 资源的组织方式
+- **环境文档**：生产与开发环境中各部署了什么、在哪里
+- **容量规划**：实例数量、扩缩容配置、区域布置
+- **运维交接**：给运维团队一张其所管理内容的地图
+- **迁移规划**：展示云迁移的目标基础设施
 
-## Core Elements
+## 核心元素
 
-| Element | Visual Treatment | Description |
+| 元素 | 视觉处理 | 说明 |
 |---------|-----------------|-------------|
-| **Deployment Node** | Nested rectangle with label | Where software runs (region, zone, project, cluster, VM, container) |
-| **Infrastructure Node** | Rectangle with distinct icon | Supporting infra that isn't a deployment target (load balancer, DNS, firewall, CDN) |
-| **Software Instance** | Rounded rectangle inside a deployment node | Actual deployed service — maps from C2 containers |
-| **Communication Path** | Labeled arrow between nodes | Network connection with protocol label |
-| **Scaling Annotation** | Badge or text annotation | "x3", "min 1 / max 10", "2 vCPU, 4 GiB" |
+| **部署节点** | 带标签的嵌套矩形 | 软件运行的位置（区域、可用区、项目、集群、VM、容器） |
+| **基础设施节点** | 带独特图标的矩形 | 不作为部署目标的支撑性基础设施（负载均衡器、DNS、防火墙、CDN） |
+| **软件实例** | 部署节点内的圆角矩形 | 实际部署的服务，从 C2 容器映射而来 |
+| **通信路径** | 节点之间带标签的箭头 | 标有协议的网络连接 |
+| **扩缩容注释** | 徽章或文字注释 | "x3"、"min 1 / max 10"、"2 vCPU, 4 GiB" |
 
-## Composition Rules
+## 构图规则
 
-### Containment Hierarchy
-The key visual principle is **nested rectangles** showing containment:
+### 包含层级
+关键的视觉原则是用**嵌套矩形**表示包含关系：
 
 ```
 GCP Organization
-  └── Folder (environment or team)
-       └── Project (billing/IAM boundary)
+  └── Folder（环境或团队）
+       └── Project（计费/IAM 边界）
             ├── Cloud Run service
             ├── GKE Cluster
             │    └── Namespace
-            │         └── Deployment (with replicas annotation)
+            │         └── Deployment（带副本数注释）
             ├── Cloud SQL instance
             ├── Pub/Sub topic
             └── Cloud Storage bucket
 ```
 
-### Environment Handling
-**One diagram per environment** (C4 recommendation). When environments differ substantially, create separate diagrams. Options for showing multiple environments:
+### 环境处理
+**每个环境一张图**（C4 建议）。当各环境差异很大时，分别画图。展示多个环境的选项：
 
-| Approach | When to Use |
+| 方法 | 何时使用 |
 |----------|-------------|
-| **Separate diagrams** per environment | Environments differ substantially (different services, regions) |
-| **Single representative** with differences table | Environments follow the same topology at different scale |
-| **Side-by-side simplified columns** | Differences between environments are the focus |
+| 每个环境**单独画图** | 各环境差异很大（服务、区域不同） |
+| **单张代表图**加差异表 | 各环境拓扑相同，只是规模不同 |
+| **并排的简化列** | 环境之间的差异就是重点 |
 
-### Mapping from C2
-- Each container from the C2 diagram becomes a **named service instance** within a deployment node
-- Use the same name as the C2 container, plus the deployment context
-- External systems from C2 reappear outside the infrastructure boundary
+### 从 C2 映射
+- C2 图中的每个容器都成为部署节点内的一个**具名服务实例**
+- 使用与 C2 容器相同的名称，并加上部署上下文
+- C2 中的外部系统重新出现在基础设施边界之外
 
-### Scaling Representation
-Show replicas/scaling without drawing N copies:
-- **Single instance with badge**: Draw one service with "x3" or "replicas: 3" annotation
-- **Stacked offset rectangles**: 2–3 slightly offset boxes with count annotation
-- **Auto-scaling range**: "min 1 / max 10" text annotation
-- **Dashed boundary**: Like AWS Auto Scaling Group convention
+### 扩缩容表示
+不画 N 个副本，也能展示副本数/扩缩容：
+- **带徽章的单个实例**：画一个服务，加 "x3" 或 "replicas: 3" 注释
+- **错位堆叠的矩形**：2–3 个略微错开的方框，加数量注释
+- **自动扩缩容范围**："min 1 / max 10" 文字注释
+- **虚线边界**：类似 AWS Auto Scaling Group 的惯例
 
-## Density Limits
+## 密度限制
 
-| Metric | Recommended | Hard Ceiling |
+| 指标 | 推荐值 | 硬上限 |
 |--------|-------------|--------------|
-| Nesting depth | 3–4 levels | 5 levels |
-| Services per project/namespace | 4–6 | 8 |
-| Total elements per diagram | 15–20 | 25 |
-| Communication paths (arrows) | 8–12 | 18 |
-| Regions/zones shown | 1–2 | 3 |
+| 嵌套深度 | 3–4 层 | 5 层 |
+| 每个项目/命名空间的服务 | 4–6 | 8 |
+| 每张图的元素总数 | 15–20 | 25 |
+| 通信路径（箭头） | 8–12 | 18 |
+| 展示的区域/可用区 | 1–2 | 3 |
 
-If exceeding limits, split by:
-- **Subsystem**: Frontend deployment, backend deployment, data tier deployment
-- **Layer**: Compute topology vs. data topology
-- **Region**: One diagram per region
+如果超出限制，按以下方式拆分：
+- **子系统**：前端部署、后端部署、数据层部署
+- **层**：计算拓扑与数据拓扑
+- **区域**：每个区域一张图
 
-## Layout Rules
+## 布局规则
 
-### Nesting Structure
-- **Outermost boundary**: Cloud organization or region
-- **Second level**: Folders, projects, or accounts
-- **Third level**: Clusters, VPCs, namespaces
-- **Innermost**: Individual service instances
-- Each nesting level uses a distinct border style (solid, dashed) or subtle fill shade
+### 嵌套结构
+- **最外层边界**：云组织或区域
+- **第二层**：文件夹、项目或账号
+- **第三层**：集群、VPC、命名空间
+- **最内层**：单个服务实例
+- 每个嵌套层级使用不同的边框样式（实线、虚线）或细微的填充色差
 
-### Spatial Arrangement
-- **Top-to-bottom** or **left-to-right** flow from external users through infrastructure layers
-- External traffic enters from the **left or top**
-- Load balancers and gateways sit at infrastructure boundaries
-- Data stores at the **bottom or right**
-- Supporting infrastructure (DNS, CDN, monitoring) along the **top or bottom edge**
+### 空间排布
+- 从外部用户穿过各基础设施层，**自上而下**或**从左到右**流动
+- 外部流量从**左侧或顶部**进入
+- 负载均衡器和网关位于基础设施边界上
+- 数据存储位于**底部或右侧**
+- 支撑性基础设施（DNS、CDN、监控）沿**顶部或底部边缘**排列
 
-### Regional/Zonal Layout
-- Regions as large containing rectangles
-- Zones as sub-rectangles within regions
-- Redundant services shown in each zone (don't abbreviate — each zone gets its own copy)
-- Failover regions in lighter/dashed treatment
+### 区域/可用区布局
+- 区域作为大的包含矩形
+- 可用区作为区域内的子矩形
+- 在每个可用区中都展示冗余服务（不要省略，每个可用区都有自己的一份）
+- 故障转移区域用更浅/虚线的处理方式
 
-### GCP-Specific Conventions
-For GCP deployment topologies:
-- **Organization** → **Folder** → **Project** nesting
-- Use GCP product icons alongside text labels
-- Label projects with actual project IDs where known
-- Show VPC/subnet boundaries only when network topology is relevant (otherwise keep in separate network diagram)
+### GCP 专用约定
+对于 GCP 部署拓扑：
+- **Organization（组织）** → **Folder（文件夹）** → **Project（项目）** 嵌套
+- GCP 产品图标与文字标签并用
+- 已知时，用实际的 project ID 标注项目
+- 只有与网络拓扑相关时才展示 VPC/子网边界（否则放在单独的网络图中）
 
-## Arrow Conventions
+## 箭头约定
 
-- **Labeled with protocol**: "HTTPS", "gRPC", "TCP/5432", "Pub/Sub"
-- Solid arrows for synchronous communication
-- Dashed arrows for async (event-driven, message queue)
-- Show direction: arrows point from caller to callee
-- **Don't show co-location as communication**: Services on the same cluster don't necessarily talk to each other
+- **用协议标注**："HTTPS"、"gRPC"、"TCP/5432"、"Pub/Sub"
+- 同步通信用实线箭头
+- 异步通信用虚线箭头（事件驱动、消息队列）
+- 展示方向：箭头从调用方指向被调用方
+- **不要把同处一地画成通信**：同一集群上的服务不一定相互通信
 
-## Service Configuration Annotations
+## 服务配置注释
 
-How to show config without cluttering:
-- **Inside the service box**: Service name (line 1), key config (line 2–3)
-  - Example: "Cloud Run: agent-service / 2 vCPU, 4 GiB, min 1 / max 10"
-- **Technology tags**: Small text or icon below the service name ("Python 3.12", "Node.js 20")
-- **Supplementary table**: Map service name → instance type, scaling config, region
+展示配置而不造成杂乱的方法：
+- **在服务方框内**：服务名称（第 1 行）、关键配置（第 2–3 行）
+  - 示例："Cloud Run: agent-service / 2 vCPU, 4 GiB, min 1 / max 10"
+- **技术标签**：服务名称下方的小字或图标（"Python 3.12"、"Node.js 20"）
+- **补充表格**：服务名称 → 实例类型、扩缩容配置、区域的对应关系
 
-## Title Format
+## 标题格式
 
 `PROJECT — Deployment Topology: [Environment Name]`
 
-## Relationship to Other Diagrams
+## 与其他图的关系
 
-| Diagram | Shows | Overlap |
+| 图 | 展示内容 | 重叠部分 |
 |---------|-------|---------|
-| **C2 Container** | Logical building blocks (deployment-agnostic) | Same containers appear, but no infrastructure detail |
-| **Network/Security** | Traffic flow, firewalls, subnets | Both show regions/zones, but network focuses on routing |
-| **Deployment Topology** | What runs where on what infrastructure | Maps C2 containers to specific infra |
+| **C2 容器图** | 逻辑构建块（与部署无关） | 出现相同的容器，但没有基础设施细节 |
+| **网络/安全图** | 流量走向、防火墙、子网 | 两者都展示区域/可用区，但网络图侧重路由 |
+| **部署拓扑图** | 什么运行在哪里、运行在什么基础设施上 | 把 C2 容器映射到具体基础设施 |
 
-**Do not merge C2 and Deployment** — keep them separate per C4 model guidance.
+**不要合并 C2 图和部署图**：按照 C4 模型的指导，两者分开。
 
-## Anti-Patterns
+## 反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修正方法 |
 |-------------|-----|
-| Merging container and deployment diagrams | Keep C2 (logical) and deployment (physical) separate |
-| Generic/theoretical infrastructure | Name actual projects, regions, service instances |
-| Mixed abstraction levels | Keep consistent granularity — don't mix individual functions with high-level gateways |
-| Unlabeled connections | Every arrow needs a protocol label |
-| Misleading nesting | Don't nest a service inside a boundary it doesn't belong to |
-| Showing all environments in one diagram | One diagram per environment; use a differences table for comparison |
-| Co-location implying communication | Being on the same cluster doesn't mean services talk |
-| Drawing N copies for replicas | Use scaling annotations instead |
-| No legend | Include a legend for icons, line styles, and nesting conventions |
-| Trying to show everything | Scope to one environment, one subsystem if needed |
-| Network detail in deployment diagram | Keep VPC/subnet/firewall details in a separate network diagram |
+| 合并容器图和部署图 | 把 C2（逻辑）和部署（物理）分开 |
+| 通用/理论性的基础设施 | 写出实际的项目、区域、服务实例名称 |
+| 抽象级别混杂 | 保持粒度一致；不要把单个函数与高层网关混在一起 |
+| 连接没有标签 | 每个箭头都需要协议标签 |
+| 误导性的嵌套 | 不要把服务嵌套在它不属于的边界内 |
+| 在一张图中展示所有环境 | 每个环境一张图；用差异表做比较 |
+| 用同处一地暗示通信 | 在同一集群上不代表服务之间会通信 |
+| 为副本画 N 份 | 改用扩缩容注释 |
+| 没有图例 | 加入说明图标、线条样式和嵌套约定的图例 |
+| 试图展示一切 | 限定在一个环境，必要时限定在一个子系统 |
+| 在部署图中放网络细节 | 把 VPC/子网/防火墙细节放在单独的网络图中 |
