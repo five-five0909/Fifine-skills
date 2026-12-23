@@ -11,47 +11,12 @@
     {
       "name": "fifine-paddleocr-vl",
       "path": "skills/fifine-paddleocr-vl",
-      "description": "通过官方 AI Studio HTTP API 使用 PaddleOCR-VL，把 PDF、截图、扫描件、图片和纯图片文档解析为 Markdown。当用户要求 OCR、parse（解析）、提取文本/版面/表格/图表、把 PDF/图片转成 Markdown（convert PDF/image to Markdown），或在不使用 MCP 的情况下使用 PaddleOCR/PaddleOCR-VL 时触发。"
-    },
-    {
-      "name": "fifine-handoff",
-      "path": "skills/fifine-handoff",
-      "description": "面向目标的会话交接，把上下文转给一个全新的 agent 会话（提取要点，而非有损压缩）。当用户运行 /fifine-handoff、要求移交上下文、带着明确目标开启新会话、把工作拆到另一个会话，或在结束会话前保留连续性时使用。参数是下一个会话的目标，例如 /fifine-handoff 实现计划的第一阶段。产出一份用完即弃的交接文件，外加一段可直接粘贴的首条消息。触发词：/fifine-handoff、handoff、hand off context、hand off this session、start a new session、continue in a new session、split work to another thread、交接文档、会话续接。不适用于原地压缩（compaction）、会话分支（branch/fork）或写入持久记忆。"
-    },
-    {
-      "name": "fifine-media-to-txt",
-      "path": "skills/fifine-media-to-txt",
-      "description": "使用 ffmpeg 和阿里云 DashScope ASR，把本地视频或音频文件转写为文本。仅当用户要求处理本地视频/音频文件、提取 transcript（转写稿）、把媒体语音转成文本（speech to text），或生成 text稿/文稿/类似字幕的纯文本转写稿时使用。不适用于 URL 下载、网页抓取、抖音（Douyin）链接解析、PDF、图片或一般文本文件。"
-    },
-    {
-      "name": "fifine-grill-me-cn",
-      "path": "skills/fifine-grill-me-cn",
-      "description": "当用户想在执行前对想法或计划做严格审查时使用，尤其适合方案压力测试、工作流审查，或在确定方向前找出缺失的假设。触发词：/fifine-grill-me-cn、压测方案、review idea、找漏洞、pressure test。"
-    },
-    {
-      "name": "fifine-tavily-search",
-      "path": "skills/fifine-tavily-search",
-      "description": "当用户询问当前信息、近期动态、查阅文档或核实事实时使用，尤其是必须实时联网搜索、不能依赖模型过时记忆的情况。触发词：/fifine-tavily-search、search web、联网搜索、current info、live search。"
+      "description": "通过 PaddleOCR 官方 AI Studio HTTP API 识别 PDF、截图、扫描件和图片，先让用户在 PaddleOCR-VL-1.8、PP-OCRv6、PP-StructureV3 等模型中选择，再输出 Markdown 或逐行文字。当用户要求 OCR、parse（解析）、文字识别、提取文本/版面/表格/图表、把 PDF/图片转成 Markdown（convert PDF/image to Markdown），或提到 PaddleOCR、PaddleOCR-VL、PP-OCR、PP-Structure 时使用。触发词：/fifine-paddleocr-vl、PaddleOCR、OCR、文字识别、图片转文字、PDF 转 Markdown。"
     },
     {
       "name": "fifine-prompt-amplifier",
       "path": "skills/fifine-prompt-amplifier",
       "description": "当用户想把一条指令改写成更强的执行 prompt，再交给另一个模型或工作流时使用，尤其适合重视遵循度和精确性的情况。触发词：/fifine-prompt-amplifier、amplify prompt、强化指令、rewrite instruction。"
-    },
-    {
-      "name": "fifine-adaptive-runtime-orchestrator",
-      "path": "skills/fifine-adaptive-runtime-orchestrator",
-      "description": "当命令、构建、训练、下载、benchmark、性能诊断或远程任务可能超出单次工具调用的时长，或 agent 需要在不询问用户的情况下自行决定使用哪种 shell、执行器、主机、等待、profiling 或 benchmark 策略时，使用此 skill。产出探测得到的 Runtime Profile、执行器/shell 选择、带真实 Job ID 的已启动任务、自适应轮询，以及可选的先测量后优化的性能优化。触发词：/fifine-adaptive-runtime-orchestrator、long-running task、performance tuning、benchmark、profiling、background job、poll、sleep、nohup、timeout、SSH long task、SSH 长任务、性能诊断、性能优化、后台任务、长任务、轮询、卡死检测、wait for job、Slurm、tmux、Start-Process。不适用于几秒内返回的一次性短命令，这类命令直接运行即可。"
-    },
-    {
-      "name": "fifine-session-memory-curator",
-      "path": "skills/fifine-session-memory-curator",
-      "description": "把当前对话中持久的偏好、纠正、踩坑和经验教训整理成可审计的 agent 记忆，而不盲目把每句话都当作事实。当用户要求整理会话记忆或写入全局 agent 配置时使用。触发词：/fifine-session-memory-curator、user scoop、session memory、用户偏好归纳、踩坑经验总结、写入全局 agent 配置。"
-    },
-    {
-      "name": "fifine-file-naming-organizer",
-      "path": "skills/fifine-file-naming-organizer",
-      "description": "当用户新建的文件或文件夹应遵循“【状态标签】+YYYYMMDD+核心信息+版本号”规范，或要求对现有文件和文件夹做体检、整理、统一、升版本或重命名时使用。触发词：/fifine-file-naming-organizer、file naming、naming convention、folder structure、rename files、整理文件、整理文件夹、命名规范、文件重命名、状态标签、版本号、定稿锁定。产出合规诊断、建议的目标名称，以及附带映射日志和回滚能力的重命名/移动执行方案。不适用于按标题重命名研究文献 PDF，也不适用于按主题归类文献。"
     },
     {
       "name": "generative-ui",
@@ -67,11 +32,6 @@
       "name": "baoyu-image-gen",
       "path": "skills/baoyu-image-gen",
       "description": "AI 图像生成（AI image generation），支持 OpenAI GPT Image、Azure OpenAI、Google、OpenRouter、DashScope、Z.AI GLM-Image、MiniMax、Jimeng、Seedream、Replicate 和 Agnes API。"
-    },
-    {
-      "name": "fifine-enhance-slide-image",
-      "path": "skills/fifine-enhance-slide-image",
-      "description": "在保留内容和真实素材的前提下，把 PPT 页面、截图或幻灯片文字美化成视觉一致的图像时使用。触发词：/fifine-enhance-slide-image、slide enhancement、PPT 美化、幻灯片美化、幻灯片生图。产出经过检查的幻灯片图像；不适用于独立的科研图表规划。"
     },
     {
       "name": "stem-illustration",
@@ -97,11 +57,6 @@
       "name": "fifine-visual-creation-orchestrator",
       "path": "skills/fifine-visual-creation-orchestrator",
       "description": "以科学问题为驱动的论文配图规划与编排 skill，面向投往 NeurIPS、ICML、ICLR、ACL、CVPR、AAAI、Nature Machine Intelligence、TPAMI、JMLR 和 Nature 系列期刊的 AI、machine learning、deep learning、LLM、RAG、Agent、computer vision 与系统论文。用于从 18 类、180 种类型的图注册表中选型，设计 Nature/NMI 多 panel 证据链，选择 R/Python/Graphviz/交互式/生成式后端，并把执行委派给已安装的可视化 skill，不编造实证证据。触发词：figure planner、multi-panel figure、论文配图、科研绘图、多 panel 图。"
-    },
-    {
-      "name": "fifine-ppt-typography-designer",
-      "path": "skills/fifine-ppt-typography-designer",
-      "description": "使用从 ModelScope 同步或用户指定的字体库，设计专业的 PowerPoint 字体排印系统。用于选择 PPT 字体、搭配中英文字体、设计幻灯片标题层级、给出字体搭配建议或生成字体预览。触发词：PPT typography、font pairing、PPT 字体、字体搭配、标题层级、字体预览。"
     },
     {
       "name": "pstack-architect",

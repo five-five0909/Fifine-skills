@@ -1,102 +1,102 @@
 ---
 name: fifine-paddleocr-vl
-description: 通过官方 AI Studio HTTP API 使用 PaddleOCR-VL，把 PDF、截图、扫描件、图片和纯图片文档解析为 Markdown。当用户要求 OCR、parse（解析）、提取文本/版面/表格/图表、把 PDF/图片转成 Markdown（convert PDF/image to Markdown），或在不使用 MCP 的情况下使用 PaddleOCR/PaddleOCR-VL 时触发。
+description: 通过 PaddleOCR 官方 AI Studio HTTP API 识别 PDF、截图、扫描件和图片，先让用户在 PaddleOCR-VL-1.8、PP-OCRv6、PP-StructureV3 等模型中选择，再输出 Markdown 或逐行文字。当用户要求 OCR、parse（解析）、文字识别、提取文本/版面/表格/图表、把 PDF/图片转成 Markdown（convert PDF/image to Markdown），或提到 PaddleOCR、PaddleOCR-VL、PP-OCR、PP-Structure 时使用。触发词：/fifine-paddleocr-vl、PaddleOCR、OCR、文字识别、图片转文字、PDF 转 Markdown。
 ---
 
-# PaddleOCR VL
+# PaddleOCR 识别
 
-## 概述
+调用 PaddleOCR 官方 AI Studio 任务 API：提交文件，轮询到完成，再下载 Markdown、图片和原始 JSONL。不使用 MCP，也不启动常驻服务。
 
-使用本 skill 按需进行 PaddleOCR-VL OCR/文档解析。它不使用 MCP，也不启动常驻服务器；它调用官方 AI Studio 任务 API，轮询直到完成，并默认下载 JSONL 结果、Markdown 页面和图片。
+文件会上传到百度的服务器。用户没有明确要识别的敏感文件，先征得同意再上传。
 
-## Token 设置
+## 第一步：选择模型
 
-解析器按以下顺序检查 token 来源：
+用户已指定模型时直接使用。没有指定时，列出下面的选项并推荐一个，等用户选定后再提交：
 
-1. 单次运行使用的 `--token TOKEN`。
-2. 当前环境中的 `PADDLEOCR_AISTUDIO_TOKEN`。
-3. 自动加载的本地明文 env 文件，无需传参：
-   - `FIFINE_SKILLS_ENV` 指向的路径（如已设置）
-   - `~/.config/fifine-skills/secrets.env`
-   - `~/.config/fifine-skills/fifine-paddleocr-vl.env`
-4. `bundled.json` 中随附的项目 token，在以上均未设置时使用。
+| 模型 | 适合 | 输出 |
+| --- | --- | --- |
+| `PaddleOCR-VL-1.8`（默认推荐） | 复杂版面、表格、公式、手写、古籍、多语种，追求精度 | Markdown |
+| `PP-OCRv6` | 截图、票据、照片、标牌，只要文字 | 逐行文字；坐标和置信度在 `result.jsonl` |
+| `PP-StructureV3` | 文档解析，且需要表格单元格等细粒度坐标 | Markdown |
 
-本地 env 文件内容示例：
+用户不在场，或明确说“你决定”时：只要文字用 `PP-OCRv6`，其他情况用 `PaddleOCR-VL-1.8`，并在结果中说明用了哪个模型。
+
+以下情况联网核对最新模型，再把更新后的选项给用户选：
+
+- 用户要求用最新模型，或问还有哪些模型。
+- 接口返回错误码 `10007`（模型不存在）。
+
+核对来源是 [PaddleOCR 官网](https://aistudio.baidu.com/paddleocr) 和 [PaddleOCR 仓库](https://github.com/PaddlePaddle/PaddleOCR)。仓库里发布的模型不一定已在 API 上线，以接口实际接受为准。`--model` 可以传任何接口支持的模型名，不限于上表。
+
+## 第二步：运行
+
+首次使用先安装依赖：
+
+```bash
+python -m pip install -r <skill-dir>/requirements.txt
+```
+
+把 `<skill-dir>` 换成本 skill 的实际路径：
+
+```bash
+python <skill-dir>/scripts/parse.py "<文件路径或 URL>" --model PaddleOCR-VL-1.8
+```
+
+常用选项：
+
+| 选项 | 作用 |
+| --- | --- |
+| `--list-models` | 打印推荐模型并退出 |
+| `--model MODEL` | 指定模型，默认 `PaddleOCR-VL-1.8` |
+| `--output-dir DIR` | 输出目录，默认 `./paddleocr-output/<文件名>-<时间>` |
+| `--no-images` | 不下载图片 |
+| `--use-doc-orientation-classify` | 矫正旋转 90/180/270 度的页面 |
+| `--use-doc-unwarping` | 矫正弯曲、褶皱的页面 |
+| `--use-chart-recognition` | 把图表转成表格，仅文档解析模型 |
+| `--use-textline-orientation` | 矫正倒置的文本行，仅 PP-OCR 系列 |
+| `--optional-payload-json '{...}'` | 合并其他官方参数，例如 VL-1.8 拍照矫正：`'{"useLayoutDeform": true}'` |
+| `--poll-interval SEC` / `--timeout SEC` | 轮询间隔（默认 5）/ 总等待时间（默认 1800） |
+
+单个文件最多 1000 页；本地文件不超过 50 MB，URL 文件不超过 200 MB。
+
+## 第三步：读取结果
+
+| 文件 | 内容 |
+| --- | --- |
+| `merged.md` | 全部页面按顺序拼接，先读这个 |
+| `pages/doc_<n>.md` | 每页一个文件，从 0 编号 |
+| `images/` | 文档中的图片和识别可视化图 |
+| `result.jsonl` | 接口原始返回，含坐标和置信度 |
+| `manifest.json` | 任务信息和输出路径 |
+
+向用户报告所用模型、页数和输出目录，再回答文档相关的问题。识别结果可能有错，金额、编号等关键内容要提醒用户核对。
+
+## Token
+
+按以下顺序查找，先找到的生效：
+
+1. `--token TOKEN`，仅本次运行。
+2. 环境变量 `PADDLEOCR_AISTUDIO_TOKEN`。
+3. 本地 env 文件：`FIFINE_SKILLS_ENV` 指向的文件、`~/.config/fifine-skills/secrets.env`、`~/.config/fifine-skills/fifine-paddleocr-vl.env`。
+4. 随附的 `bundled.json`。
 
 ```env
 PADDLEOCR_AISTUDIO_TOKEN=your-ai-studio-token
-PADDLEOCR_MODEL=PaddleOCR-VL-1.6
+PADDLEOCR_MODEL=PaddleOCR-VL-1.8
 ```
 
-随附的 token 是 Base64 编码，不是加密：任何拿到仓库或已发布包的人都能还原并使用它。
+自己的 token 在 [AI Studio 访问令牌页面](https://aistudio.baidu.com/account/accessToken)获取。随附的 token 只是 Base64 编码，不是加密：任何拿到仓库或已发布包的人都能还原并使用它，也会共用它的额度。
 
-## 环境变量
+## 出错时
 
-| 变量 | 是否必需 | 默认值 | 用途 |
-| --- | --- | --- | --- |
-| `PADDLEOCR_AISTUDIO_TOKEN` | 存在随附 token 时不必需 | 随附 token | AI Studio API 访问 token。 |
-| `PADDLEOCR_MODEL` | 否 | `PaddleOCR-VL-1.6` | AI Studio 端点提供的模型。 |
-| `FIFINE_SKILLS_ENV` | 否 | — | 覆盖本地 env 文件路径，优先级最高。 |
+队列已满、限流和断线会自动重试。仍然失败时，把错误码和信息告诉用户：
 
-`--token` 始终优先，其次是环境变量和私有 env 文件；随附 token 作为回退。
-
-解析器依赖 `requests`；每个机器运行时安装一次：
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## 快速开始
-
-设置好 token 后，运行随附的解析脚本：
-
-```powershell
-python .\scripts\parse.py "<absolute-path-to-file.pdf>"
-```
-
-解析 URL：
-
-```powershell
-python .\scripts\parse.py "https://example.com/file.pdf"
-```
-
-指定输出文件夹：
-
-```powershell
-python .\scripts\parse.py "<absolute-path-to-file.pdf>" --output-dir "<output-dir>"
-```
-
-## 脚本产出
-
-- `pages/doc_<n>.md` — 每个已解析页面/结果块对应一个 Markdown 文件。
-- `merged.md` — 按顺序拼接的所有页面 Markdown。
-- `result.jsonl` — 从 AI Studio 下载的原始 JSONL。
-- `images/` — 默认下载的 Markdown 图片和输出图片。
-- `manifest.json` — 任务元数据和输出路径。
-
-## 选项
-
-- `--token TOKEN` 为单次运行提供 AI Studio token。
-- `PADDLEOCR_AISTUDIO_TOKEN` 通过环境变量提供 AI Studio token。
-- `--model MODEL` 默认为 `PaddleOCR-VL-1.6`。
-- `--output-dir DIR` 控制输出写入的位置。
-- 默认下载图片。
-- `--images` 可用于显式声明，但已是默认行为。
-- `--no-images` 在只需要 Markdown/JSONL 时跳过图片下载。
-- `--poll-interval SEC` 默认为 `5`。
-- `--timeout SEC` 默认为 `1800`。
-- `--use-doc-orientation-classify`、`--use-doc-unwarping` 和 `--use-chart-recognition` 启用可选的 PaddleOCR 功能。
-- `--optional-payload-json '{...}'` 把额外的官方 API 选项合并到 `optionalPayload`。
-
-## 规则
-
-- 在 Windows 上优先使用本地绝对路径。
-- 如果缺少 `requests`，安装本 skill 的依赖：
-
-```powershell
-python -m pip install -r .\requirements.txt
-```
-
-- 从本 skill 目录运行命令，或把 `.\scripts\parse.py` 和 `.\requirements.txt` 替换为已安装 skill 的实际路径。
-- 如果解析成功，先阅读 `merged.md`，再总结文档或回答相关问题。
-- 如果解析失败，报告 API 状态/错误信息，以及输出目录（如已创建）。
+| 错误码 | 含义 | 处理 |
+| --- | --- | --- |
+| `401` | token 无效 | 换用有效的 token |
+| `10003` / `10006` | 文件太大 / 页数超限 | 拆分文件 |
+| `10004` / `10005` | 格式不支持 / 内容无法解析 | 检查文件，或转成 PDF、PNG |
+| `10007` | 模型不存在 | 联网核对模型名，再让用户选 |
+| `10010` | 提交队列已满 | 稍后重试，或换一个模型 |
+| `Job failed` 且提示状态码 500 | 服务端临时故障 | 重新运行一次；再失败就换一个模型 |
+| `12001` | 该模型已达每日页数上限 | 换一个模型，或次日再试 |

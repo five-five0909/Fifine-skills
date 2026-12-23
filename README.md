@@ -58,20 +58,17 @@ npm install github:five-five0909/Fifine-skills
 
 完整的本地扫描索引见 [`skills.json`](skills.json)，其中包含仅限本地使用的条目。它不是公开安装白名单，白名单是 [`scripts/publishable-skills.json`](scripts/publishable-skills.json)。
 
-写作、学术研究、数学证明和批量翻译类的 25 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
+写作、学术研究和部分通用工具类的 34 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
 
-### 运行时、记忆与文件
+### 识别、检索与指令
 
-- `fifine-adaptive-runtime-orchestrator` 探测真实的执行环境，自动选择执行器和 shell，用自适应轮询等待长时间的构建、训练和远程任务，并能按“先测量”的方法做性能诊断与优化，不为利用率而追求利用率。
-- `fifine-session-memory-curator` 把长期有效的偏好、纠正、踩坑和经验保存在可审计的账本里，只把有依据、可修订的规则提升为全局 agent 指令。
-- `fifine-media-to-txt` 把本地音视频转成文稿。
-- `fifine-file-naming-organizer` 应用【状态标签】+YYYYMMDD+核心信息+版本号的命名公式：为新文件提议规范名称，只读体检现有文件夹，并在确认后执行重命名/移动计划，含定稿锁定、冲突拒绝、映射日志和回滚。
+- `fifine-paddleocr-vl` 调用 PaddleOCR 官方 API 识别 PDF、扫描件、截图和图片。它先让用户选择模型，再输出 Markdown 或逐行文字：`PaddleOCR-VL-1.8`（默认，复杂版面精度最高）、`PP-OCRv6`（只要文字）、`PP-StructureV3`（需要表格单元格等细粒度坐标）。文件会上传到百度的服务器。
+- `fifine-trans-criptase` 恢复 Claude Code 或 Codex 的历史会话，并检索本地代码和文档。
+- `fifine-prompt-amplifier` 把一条指令改写成更强的执行 prompt。
 
 ### 图表与视觉
 
 - `fifine-visual-creation-orchestrator` 是面向 NeurIPS/ICML/ICLR/ACL/CVPR 和 Nature 系列的 AI 论文 Figure Planner。它把科学问题映射到 18 类 180 种图型的注册表，规划 Nature/NMI 多 panel 证据链，并按图型在 R、Python、Graphviz/SVG、交互式、专业工具或运行时提供的生成引擎之间选择。已有的视觉 skill 仍负责投稿图、STEM 插图、架构图、交互式可视化和基于服务商的图像生成。
-- `fifine-enhance-slide-image` 把现有的 PPT 页面、截图或幻灯片文字美化为风格统一的图片。它保留原文、数据和真实素材，支持选页或批量处理，并在交付前检查实际输出。附带的黑金示例是可选的，不是默认风格。生成图像需要一个用户选定且可用的服务；明确要求使用 Magpie 时，需要它的图像 MCP。生成的文字和素材仍需人工核对。选择性安装时，在项目的 `skills.json` 中写 `"include": ["fifine-enhance-slide-image"]`。
-- `fifine-ppt-typography-designer` 是仅限本地扫描的条目，用于 PPT 字体搭配、预览和 PPTX 排版。历史清单和八套方案写在该 skill 中，字体文件不进入 Git 和 npm。它默认使用 ModelScope 数据集 `fifine/fifine-font`，需要时通过进程环境变量 `MODELSCOPE_API_TOKEN` 提供凭据，也可以指定本地字体目录。字体的再分发权限仍需核实，该 skill 目前不在 postinstall 白名单中。
 
 ### pstack：严谨的工程工作流（中文版）
 

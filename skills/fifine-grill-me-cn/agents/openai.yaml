@@ -1,5 +1,0 @@
-interface:
-  display_name: "fifine-grill-me-cn"
-  short_description: "Pressure-test a plan, workflow, or execution path before acting."
-  icon: "sparkles"
-  brand_color: "#7C3AED"

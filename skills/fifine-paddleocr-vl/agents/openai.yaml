@@ -1,4 +1,4 @@
 interface:
   display_name: "fifine-paddleocr-vl"
-  short_description: "使用 PaddleOCR-VL AI Studio API 解析 PDF 和图片。"
-  default_prompt: "使用 PaddleOCR VL 解析这个文件。"
+  short_description: "使用 PaddleOCR 官方 API 识别 PDF 和图片，可选模型。"
+  default_prompt: "使用 PaddleOCR 识别这个文件，先让我选择模型。"

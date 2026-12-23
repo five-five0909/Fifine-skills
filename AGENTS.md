@@ -21,15 +21,13 @@ npm install github:five-five0909/Fifine-skills
 
 pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工具名、模型 slug 和路径，用到这些名称的 skill 开头会指向[宿主映射表](skills/pstack-poteto-mode/references/claude-code.md)。
 
-`fifine-ppt-typography-designer` 的字体文件存放在 Git 之外的 ModelScope 数据集 `fifine/fifine-font` 中。默认目录会同步该数据集，也可以用 `PPT_TYPOGRAPHY_FONT_ROOT` 或 `--root` 指定现有的本地字体库。私有数据集的凭据通过 `MODELSCOPE_API_TOKEN` 提供，绝不写死 token。删除本地字体文件之前，先确认远端有完整且一致的副本，并检查每个字体的再分发许可。
-
 ## 项目级配置
 
 在项目根目录创建 `skills.json`，控制安装哪些 skill、安装到哪里：
 
 ```json
 {
-  "include": ["fifine-handoff", "tech-diagrams"],
+  "include": ["fifine-paddleocr-vl", "tech-diagrams"],
   "targets": ["claude", "codex"]
 }
 ```
@@ -40,20 +38,12 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 | Skill | 说明 |
 |-------|-------------|
-| fifine-paddleocr-vl | PaddleOCR-VL 官方 AI Studio API 文档解析工具，将 PDF/图片/扫描件解析为 Markdown 和图片资产 |
-| fifine-handoff | 面向新会话目标的交接文档：写出一次性 handoff 文件 + 可直接粘贴的首条消息，让下一位 agent 带着目标继续 |
-| fifine-grill-me-cn | 方案压力测试工具 |
+| fifine-paddleocr-vl | 调用 PaddleOCR 官方 API 识别 PDF/图片/扫描件，先让用户选择 PaddleOCR-VL-1.8、PP-OCRv6 或 PP-StructureV3，输出 Markdown 或逐行文字 |
 | fifine-prompt-amplifier | 指令强化工具 |
-| fifine-media-to-txt | 本地视频/音频转文稿工具，使用 ffmpeg + DashScope ASR 输出 transcript.txt |
-| fifine-tavily-search | Tavily 实时网络搜索 |
 | fifine-trans-criptase | 会话续接与本地代码/文档检索工具 |
-| fifine-adaptive-runtime-orchestrator | 自适应运行时编排与性能诊断：自动探测执行环境、选择执行器与 Shell、自适应轮询长任务，并按 measure-first 方法做性能优化 |
-| fifine-session-memory-curator | 将会话偏好、纠错、踩坑和经验整理为可审计、可修订的全局 agent 记忆 |
-| fifine-file-naming-organizer | 文件/文件夹命名与整理：【状态标签】+YYYYMMDD+核心信息+版本号，只读体检存量并按确认计划改名/移动，含定稿锁定、冲突拒绝、映射日志与回滚 |
 | generative-ui | 生成交互式 HTML/SVG widget、Chart.js 图表、UI mockup 与生成艺术 |
 | scientific-figure-making | 面向论文、报告和幻灯片的 matplotlib 出版级科学图表制作 |
 | baoyu-image-gen | 多 provider AI 生图，支持文生图、参考图、比例和批量生成 |
-| fifine-enhance-slide-image | 逐页美化 PPT、截图或文字为统一风格的幻灯片图片，保留原文、数据与真实素材 |
 | stem-illustration | 面向科研、教育、工程的 STEM 机制图、流程图、信息图和教学插图生成 |
 | tech-diagrams | 生成系统架构、C4、网络、数据流、序列等专业技术图 |
 | academic-figure-skill | 面向 Nature/Cell/Science 风格投稿的学术图表规划、润色、QA 与导出 |
@@ -129,7 +119,7 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 ## 已归档的 skill
 
-写作、学术研究、数学证明和批量翻译类的 25 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
+写作、学术研究和部分通用工具类的 34 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
 
 归档目录中的入口文件一律叫 `SKILL.archived.md`。不要在 `archive/` 下放 `SKILL.md`，否则递归扫描仓库的安装器会重新发现它；校验器会拒绝这种情况。
 
@@ -143,23 +133,11 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 | 用户意图 | Skill |
 |----------|-------|
-| 方案压力测试、找逻辑漏洞 | fifine-grill-me-cn |
-| 本地视频或音频转文稿 | fifine-media-to-txt |
-| OCR、解析扫描件/图片/PDF 为 Markdown | fifine-paddleocr-vl |
-| 需要把当前会话按明确目标交接到新会话，并生成可直接粘贴的首条消息 | fifine-handoff |
+| OCR、文字识别、解析扫描件/图片/PDF 为 Markdown | fifine-paddleocr-vl |
 | 强化/改写一条 AI 指令 | fifine-prompt-amplifier |
-| 需要实时联网搜索当前信息 | fifine-tavily-search |
-| 归纳当前会话的用户偏好、纠错和踩坑经验，并维护可修订的全局 agent 记忆 | fifine-session-memory-curator |
-| 命令、构建、训练或远程任务可能超出单次调用，需要后台运行与等待 | fifine-adaptive-runtime-orchestrator |
-| 不确定该用 Bash 还是 PowerShell、能等多久、任务是否还活着 | fifine-adaptive-runtime-orchestrator |
-| 需要性能诊断/优化、benchmark/profiling、并发度选择、GPU/CPU 利用率解释或吞吐量提升 | fifine-adaptive-runtime-orchestrator |
-| 新建文件/文件夹需要按【状态标签】+日期+核心信息+版本号命名，或统一存量文件与目录结构 | fifine-file-naming-organizer |
-| 需要版本号升降级规则、定稿锁定、改名映射记录与回滚 | fifine-file-naming-organizer |
 | 需要交互式可视化、HTML/SVG widget、Chart.js 图表、UI mockup 或生成艺术 | generative-ui |
 | 需要 matplotlib 论文图、报告图、热图、多 panel 或出版级科学图表 | scientific-figure-making |
 | 需要通用 AI 生图、参考图生图、批量生图或多 provider 图片生成 | baoyu-image-gen |
-| 需要逐页美化或重绘现有 PPT、页面截图或文字，并保持内容与素材保真 | fifine-enhance-slide-image |
-| 需要 PPT 字体搭配、字体样张或 PPTX 排版 | fifine-ppt-typography-designer（本地条目；字体从 ModelScope 同步或指定本地目录） |
 | 需要科研机制图、实验流程图、STEM 教学插图、学术海报或概念信息图 | stem-illustration |
 | 需要系统架构图、C4、网络图、数据流、序列图或云架构技术图 | tech-diagrams |
 | 需要 Nature/Cell/Science 风格学术图表规划、润色、QA 或投稿导出 | academic-figure-skill |
@@ -176,7 +154,7 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 ## 运行时与性能规则
 
-长时间运行的命令、后台任务、远程执行、benchmark/profiling 或性能优化，使用 `fifine-adaptive-runtime-orchestrator`。详细规则以 `skills/fifine-adaptive-runtime-orchestrator/SKILL.md` 和 `skills/fifine-adaptive-runtime-orchestrator/references/performance-diagnosis.md` 为准，不要在各工具的配置中重复整套规则。概要：探测真实的目标/运行时，调优之前先建立公平的基线，优化有效的任务吞吐/延迟而不是利用率本身，一次只对一个主要假设做 benchmark，保持正确性和可复现性，并保护硬件安全。
+长时间运行的命令、后台任务、远程执行、benchmark/profiling 或性能优化：探测真实的运行目标，调优之前先建立公平的基线，优化有效产出而不是原始利用率，一次只对一个主要假设做 benchmark，保持正确性和可复现性，并监控硬件安全。
 
 ## Agent 工具
 

@@ -43,7 +43,7 @@ description: 显示在 skill 选择器中的一行描述。触发词：/skill-na
 
 仓库校验器只接受单行的 frontmatter 字段。原创 Fifine skill 通常使用 `fifine-` 命名空间；引入的第三方 skill 保留上游 `SKILL.md` 中的 `name`；pstack 系列是中文本地化版，统一使用 `pstack-` 前缀。无论哪种情况，目录名、frontmatter 的 `name`、`skills.json` 条目、可发布列表和 `agents/openai.yaml` 的 display name 都必须完全一致。
 
-可发布白名单是 `scripts/publishable-skills.json`，`scripts/postinstall.js` 中的后备列表要与它保持同步。PPT 页面美化路由到 `fifine-enhance-slide-image`；它附带的视觉示例是可选的，不是默认风格，所要求的图像服务必须在运行时可用。
+可发布白名单是 `scripts/publishable-skills.json`，`scripts/postinstall.js` 中的后备列表要与它保持同步。
 
 ---
 
@@ -74,7 +74,7 @@ description: 显示在 skill 选择器中的一行描述。触发词：/skill-na
 
 ## 运行时与性能规则
 
-长时间运行的命令、后台任务、远程执行、benchmark/profiling 或性能优化，路由到 `fifine-adaptive-runtime-orchestrator`。详细规则以 `skills/fifine-adaptive-runtime-orchestrator/SKILL.md` 和 `skills/fifine-adaptive-runtime-orchestrator/references/performance-diagnosis.md` 为准，不要在这里重复。简述：探测真实的运行目标，调优之前先建立基线，优化有效产出而不是原始利用率，一次只对一个主要假设做 benchmark，保持正确性和可复现性，并监控硬件安全。
+长时间运行的命令、后台任务、远程执行、benchmark/profiling 或性能优化：探测真实的运行目标，调优之前先建立公平的基线，优化有效产出而不是原始利用率，一次只对一个主要假设做 benchmark，保持正确性和可复现性，并监控硬件安全。
 
 ---
 

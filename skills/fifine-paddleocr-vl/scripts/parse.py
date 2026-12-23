@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parse PDFs/images with PaddleOCR-VL through the official AI Studio API."""
+"""Parse PDFs/images with PaddleOCR models through the official AI Studio API."""
 
 from __future__ import annotations
 
@@ -22,7 +22,17 @@ except ImportError as exc:  # pragma: no cover - user environment dependent
 
 
 JOB_URL = "https://paddleocr.aistudio-app.com/api/v2/ocr/jobs"
-DEFAULT_MODEL = "PaddleOCR-VL-1.6"
+DEFAULT_MODEL = "PaddleOCR-VL-1.8"
+
+# Models offered to the user. Any other model name accepted by the API can still be passed to --model.
+MODELS = {
+    "PaddleOCR-VL-1.8": "文档解析，精度最高：复杂版面、表格、公式、手写、多语种，输出 Markdown（默认）",
+    "PP-OCRv6": "纯文字识别：截图、票据、照片、标牌，输出逐行文字，坐标和置信度在 result.jsonl",
+    "PP-StructureV3": "文档解析：输出 Markdown，并提供表格单元格等更细的坐标",
+}
+
+RETRY_STATUS = {429, 500, 502, 503, 504}
+QUEUE_FULL_CODE = 10010
 
 PRIVATE_ENV_PATHS = (
     os.getenv("FIFINE_SKILLS_ENV", ""),
@@ -79,9 +89,17 @@ def safe_name(value: str) -> str:
     return re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", name).strip(" .") or "paddleocr-output"
 
 
+class ListModels(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        for name, summary in MODELS.items():
+            print(f"{name}\t{summary}")
+        parser.exit()
+
+
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Parse a PDF/image using PaddleOCR-VL AI Studio API.")
+    parser = argparse.ArgumentParser(description="Parse a PDF/image using the PaddleOCR AI Studio API.")
     parser.add_argument("file_path", help="Local file path or HTTP(S) file URL.")
+    parser.add_argument("--list-models", nargs=0, action=ListModels, help="Print the suggested models and exit.")
     parser.add_argument("--output-dir", default=None, help="Output directory. Default: ./paddleocr-output/<input-name>-<timestamp>")
     parser.add_argument("--token", default=os.getenv("PADDLEOCR_AISTUDIO_TOKEN") or bundled_token())
     parser.add_argument("--model", default=os.getenv("PADDLEOCR_MODEL", DEFAULT_MODEL))
@@ -104,17 +122,26 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--use-doc-orientation-classify", action="store_true")
     parser.add_argument("--use-doc-unwarping", action="store_true")
-    parser.add_argument("--use-chart-recognition", action="store_true")
+    parser.add_argument("--use-chart-recognition", action="store_true", help="Document parsing models only.")
+    parser.add_argument("--use-textline-orientation", action="store_true", help="PP-OCR models only.")
     parser.add_argument("--optional-payload-json", default=None, help="JSON object merged into optionalPayload.")
     return parser.parse_args()
+
+
+def is_text_ocr(model: str) -> bool:
+    return model.upper().startswith("PP-OCR")
 
 
 def build_optional_payload(args: argparse.Namespace) -> dict:
     payload = {
         "useDocOrientationClassify": bool(args.use_doc_orientation_classify),
         "useDocUnwarping": bool(args.use_doc_unwarping),
-        "useChartRecognition": bool(args.use_chart_recognition),
     }
+    # PP-OCR models only read text lines and take a different switch from the document parsers.
+    if is_text_ocr(args.model):
+        payload["useTextlineOrientation"] = bool(args.use_textline_orientation)
+    else:
+        payload["useChartRecognition"] = bool(args.use_chart_recognition)
     if args.optional_payload_json:
         extra = json.loads(args.optional_payload_json)
         if not isinstance(extra, dict):
@@ -123,38 +150,70 @@ def build_optional_payload(args: argparse.Namespace) -> dict:
     return payload
 
 
-def submit_job(args: argparse.Namespace, headers: dict, optional_payload: dict) -> str:
+def get_with_retry(url: str, timeout: float, headers: dict | None = None, attempts: int = 5) -> requests.Response:
+    """GET is safe to repeat, so ride out dropped connections and transient server errors."""
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.get(url, headers=headers, timeout=timeout)
+            if response.status_code not in RETRY_STATUS or attempt == attempts:
+                response.raise_for_status()
+                return response
+            reason = f"HTTP {response.status_code}"
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            if attempt == attempts:
+                raise
+            reason = type(exc).__name__
+        delay = 2 ** (attempt - 1)
+        print(f"Request failed ({reason}), retrying in {delay}s", file=sys.stderr)
+        time.sleep(delay)
+    raise AssertionError("unreachable")
+
+
+def error_code(response: requests.Response) -> int | None:
+    try:
+        return response.json().get("code")
+    except (ValueError, AttributeError):
+        return None
+
+
+def post_job(args: argparse.Namespace, headers: dict, optional_payload: dict) -> requests.Response:
     file_path = args.file_path
-    print(f"Processing file: {file_path}")
     if file_path.startswith(("http://", "https://")):
-        request_headers = dict(headers)
-        request_headers["Content-Type"] = "application/json"
-        response = requests.post(
+        return requests.post(
             JOB_URL,
             json={"fileUrl": file_path, "model": args.model, "optionalPayload": optional_payload},
-            headers=request_headers,
+            headers=headers,
             timeout=args.request_timeout,
         )
-    else:
-        path = Path(file_path)
-        if not path.exists():
-            raise FileNotFoundError(f"File not found: {path}")
-        data = {"model": args.model, "optionalPayload": json.dumps(optional_payload, ensure_ascii=False)}
-        with path.open("rb") as file:
-            response = requests.post(
-                JOB_URL,
-                headers=headers,
-                data=data,
-                files={"file": file},
-                timeout=args.request_timeout,
-            )
+    path = Path(file_path)
+    if not path.exists():
+        raise FileNotFoundError(f"File not found: {path}")
+    data = {"model": args.model, "optionalPayload": json.dumps(optional_payload, ensure_ascii=False)}
+    with path.open("rb") as file:
+        return requests.post(
+            JOB_URL, headers=headers, data=data, files={"file": file}, timeout=args.request_timeout
+        )
+
+
+def submit_job(args: argparse.Namespace, headers: dict, optional_payload: dict) -> str:
+    print(f"Processing file: {args.file_path}")
+    print(f"Model: {args.model}")
+    # Retry only when the server says it did not accept the job; resending after a
+    # dropped connection could submit the same document twice.
+    attempts = 6
+    for attempt in range(1, attempts + 1):
+        response = post_job(args, headers, optional_payload)
+        rejected = response.status_code in (429, 503) or error_code(response) == QUEUE_FULL_CODE
+        if not rejected or attempt == attempts:
+            break
+        delay = 5 * attempt
+        print(f"Server busy, retrying in {delay}s: {response.text[:200]}", file=sys.stderr)
+        time.sleep(delay)
 
     print(f"Submit response status: {response.status_code}")
     if response.status_code != 200:
-        print(f"Response content: {response.text}", file=sys.stderr)
-    response.raise_for_status()
-    body = response.json()
-    return body["data"]["jobId"]
+        raise RuntimeError(f"Submit failed (HTTP {response.status_code}): {response.text[:500]}")
+    return response.json()["data"]["jobId"]
 
 
 def poll_job(job_id: str, headers: dict, args: argparse.Namespace) -> dict:
@@ -165,8 +224,7 @@ def poll_job(job_id: str, headers: dict, args: argparse.Namespace) -> dict:
     while True:
         if time.monotonic() > deadline:
             raise TimeoutError(f"Timed out waiting for PaddleOCR job after {args.timeout} seconds: {job_id}")
-        response = requests.get(f"{JOB_URL}/{job_id}", headers=headers, timeout=args.request_timeout)
-        response.raise_for_status()
+        response = get_with_retry(f"{JOB_URL}/{job_id}", args.request_timeout, headers=headers)
         data = response.json()["data"]
         state = data["state"]
         if state != last_state:
@@ -197,14 +255,13 @@ def poll_job(job_id: str, headers: dict, args: argparse.Namespace) -> dict:
 
 
 def download_text(url: str, timeout: float) -> str:
-    response = requests.get(url, timeout=timeout)
-    response.raise_for_status()
+    response = get_with_retry(url, timeout)
+    response.encoding = "utf-8"
     return response.text
 
 
 def download_binary(url: str, path: Path, timeout: float) -> None:
-    response = requests.get(url, timeout=timeout)
-    response.raise_for_status()
+    response = get_with_retry(url, timeout)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(response.content)
 
@@ -234,10 +291,16 @@ def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) ->
             continue
         item = json.loads(line)
         result = item.get("result") or {}
-        layout_results = result.get("layoutParsingResults") or []
-        for res in layout_results:
+        # Document parsers return layoutParsingResults; PP-OCR models return ocrResults.
+        for res in result.get("layoutParsingResults") or result.get("ocrResults") or []:
             markdown = res.get("markdown") or {}
-            text = markdown.get("text") or ""
+            output_images = dict(res.get("outputImages") or {})
+            if "markdown" in res:
+                text = markdown.get("text") or ""
+            else:
+                text = "\n".join((res.get("prunedResult") or {}).get("rec_texts") or [])
+                if res.get("ocrImage"):
+                    output_images["ocr"] = res["ocrImage"]
             md_path = pages_dir / f"doc_{page_num}.md"
             md_path.write_text(text, encoding="utf-8")
             page_files.append(str(md_path))
@@ -250,12 +313,15 @@ def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) ->
                     download_binary(img_url, target, args.request_timeout)
                     image_count += 1
                     print(f"Image saved to: {target}")
-                for img_name, img_url in (res.get("outputImages") or {}).items():
+                for img_name, img_url in output_images.items():
                     target = images_dir / f"{img_name}_{page_num}.jpg"
                     download_binary(img_url, target, args.request_timeout)
                     image_count += 1
                     print(f"Image saved to: {target}")
             page_num += 1
+
+    if page_num == 0:
+        raise RuntimeError(f"No page results found; raw response saved at {output_dir / 'result.jsonl'}")
 
     merged_path = output_dir / "merged.md"
     merged_path.write_text("\n\n".join(merged_parts).strip() + "\n", encoding="utf-8")
