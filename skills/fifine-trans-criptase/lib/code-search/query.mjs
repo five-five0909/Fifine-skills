@@ -1,6 +1,6 @@
 // 代码检索编排：模式选择、降级链和输出格式化。
 import { loadSharedConfig } from '../shared/config.mjs'
-import { loadCodeIndex } from './indexer.mjs'
+import { DISABLED_NOTE, loadCodeIndex } from './indexer.mjs'
 import { exactSearch } from './exact-search.mjs'
 import { semanticSearch } from './semantic-search.mjs'
 import { hybridSearch } from './hybrid-search.mjs'
@@ -13,11 +13,16 @@ function toResult(h, matchType) {
 
 /**
  * codeQuery({query, mode, root_path, limit}) → { mode, query, results, degraded?, notes? }
+ * 不传 mode 时用配置 codeSearch.defaultMode（缺省或无效则为 hybrid）。
  * 降级链：hybrid/semantic 在 embedding 不可用时自动退到 exact，返回体标注 degraded:true + 原因。
  */
-export async function codeQuery({ query, mode = 'hybrid', root_path, limit = 10 } = {}) {
+export async function codeQuery({ query, mode, root_path, limit = 10 } = {}) {
     if (!query) throw new Error('query 必填')
     if (!root_path) throw new Error('root_path 必填')
+
+    const { enabled, defaultMode } = codeConfigDefaults()
+    mode ||= ['exact', 'semantic', 'hybrid'].includes(defaultMode) ? defaultMode : 'hybrid'
+    if (enabled === false) return { mode, query, results: [], error: DISABLED_NOTE }
 
     const idx = loadCodeIndex(root_path)
     if (!idx) {

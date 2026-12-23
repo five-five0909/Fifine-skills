@@ -35,71 +35,67 @@ description: 以科学问题为驱动的论文配图规划与编排 skill，面�
 
 ### 3. 查询 180 种类型的注册表
 
-使用：
+按问题检索。问题可以用中文、英文或中英混合，直接写图名、别名或要回答的问题都行：
 
 ```bash
 python3 "{SKILL_DIR}/scripts/figure_registry.py" search --question "<question>" --limit 10
 ```
 
-需要结构化推荐时，在 skill 目录之外创建输入 JSON，然后运行：
+结果在 `results` 中，按 `search_score` 降序，`matched_terms` 是命中的词。没有命中时返回 `"status": "no_match"`：换更具体的词，或用 `categories` 找到类别后按 `--category` 浏览，不要硬选一个图。
+
+需要结合数据条件的结构化推荐时，在 skill 目录之外创建请求 JSON：
+
+```json
+{
+  "scientific_question": "我们的模型在哪些类别上容易混淆？",
+  "evidence_roles": ["classification"],
+  "available_data": {"labels": true, "probabilities": true, "embeddings": false},
+  "target_venue": "NeurIPS"
+}
+```
 
 ```bash
 python3 "{SKILL_DIR}/scripts/figure_registry.py" recommend --input-json "<request.json>" --limit 3
 ```
 
-用户指定的图表类型同样要验证。如果某种类型的数据或设计假设不成立，则拒绝使用，说明原因，并推荐有效的替代方案。
+`--input-json -` 表示从 stdin 读取。
 
-按以下顺序给候选排序：
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `scientific_question` | 是 | 非空字符串，中英文均可；排序主要由它决定 |
+| `evidence_roles` | 否 | 字符串数组，取值为类别 ID（见 `categories`）或 `quantitative_evidence`、`qualitative_evidence`、`mechanism_analysis`、`method_explanation` |
+| `available_data` | 否 | 对象，键只能是 `probabilities`、`labels`、`embeddings`、`gradients`、`images`、`timestamps`、`pairing_ids`、`seeds_or_folds` |
+| `target_venue` | 否 | 字符串，只用于分数相同时按风格决定先后 |
 
-1. 是否直接回答科学问题，
-2. 数据/设计兼容性，
-3. 证据强度与完整性，
-4. 审稿人是否易于解读，
-5. 多 panel 互补性，
-6. 与 Nature/NMI 投稿目标和风格的契合度，
-7. 实现成本。
+`available_data` 的每个键有三种状态：
+
+- `true`：确认有。
+- `false`：确认没有。硬性要求该数据的图会被拒绝，原因见 `rejected_examples`。
+- 不写：还不清楚。图不会被拒绝，但会降权，并把该项列入 `data_to_confirm`；定稿前逐项向用户确认，不要自行假定为 `true` 或 `false`。
+
+`optional_data_missing` 列出有更好、没有也能画的数据，只作提示。问题和证据角色都没有命中时返回 `no_match`，不会凑数；`note` 提示仅按证据角色命中时，先核对是否切题。字段名、键名或类型写错会报错并列出可用值，退出码为 2。
+
+用户指定的图表类型同样要验证。如果某种类型的数据或设计假设不成立，则拒绝使用，说明原因，并推荐有效的替代方案。脚本只按相关度和数据条件初筛，最终选择按 `references/orchestration-contracts.md` 的“候选排序”决定，其中首要标准是能否直接回答科学问题；同时核对候选的 `avoid_when`。
 
 ### 4. 构建多 panel 论证
 
-每个 panel 必须回答一个独有的子问题。记录注册表 ID、证据角色、源数据、选择理由、被否决的替代方案、重要性（主视觉/支撑/对照）、语义主责 skill、渲染器、风格和完整性检查。
-
-常见的 AI 论文叙事是：方法/设置 → 主要结果 → 机制/训练/表征 → 消融 → 鲁棒性/OOD/不确定性 → 效率/扩展性/部署。只有与论断相符时才使用。Nature 系列期刊的正文图优先采用一个主视觉 panel 加从属证据；只有证据权重相等时才使用等分网格。
-
-如果某个 panel 重复了另一个问题、可由另一个 panel 推导出来、只是把相同数值换了样式，或删掉后不会削弱论断，就把它移除。
+每个 panel 必须回答一个独有的子问题；重复的、可推导的、只换样式的或删掉也不削弱论断的 panel 一律移除。叙事顺序、主视觉与从属证据的安排、每个 panel 要记录的字段，按契约的“多 panel 契约”执行。
 
 ### 5. 指定构图主责与专项主责
 
-- `nature-figure`：严格单一后端的 Nature/高影响力期刊工作流。
-- `academic-figure-skill`：多 panel 规划、生产素材、统计、构图和正式 QA。
-- `scientific-figure-making`：已知类型的 matplotlib 发表级绘图与统一风格。
-- `stem-illustration`：科学机制、图形摘要和 STEM 示意图的语义。
-- `tech-diagrams`：模型架构、软件、系统、RAG/Agent、部署和工具流的语义。
-- `generative-ui`：交互式 HTML/SVG/Chart.js/UI。
-- `baoyu-image-gen`：服务商执行层面的回退，不是实证结果的语义主责。
-
-最终交付物必须恰好有一个构图主责 skill。只有模态确实不同时才增加专项制作者，例如一个示意图 panel 加若干定量结果 panel。
+最终交付物必须恰好有一个构图主责 skill；只有模态确实不同时才增加专项制作者。各 skill 的分工见契约的“下游主责归属”。
 
 ### 6. 选择渲染后端
 
-当 R 和 Python 在科学上等价时，优先使用 R：
+- 静态定量图：R 和 Python 在科学上等价时优先使用 R；选 Python 要有具体理由并记录，不要在同一张静态图中不必要地混用语言。
+- 精确的架构图、流程图和系统图使用 Graphviz/TikZ/SVG；浏览器交互式输出使用 `generative-ui`。
+- 只有确实需要生成式像素时才使用运行时暴露的 `magpie-image`，不猜测其名称或 schema。绝不用生成式引擎生成或编造任何实证或定量结果。
 
-- `ggplot2` / `ggdist`：用于对比、分布、不确定性、校准、回归、鲁棒性和扩展性；
-- `ComplexHeatmap`：用于带注释的矩阵；
-- `patchwork` / `cowplot`：用于 Nature/NMI 的 panel 构图。
-
-有具体理由时使用 Python：PyTorch/TensorFlow 张量、像素级 CV 素材、Grad-CAM、特征图、掩码、扩散轨迹、仅有 Python 的流水线、自定义 matplotlib 几何图形，或下游的 matplotlib 契约。如果 R 路径同样可行却选了 Python，要记录理由。避免在同一张静态图中不必要地混用语言。
-
-精确的架构图、计算图、RAG/Agent 图、轨迹图和部署图使用 Graphviz/TikZ/SVG。浏览器中的交互式输出使用 `generative-ui`。
-
-只有确实需要生成式像素时，才使用运行时暴露的 `magpie-image` 工具：概念插画、图形摘要、封面、艺术素材和非证据性的示意元素。遵循其实际暴露的名称和 schema；绝不猜测。如果不可用，使用语义主责 skill 的渲染器，然后在适当时使用 `baoyu-image-gen`。
-
-绝不用生成式引擎编造基准结果、混淆矩阵、统计图、热图、显微镜证据、印迹图、凝胶图或定量结果。
+具体的库选择、Python 适用场景和生成式引擎的回退顺序，见契约的“后端策略”和“生成式引擎策略”。
 
 ### 7. 应用 Nature/NMI 风格与 QA
 
-ML/AI 对比默认使用 `NMI_PASTEL`，一般的 Nature 系列工作默认使用 `NATURE_CLASSIC`。内容需要时，使用 `CNS_RESTRAINED`、`NATURE_IMAGING`、`NATURE_MATERIAL`、`NATURE_CLINICAL`、`NATURE_GENOMICS` 或 `NATURE_SYSTEMS`。
-
-从 `references/orchestration-contracts.md` 加载确切的配色和完整性规则。各 panel 的语义色保持一致，使用 2–4 种主色加一种强调色，避免默认/彩虹配色，优先采用可编辑的 SVG/PDF 母版加 300 dpi 预览图。
+ML/AI 对比默认使用 `NMI_PASTEL`，一般的 Nature 系列工作默认使用 `NATURE_CLASSIC`；内容需要时改用契约中的其他风格配置。配色、全局视觉规则、证据完整性检查和导出格式都以契约为准，渲染后逐项核对。
 
 ## 注册表命令
 
@@ -109,6 +105,8 @@ python3 "{SKILL_DIR}/scripts/figure_registry.py" categories
 python3 "{SKILL_DIR}/scripts/figure_registry.py" show fig-127
 python3 "{SKILL_DIR}/scripts/figure_registry.py" search --category reliability --backend r
 ```
+
+不带 `--question` 时只按过滤条件列出，`search_score` 为 0，不代表推荐顺序。过滤条件还有 `--evidence-role`、`--data-feature`、`--route`。
 
 ## 输出契约
 

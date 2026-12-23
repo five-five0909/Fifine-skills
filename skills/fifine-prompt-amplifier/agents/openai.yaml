@@ -1,5 +1,5 @@
 interface:
   display_name: "fifine-prompt-amplifier"
-  short_description: "把用户指令改写成更强的执行 prompt。"
+  short_description: "把用户指令改写成更强的执行 prompt，只改写不执行。"
   icon: "sparkles"
   brand_color: "#7C3AED"

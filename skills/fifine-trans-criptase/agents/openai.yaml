@@ -5,7 +5,7 @@ interface:
   short_description: "用精确、语义或混合检索，搜索已索引的本地会话转录、代码和文档。"
 
 skill:
-  name: trans
+  name: fifine-trans-criptase
   entry: ../SKILL.md
 
 capabilities:
@@ -15,7 +15,11 @@ capabilities:
   - local-document-search
 
 triggers:
-  - "/trans"
+  - "/fifine-trans-criptase"
+  - "恢复会话"
+  - "接着上次"
+  - "查历史对话"
+  - "检索本地代码"
   - "resume session"
   - "continue where we left off"
   - "search local code"

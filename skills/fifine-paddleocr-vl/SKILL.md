@@ -67,7 +67,7 @@ python <skill-dir>/scripts/parse.py "<文件路径或 URL>" --model PaddleOCR-VL
 | `pages/doc_<n>.md` | 每页一个文件，从 0 编号 |
 | `images/` | 文档中的图片和识别可视化图 |
 | `result.jsonl` | 接口原始返回，含坐标和置信度 |
-| `manifest.json` | 任务信息和输出路径 |
+| `manifest.json` | 任务信息、输出路径，以及没能下载的图片（`failedImages`） |
 
 向用户报告所用模型、页数和输出目录，再回答文档相关的问题。识别结果可能有错，金额、编号等关键内容要提醒用户核对。
 
@@ -85,11 +85,11 @@ PADDLEOCR_AISTUDIO_TOKEN=your-ai-studio-token
 PADDLEOCR_MODEL=PaddleOCR-VL-1.8
 ```
 
-自己的 token 在 [AI Studio 访问令牌页面](https://aistudio.baidu.com/account/accessToken)获取。随附的 token 只是 Base64 编码，不是加密：任何拿到仓库或已发布包的人都能还原并使用它，也会共用它的额度。
+自己的 token 在 [AI Studio 访问令牌页面](https://aistudio.baidu.com/account/accessToken)获取。随附的 token 是明文：任何拿到仓库或已发布包的人都能使用它，并共用它的额度。
 
 ## 出错时
 
-队列已满、限流和断线会自动重试。仍然失败时，把错误码和信息告诉用户：
+队列已满、限流和断线会自动重试。个别图片下载失败不影响文字结果，告诉用户缺了哪些图片即可。仍然失败时，把错误码和信息告诉用户：
 
 | 错误码 | 含义 | 处理 |
 | --- | --- | --- |

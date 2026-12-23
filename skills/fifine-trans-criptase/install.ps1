@@ -1,23 +1,20 @@
 #Requires -Version 7
 <#
-trans 双客户端安装器：Claude Code + Codex CLI 通用。
-
-不会移动/复制仓库文件——共享源就是"当前运行本脚本所在的目录"，两个客户端都创建 Skill 链接指向这里，
-满足"单一源码"原则，同时避免对用户的 git 工作区做有风险的自动搬迁。如果你想搬到统一的
-~/.agent-tools/trans 共享目录，用 scripts/migrate-config.mjs（需交互确认，不会静默移动文件）。
+fifine-trans-criptase 安装器：Claude Code + Codex CLI（与 install.sh 行为一致）。
+不复制文件，只在各客户端的 skills 目录创建指向本目录的链接。
 
 用法：
-  .\install.ps1                                     # 双客户端安装（缺哪个 CLI 跳过哪个，不中断）
-  .\install.ps1 -Clients claude                      # 只装 Claude Code
-  .\install.ps1 -Clients codex                       # 只装 Codex CLI
+  .\install.ps1                                     # 两个客户端都装，使用内置 embedding 配置
+  .\install.ps1 -Clients claude
   .\install.ps1 -BaseUrl https://api.mistral.ai/v1 -ApiKey sk-xxx -Model mistral-embed
-  .\install.ps1 -Provider local -LocalDtype q8        # 本地模型档
-  .\install.ps1 -SkipIndex                            # 跳过初始索引
-  .\install.ps1 -ExactOnly                            # 不配 embedding，仅关键词检索
+  .\install.ps1 -Provider local -Model Xenova/bge-small-zh-v1.5 -LocalDtype q8
+  .\install.ps1 -SkipIndex                          # 不在后台建初始索引
+  .\install.ps1 -ExactOnly                          # 仅关键词，不联网
 #>
+[CmdletBinding()] # 让拼错的参数直接报错，而不是被忽略
 param(
     [string[]]$Clients = @('claude', 'codex'),
-    [ValidateSet('api', 'local')][string]$Provider,
+    [ValidateSet('api', 'local', 'none')][string]$Provider,
     [string]$BaseUrl,
     [string]$ApiKey,
     [string]$Model,
@@ -28,81 +25,82 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $skillDir = $PSScriptRoot
+$name = 'fifine-trans-criptase'
+$Clients = $Clients -split ','
 
-Write-Host "trans 安装器 —— 共享源目录: $skillDir" -ForegroundColor Cyan
+Write-Host "$name 安装器 —— 共享源目录: $skillDir" -ForegroundColor Cyan
+
+# 目录链接返回链接项，普通目录或不存在返回 $null。用 Get-Item 而不是 Test-Path，才能看到目标已删除的链接。
+function Get-SkillLink {
+    param([string]$Path)
+    $item = Get-Item $Path -Force -ErrorAction SilentlyContinue
+    if ($item -and $item.LinkType -in 'Junction', 'SymbolicLink') { $item }
+}
 
 function New-SkillLink {
-    param([string]$Target, [string]$Source)
-    $parent = Split-Path $Target -Parent
-    if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
-    if (Test-Path $Target) {
-        $item = Get-Item $Target -Force
-        $isLink = $item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink'
-        if ($isLink) {
-            $currentTarget = $item.Target
-            if ($currentTarget -is [array]) { $currentTarget = $currentTarget[0] }
-            if ($currentTarget -eq $Source) {
-                Write-Host "  = 已存在且指向正确: $Target" -ForegroundColor DarkGray
-                return
-            }
-            Write-Host "  ⚠ $Target 已是链接但指向别处 ($currentTarget)，重建为指向当前仓库" -ForegroundColor Yellow
-            Remove-Item $Target -Force -Recurse
-        } else {
-            Write-Host "  ⚠ $Target 已存在且是普通目录（非本安装器创建的链接），跳过，不覆盖用户数据" -ForegroundColor Yellow
-            return
-        }
+    param([string]$SkillsDir)
+    New-Item -ItemType Directory -Force -Path $SkillsDir | Out-Null
+    $target = Join-Path $SkillsDir $name
+    # 旧版把链接命名为 trans；只清理指向本目录的那个
+    $old = Get-SkillLink (Join-Path $SkillsDir 'trans')
+    if ($old -and @($old.Target)[0] -eq $skillDir) {
+        $old.Delete()
+        Write-Host "  ✓ 已移除旧名称链接: $($old.FullName)" -ForegroundColor Green
     }
-    New-Item -ItemType Junction -Path $Target -Target $Source | Out-Null
-    Write-Host "  ✓ 创建链接: $Target -> $Source" -ForegroundColor Green
+    $link = Get-SkillLink $target
+    if ($target -eq $skillDir -or ($link -and @($link.Target)[0] -eq $skillDir)) {
+        Write-Host "  = 已就位: $target" -ForegroundColor DarkGray
+        return
+    }
+    if ($link) {
+        Write-Host "  ⚠ $target 指向别处 ($(@($link.Target)[0]))，改为指向当前目录" -ForegroundColor Yellow
+        $link.Delete()
+    } elseif (Test-Path $target) {
+        Write-Host "  ⚠ $target 已存在且是普通目录，跳过，不覆盖" -ForegroundColor Yellow
+        return
+    }
+    $type = if ($IsWindows) { 'Junction' } else { 'SymbolicLink' }
+    New-Item -ItemType $type -Path $target -Target $skillDir | Out-Null
+    Write-Host "  ✓ 创建链接: $target -> $skillDir" -ForegroundColor Green
 }
 
-function Install-ClaudeClient {
-    $target = Join-Path $HOME '.claude\skills\trans'
-    New-SkillLink -Target $target -Source $skillDir
-}
-
-function Install-CodexClient {
-    $target = Join-Path $HOME '.codex\skills\trans'
-    New-SkillLink -Target $target -Source $skillDir
-    # 通用 agent 目录：部分 CLI/agent（含 Codex）以及未来客户端会去 ~/.agents/skills 发现 Skill，
-    # 与上面 Codex 专属链接并存，两条都指向同一份源目录。
-    $agentsTarget = Join-Path $HOME '.agents\skills\trans'
-    New-SkillLink -Target $agentsTarget -Source $skillDir
-}
-
-# 1. 生成/更新配置（单一真相层：write-config.mjs，PS/bash 共用）
+# 1. 配置：没有自定义参数时不写文件，直接用内置配置
+$cfgArgs = @()
 if ($ExactOnly) {
-    node (Join-Path $skillDir 'scripts\write-config.mjs') --provider api --apiKey ''
-    Write-Host '仅关键词模式：跳过 embedding 配置，semantic/hybrid 不可用，exact 立即可用'
+    $cfgArgs = @('--provider', 'none')
 } else {
-    $cfgArgs = @()
     foreach ($p in @(
             @('provider', $Provider), @('baseUrl', $BaseUrl), @('apiKey', $ApiKey),
             @('model', $Model), @('rerankModel', $RerankModel), @('localDtype', $LocalDtype))) {
         if ($p[1]) { $cfgArgs += "--$($p[0])"; $cfgArgs += $p[1] }
     }
-    node (Join-Path $skillDir 'scripts\write-config.mjs') @cfgArgs
 }
+node (Join-Path $skillDir 'scripts' 'write-config.mjs') @cfgArgs
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-# 2. 逐客户端安装
+# 2. 逐客户端创建链接
 foreach ($c in $Clients) {
     switch ($c) {
-        'claude' { Write-Host "`n[Claude Code]"; Install-ClaudeClient }
-        'codex' { Write-Host "`n[Codex CLI]"; Install-CodexClient }
+        'claude' {
+            Write-Host "`n[Claude Code]"
+            New-SkillLink (Join-Path $HOME '.claude' 'skills')
+        }
+        'codex' {
+            Write-Host "`n[Codex CLI]"
+            New-SkillLink (Join-Path $HOME '.codex' 'skills')
+            New-SkillLink (Join-Path $HOME '.agents' 'skills') # 通用 agent 目录，部分客户端从这里发现 skill
+        }
         default { Write-Host "未知客户端: $c（支持 claude / codex）" -ForegroundColor Yellow }
     }
 }
 
-# 3. 首次自检：验证 embedding 配置，并后台启动适合当前配置的初始索引。
-$bootstrapArgs = @((Join-Path $skillDir 'scripts\bootstrap.mjs'), '--clients', ($Clients -join ','))
+# 3. 自检并按需在后台建初始索引
+$bootstrapArgs = @((Join-Path $skillDir 'scripts' 'bootstrap.mjs'), '--clients', ($Clients -join ','))
 if ($SkipIndex) { $bootstrapArgs += '--no-index' }
+Write-Host ''
 node @bootstrapArgs
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-# 4. 汇总
 Write-Host "`n── 安装完成 ──" -ForegroundColor Cyan
-Write-Host "  共享源目录   : $skillDir"
-Write-Host "  Claude Skill : $(Join-Path $HOME '.claude\skills\trans')"
-Write-Host "  Codex Skill  : $(Join-Path $HOME '.codex\skills\trans')"
-Write-Host "  Agents Skill : $(Join-Path $HOME '.agents\skills\trans')"
-Write-Host "  验证         : node scripts\doctor.mjs"
-Write-Host "  卸载         : .\uninstall.ps1 -Clients claude,codex        （加 -Purge 连索引/配置一起删）"
+Write-Host "  验证 : node `"$(Join-Path $skillDir 'scripts' 'doctor.mjs')`""
+Write-Host "  卸载 : & `"$(Join-Path $skillDir 'uninstall.ps1')`"（加 -Purge 连索引和配置一起删）"

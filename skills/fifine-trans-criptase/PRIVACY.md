@@ -1,119 +1,55 @@
-# Privacy Policy
+# 隐私说明
 
-**English** | [简体中文](#隐私政策)
+本页说明 `fifine-trans-criptase` 读取哪些数据、存在哪里、发给谁。
 
-`trans` (project: trans-criptase) is a local-first tool. It reads your Claude Code
-session transcripts and builds a local search index. This page explains exactly
-what data it touches and where that data goes.
-
-## What it reads
-
-- `~/.claude/projects/**/*.jsonl` — your Claude Code session transcripts, **read-only**.
-  The tool never modifies these files.
-
-## What it stores
-
-- A local index under the plugin directory (`index/`): plaintext chunks of your
-  conversations plus a binary vector blob. This is **stored on your machine only**.
-  It is never uploaded anywhere by the tool itself.
-- Your configuration (`embed-config.json`), which may contain an API key. This file
-  stays local and is git-ignored. The key can instead live in an environment
-  variable so it never lands in a file at all.
-
-## What leaves your machine
-
-This depends entirely on which embedding tier **you choose**:
-
-| Tier | Data that leaves your machine |
-|---|---|
-| **Keyword-only** (no API key) | **Nothing.** Fully offline. |
-| **Local model** (offline ONNX) | **Nothing.** `allowRemoteModels` is hard-locked off. |
-| **Remote API** (opt-in) | Chunk text is sent to the OpenAI-compatible endpoint **you configured**, for embedding and optional reranking. Nothing else. |
-
-The tool has no telemetry, no analytics, and makes no network calls of its own
-other than to the embedding endpoint you explicitly configure in the remote-API tier.
-
-## Retention & size
-
-- **No automatic eviction.** The index only grows; it is never trimmed, aged out,
-  or capped by the tool. It persists until you delete it yourself.
-- **Incremental, append-only.** Each session's new lines are appended once
-  (tracked per-session in `state.json`); unchanged sessions are skipped, so the
-  index never re-grows for content it already holds.
-- **Rough size:** plaintext chunks plus normalized float32 vectors run on the
-  order of a few MB per thousand chunks (≈757 chunks ≈ 3 MB in practice). It scales
-  linearly with how much conversation you index — roughly proportional to the size
-  of the transcripts themselves.
-- **To reset:** delete `index/<project-encoded>/` to wipe one project, or the whole
-  `index/` directory to wipe everything. It rebuilds on the next search/index run.
-
-## Your control
-
-- Choose the keyword-only or local-model tier to keep everything offline.
-- Delete the `index/` directory at any time to remove all stored chunks.
-- Inspect what's stored: `node scripts/semantic.mjs status` lists per-project
-  model / chunk count / index size; the chunks themselves are plaintext in
-  `index/<project>/meta.jsonl`.
-- The API key can be supplied via the `TRANS_EMBED_API_KEY` environment variable
-  so it is never written to disk.
-
-## Contact
-
-Issues: https://github.com/Scotlight/trans-criptase/issues
-
----
-
-# 隐私政策
-
-[English](#privacy-policy) | **简体中文**
-
-`trans`（项目：trans-criptase）是一个本地优先的工具。它读取你的 Claude Code
-会话转录并在本地建立检索索引。本页如实说明它接触哪些数据、数据流向何处。
+**默认会联网。** 本 skill 内置了 Mistral 的 embedding 地址和密钥，不做任何配置时，建语义索引会把会话或代码文本发送到 `https://api.mistral.ai/v1`。内置密钥明文存放在 `config/bundled.json`，任何拿到仓库的人都能使用并共用额度，对应的 Mistral 账户由仓库发布者管理。
 
 ## 读取什么
 
-- `~/.claude/projects/**/*.jsonl` —— 你的 Claude Code 会话转录，**只读**。
-  工具从不修改这些文件。
+- `~/.claude/projects/` 下的 Claude Code 会话转录，只读。
+- `~/.codex/sessions/` 下的 Codex CLI 会话转录，只读。
+- 你指定的项目目录中的代码和文档，只读。`code-index` 会跳过 `.gitignore`、`.transignore` 忽略的文件，以及 `.env.*`、私钥、凭据等敏感文件，但**不检查普通源代码里写死的密钥**。
+- 配置文件和私有 env 文件，位置见 `docs/environment.md`。
 
 ## 存储什么
 
-- 插件目录下的本地索引（`index/`）：你对话的明文切块 + 二进制向量数据。
-  **仅存在于你的机器上**，工具本身绝不上传。
-- 你的配置（`embed-config.json`），可能含 API key。该文件保留在本地且被 git 忽略。
-  key 也可改由环境变量提供，从而完全不落盘。
+- 会话索引（默认在 skill 目录的 `index/`）和代码索引（默认在 `data/code-index/`）：明文切块，语义索引另有向量数据。
+- 你的配置：`~/.config/fifine-skills/trans-criptase.json`，可能包含你自己的 API key，明文保存，权限为 600。
+
+索引只存在本机。会话索引不会自动过期，直到你删除；代码索引在下次更新时会移除已删除或被忽略的文件。
 
 ## 什么会离开你的机器
 
-完全取决于**你选择**的 embedding 档位：
+| 模式 | 发送的内容 |
+| --- | --- |
+| 内置配置（默认） | 见下方列表，发给 Mistral |
+| 自己配置的远程服务 | 同样的内容，发给你填写的地址 |
+| 本地模型 | 无 |
+| 仅关键词（`provider: "none"`） | 无 |
 
-| 档位 | 离开机器的数据 |
-|---|---|
-| **纯关键词**（无 key） | **无。** 全程离线。 |
-| **本地模型**（离线 ONNX） | **无。** `allowRemoteModels` 已焊死关闭。 |
-| **远程 API**（需你主动开启） | 切块文本发送给**你自己配置的** OpenAI 兼容端点，用于 embedding 及可选精排，仅此而已。 |
+使用远程服务时，以下操作会发送数据：
 
-工具无遥测、无分析，除了远程 API 档位中你显式配置的 embedding 端点外，
-自身不发起任何网络请求。
+- `index`、`code-index` 不带 `--no-embed`：待索引的会话或代码文本。
+- 在已有语义索引的项目上运行 `search`：查询文本，以及上次索引后新增的会话内容。
+- 在已有语义索引的项目上运行 `query`、`code-query` 的语义或混合模式：查询文本。配置了精排模型时，会话检索还会发送候选片段。
+- 作为插件启用会话结束 hook 时：已有语义索引的项目新增的会话内容。
+- 安装脚本、配置向导、`doctor`、`code-config-check`：一句固定的测试文本。
 
-## 保留与体量
+对方如何保存和使用这些内容，以该服务的条款为准。工具本身没有遥测和统计。安装本地模型的依赖和模型文件时需要下载，由你手动完成。
 
-- **无自动淘汰。** 索引只增不减，工具不会主动裁剪、按时间过期或设上限，
-  它一直保留直到你自己删除。
-- **增量、只追加。** 每个会话的新增行只索引一次（在 `state.json` 里按会话记录进度），
-  未变动的会话直接跳过，已索引过的内容不会重复增长。
-- **大致体量：** 明文切块 + 归一化 float32 向量，量级约为每千块几 MB
-  （实测 ≈757 块 ≈ 3 MB）。随你索引的对话量线性增长，大致与转录本身的体量成正比。
-- **如何重置：** 删 `index/<项目编码>/` 清除单个项目，或删整个 `index/` 目录清除全部，
-  下次检索/索引时自动重建。
+## 如何不联网
 
-## 你的控制权
+- 单次：建索引加 `--no-embed`，会话检索加 `--exact`，代码检索加 `--mode exact`。
+- 长期：安装时加 `--exact-only`，或运行 `node scripts/write-config.mjs --provider none`。之后任何环境变量都不会重新打开联网，也不会用到内置密钥。
+- 需要语义检索又不想外发：按 `docs/local-model.md` 使用本地模型。
 
-- 选纯关键词或本地模型档，即可全程离线。
-- 随时删除 `index/` 目录即可清除所有已存切块。
-- 查看存了什么：`node scripts/semantic.mjs status` 列出每个项目的模型/块数/索引大小；
-  切块本身是明文，存于 `index/<项目>/meta.jsonl`。
-- API key 可通过 `TRANS_EMBED_API_KEY` 环境变量提供，从而永不写入磁盘。
+## 查看与删除
+
+- 查看：`node scripts/semantic.mjs status` 和 `code-status`；切块明文在各索引目录的 `meta.jsonl`。
+- 删除索引：删除 `index/` 或 `data/code-index/` 下对应项目的目录。
+- 全部删除：运行 `uninstall.sh --purge`（Windows 为 `uninstall.ps1 -Purge`），会先列出路径并要求确认。自定义过位置的索引需要自己删除。
+- 已经发送给远程服务的内容无法通过本工具撤回。
 
 ## 联系
 
-问题反馈：https://github.com/Scotlight/trans-criptase/issues
+问题反馈：https://github.com/five-five0909/Fifine-skills/issues

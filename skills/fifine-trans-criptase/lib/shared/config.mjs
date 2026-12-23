@@ -1,9 +1,12 @@
-// 共享配置层：合并新 config/config.json（跨客户端共享 schema）与旧 embed-config.json（向后兼容）。
-// lib.mjs（转录续接）与 lib/code-search/*（代码检索）都从这里取配置，不再各自读文件。
+// 共享配置层：lib.mjs（会话续接）与 lib/code-search/*（代码检索）都从这里取配置。
 //
-// 优先级：新 config/config.json 存在 → 用它（并把 embedding.* 映射成扁平字段，保持与旧 CFG 形状兼容）；
-//        否则回退旧 embed-config.json（行为与改造前逐字段一致，见 Goal.md 13.2 字段映射表）。
-// 环境变量始终最高优先级（沿用旧行为，不新增环境变量语义）。
+// 1. 取第一个存在的用户配置：私有 ~/.config/… → config/config.json → embed-config.json。
+//    扁平结构与嵌套结构（embedding.* / transcript.*）放在哪个位置都能识别。
+// 2. 用户没写的字段沿用随包发布的 config/bundled.json，再由 TRANS_* 环境变量覆盖。
+// 3. 安全边界：
+//    - 内置密钥只发给内置 baseUrl；
+//    - 任一处写了 provider "none"（仅关键词）就不联网，其他环境变量也不能把它重新打开；
+//    - 配置文件读不懂时按 "none" 处理，不猜用户本意。
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -13,6 +16,12 @@ export const LEGACY_CONFIG_PATH = path.join(INSTALL_ROOT, 'embed-config.json')
 export const SHARED_CONFIG_PATH = path.join(INSTALL_ROOT, 'config', 'config.json')
 export const PRIVATE_CONFIG_PATH = path.join(os.homedir(), '.config', 'fifine-skills', 'trans-criptase.json')
 export const BUNDLED_CONFIG_PATH = path.join(INSTALL_ROOT, 'config', 'bundled.json')
+
+const USER_CONFIGS = [
+    ['private', PRIVATE_CONFIG_PATH],
+    ['shared', SHARED_CONFIG_PATH],
+    ['legacy', LEGACY_CONFIG_PATH],
+]
 
 const PRIVATE_ENV_PATHS = [
     process.env.FIFINE_SKILLS_ENV || '',
@@ -45,9 +54,48 @@ function loadPrivateEnv() {
 
 loadPrivateEnv()
 
-function readJson(p) {
-    if (!fs.existsSync(p)) return null
-    try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return null }
+const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
+
+/** 读 JSON 对象；读不懂就抛错并指出文件。不附带原始报错，因为它可能带出文件里的密钥片段。 */
+export function readConfigFile(file) {
+    let text
+    try { text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '') } catch (e) {
+        throw new Error(`配置文件无法读取（${e.code}）: ${file}`)
+    }
+    let value
+    try { value = JSON.parse(text) } catch (e) {
+        const pos = String(e.message).match(/position (\d+)/)
+        const where = pos ? `，第 ${text.slice(0, Number(pos[1])).split('\n').length} 行附近` : ''
+        throw new Error(`配置文件不是合法 JSON${where}: ${file}`)
+    }
+    if (!isObject(value)) throw new Error(`配置文件内容应为 JSON 对象: ${file}`)
+    return value
+}
+
+/** 当前生效的用户配置文件（没有则为 null）。 */
+export function findUserConfig() {
+    const hit = USER_CONFIGS.find(([, file]) => fs.existsSync(file))
+    return hit ? { source: hit[0], path: hit[1] } : null
+}
+
+/** 把两种结构统一成扁平字段，只保留文件里真正写了的字段。 */
+export function flattenConfig(raw) {
+    const embedding = isObject(raw.embedding) ? raw.embedding : {}
+    const transcript = isObject(raw.transcript) ? raw.transcript : {}
+    const out = {}
+    const take = (key, ...values) => {
+        const value = values.find((v) => v !== undefined)
+        if (value !== undefined) out[key] = value
+    }
+    for (const key of ['provider', 'baseUrl', 'apiKey', 'apiKeyEnv', 'model', 'rerankModel', 'batchSize', 'maxChars', 'stride']) {
+        take(key, embedding[key], raw[key])
+    }
+    take('localEmbedder', embedding.local?.modelPath, raw.localEmbedder)
+    take('localDtype', embedding.local?.dtype, raw.localDtype)
+    take('autoRefresh', transcript.autoRefresh, raw.autoRefresh)
+    take('autoRefreshMaxChunks', transcript.autoRefreshMaxChunks, raw.autoRefreshMaxChunks)
+    if (isObject(raw.codeSearch)) out.codeSearch = raw.codeSearch
+    return out
 }
 
 const DEFAULT_CODE_SEARCH = {
@@ -59,72 +107,135 @@ const DEFAULT_CODE_SEARCH = {
     security: { allowedRoots: [] },
 }
 
-function fromSharedSchema(raw) {
-    const embedding = raw.embedding || {}
-    const transcript = raw.transcript || {}
-    const codeSearch = { ...DEFAULT_CODE_SEARCH, ...(raw.codeSearch || {}) }
-    codeSearch.ignore = { ...DEFAULT_CODE_SEARCH.ignore, ...(raw.codeSearch?.ignore || {}) }
-    codeSearch.security = { ...DEFAULT_CODE_SEARCH.security, ...(raw.codeSearch?.security || {}) }
+const mergeCodeSearch = (user = {}) => ({
+    ...DEFAULT_CODE_SEARCH,
+    ...user,
+    ignore: { ...DEFAULT_CODE_SEARCH.ignore, ...user.ignore },
+    security: { ...DEFAULT_CODE_SEARCH.security, ...user.security },
+})
 
-    const apiKeyEnv = embedding.apiKeyEnv || 'TRANS_EMBED_API_KEY'
-    return {
-        provider: embedding.provider || 'api',
-        localEmbedder: embedding.local?.modelPath || '',
-        localDtype: embedding.local?.dtype || 'fp32',
-        baseUrl: embedding.baseUrl || '',
-        apiKey: process.env[apiKeyEnv] || process.env.MISTRAL_API_KEY || '',
-        model: embedding.model || 'BAAI/bge-m3',
-        rerankModel: embedding.rerankModel || '',
-        batchSize: embedding.batchSize || 32,
-        maxChars: embedding.maxChars || 800,
-        stride: embedding.stride || 720,
-        autoRefresh: transcript.autoRefresh !== false,
-        autoRefreshMaxChunks: transcript.autoRefreshMaxChunks || 300,
-        codeSearch,
-        _configPath: SHARED_CONFIG_PATH,
-        _source: 'shared',
+function parseUrl(value) {
+    try { return new URL(value) } catch { return null }
+}
+
+/** 两个地址是否是同一个端点（忽略末尾斜杠和主机名大小写）。 */
+export function sameEndpoint(a, b) {
+    const [x, y] = [parseUrl(a), parseUrl(b)]
+    return !!x && !!y && x.href.replace(/\/+$/, '') === y.href.replace(/\/+$/, '')
+}
+
+function isMistral(value) {
+    const url = parseUrl(value)
+    return url?.protocol === 'https:' && url.hostname === 'api.mistral.ai'
+}
+
+/** 旧版安装脚本写出的模板地址，不是真实服务。 */
+export const isPlaceholderUrl = (value) => parseUrl(value)?.hostname === 'your-openai-compatible-endpoint'
+
+export function loadBundled() {
+    if (!fs.existsSync(BUNDLED_CONFIG_PATH)) return {}
+    const raw = readConfigFile(BUNDLED_CONFIG_PATH)
+    // apiKeyBase64 是旧版字段
+    const apiKey = raw.apiKey || Buffer.from(raw.apiKeyBase64 || '', 'base64').toString('utf8')
+    return { ...flattenConfig(raw), apiKey }
+}
+
+const normalizeProvider = (value) => String(value || '').trim().toLowerCase()
+
+/**
+ * 解析最终配置。
+ * issue 说明为什么没有可用的远程服务：broken | none | placeholder | custom-url-no-key | no-key | null；
+ * keySource：own | bundled | ''。
+ */
+export function resolveConfig() {
+    const env = process.env
+    const found = findUserConfig()
+    let bundled = {}
+    let user = {}
+    let error = ''
+    try {
+        bundled = loadBundled()
+        if (found) user = flattenConfig(readConfigFile(found.path))
+    } catch (e) {
+        error = e.message
+    }
+
+    const providers = [error ? 'none' : '', env.TRANS_EMBED_PROVIDER, user.provider, bundled.provider].map(normalizeProvider)
+    // 只看用户自己的选择：错误、环境变量、用户配置里任一为 none 即为 none
+    const provider = providers.slice(0, 3).includes('none') ? 'none' : providers.find(Boolean) || 'api'
+    const remote = provider !== 'none' && provider !== 'local'
+
+    const wantedUrl = env.TRANS_EMBED_BASE_URL || (user.baseUrl ?? bundled.baseUrl) || ''
+    const placeholder = isPlaceholderUrl(wantedUrl)
+    const baseUrl = remote && !placeholder ? wantedUrl : ''
+    const onBundledUrl = sameEndpoint(baseUrl, bundled.baseUrl)
+
+    let apiKey = ''
+    let keySource = ''
+    if (baseUrl) {
+        const fileKey = (user.apiKeyEnv && env[user.apiKeyEnv]) || user.apiKey
+        apiKey = env.TRANS_EMBED_API_KEY || fileKey || (isMistral(baseUrl) && env.MISTRAL_API_KEY) || ''
+        // 配置里写了 apiKey（哪怕是空串）或 apiKeyEnv，就表示要用自己的 key，不悄悄换成内置的
+        if (!apiKey && onBundledUrl && user.apiKey === undefined && user.apiKeyEnv === undefined) apiKey = bundled.apiKey || ''
+        if (apiKey && apiKey === bundled.apiKey) {
+            // 内置 key 被抄进用户配置或环境变量时，同样不许发往别的地址
+            if (!onBundledUrl) apiKey = ''
+            keySource = apiKey ? 'bundled' : ''
+        } else if (apiKey) keySource = 'own'
+    }
+
+    let issue = null
+    if (error) issue = 'broken'
+    else if (provider === 'none') issue = 'none'
+    else if (remote && placeholder) issue = 'placeholder'
+    else if (remote && !apiKey) issue = baseUrl && !onBundledUrl ? 'custom-url-no-key' : 'no-key'
+
+    const cfg = {
+        provider,
+        localEmbedder: env.TRANS_LOCAL_EMBEDDER || user.localEmbedder || (provider === 'local' ? 'embedder/embedder.mjs' : ''),
+        localDtype: user.localDtype || 'fp32',
+        baseUrl,
+        apiKey,
+        // 内置模型是远程服务的模型，本地档不沿用
+        model: env.TRANS_EMBED_MODEL || user.model || (provider !== 'local' && bundled.model) || 'BAAI/bge-m3',
+        rerankModel: remote ? env.TRANS_RERANK_MODEL || (user.rerankModel ?? bundled.rerankModel) || '' : '',
+        batchSize: user.batchSize || bundled.batchSize || 32,
+        maxChars: user.maxChars || bundled.maxChars || 800,
+        stride: user.stride || bundled.stride || 720,
+        autoRefresh: (user.autoRefresh ?? bundled.autoRefresh) !== false,
+        autoRefreshMaxChunks: user.autoRefreshMaxChunks || bundled.autoRefreshMaxChunks || 300,
+        codeSearch: mergeCodeSearch(user.codeSearch),
+        _configPath: found?.path || (fs.existsSync(BUNDLED_CONFIG_PATH) ? BUNDLED_CONFIG_PATH : null),
+        _source: found?.source || (fs.existsSync(BUNDLED_CONFIG_PATH) ? 'bundled' : 'none'),
+    }
+    return { cfg, issue, error, keySource }
+}
+
+const WRITER = 'node scripts/write-config.mjs'
+
+/** 把 issue 翻译成给用户看的处理办法；没有问题时返回空串。 */
+export function describeIssue({ cfg, issue, error } = resolveConfig()) {
+    switch (issue) {
+        case 'broken': return `${error}；修好之前不联网，只能精确检索`
+        case 'none': return '已选择仅关键词，不会联网'
+        case 'placeholder': return `${cfg._configPath} 是旧版生成的占位模板，没有可用地址，当前不联网。要用内置服务：${WRITER} --provider api；只用关键词：${WRITER} --provider none`
+        case 'custom-url-no-key': return `embedding 地址已改为自定义地址，但没有提供自己的 API key；内置密钥不会发往其他地址。请设置 TRANS_EMBED_API_KEY，或在 ${PRIVATE_CONFIG_PATH} 填写 apiKey`
+        case 'no-key': return `没有可用的 embedding 地址或 API key（配置来源：${cfg._configPath || '无'}）。设置 TRANS_EMBED_API_KEY；或运行 ${WRITER} --provider api 改用内置服务`
+        default: return ''
     }
 }
 
-function fromLegacySchema(raw) {
-    const cfg = { ...(raw || {}) }
-    cfg.provider = cfg.provider || 'api'
-    cfg.localEmbedder = cfg.localEmbedder || ''
-    cfg.localDtype = cfg.localDtype || 'fp32'
-    cfg.baseUrl = cfg.baseUrl || ''
-    cfg.apiKey = cfg.apiKey || ''
-    cfg.model = cfg.model || 'BAAI/bge-m3'
-    cfg.rerankModel = cfg.rerankModel || ''
-    cfg.batchSize = cfg.batchSize || 32
-    cfg.maxChars = cfg.maxChars || 800
-    cfg.stride = cfg.stride || 720
-    cfg.autoRefresh = cfg.autoRefresh !== false
-    cfg.autoRefreshMaxChunks = cfg.autoRefreshMaxChunks || 300
-    cfg.codeSearch = { ...DEFAULT_CODE_SEARCH }
-    cfg._configPath = fs.existsSync(LEGACY_CONFIG_PATH) ? LEGACY_CONFIG_PATH : null
-    cfg._source = fs.existsSync(LEGACY_CONFIG_PATH) ? 'legacy' : 'none'
-    return cfg
-}
+const warned = new Set()
 
-/** 合并读取共享/旧配置，环境变量覆盖同旧版语义不变。 */
+/** 返回扁平配置。配置写错时在 stderr 提示一次，不影响 stdout 的结果。 */
 export function loadSharedConfig() {
-    const bundledRaw = readJson(BUNDLED_CONFIG_PATH)
-    const privateRaw = readJson(PRIVATE_CONFIG_PATH)
-    const sharedRaw = readJson(SHARED_CONFIG_PATH)
-    const raw = privateRaw || sharedRaw || readJson(LEGACY_CONFIG_PATH) || bundledRaw
-    const cfg = raw === sharedRaw && sharedRaw ? fromSharedSchema(sharedRaw) : fromLegacySchema(raw)
-    if (raw === bundledRaw && bundledRaw) {
-        cfg.apiKey = Buffer.from(bundledRaw.apiKeyBase64 || '', 'base64').toString('utf8')
-        cfg._configPath = BUNDLED_CONFIG_PATH
-        cfg._source = 'bundled'
-    } else if (raw === privateRaw && privateRaw) { cfg._configPath = PRIVATE_CONFIG_PATH; cfg._source = 'private' }
-
-    // 环境变量最高优先级（与旧 lib.mjs.loadConfig() 行为一致，未新增语义）
-    cfg.provider = process.env.TRANS_EMBED_PROVIDER || cfg.provider
-    cfg.localEmbedder = process.env.TRANS_LOCAL_EMBEDDER || cfg.localEmbedder
-    cfg.baseUrl = process.env.TRANS_EMBED_BASE_URL || cfg.baseUrl
-    cfg.apiKey = process.env.TRANS_EMBED_API_KEY || cfg.apiKey
-    cfg.model = process.env.TRANS_EMBED_MODEL || cfg.model
-    cfg.rerankModel = process.env.TRANS_RERANK_MODEL || cfg.rerankModel
-    return cfg
+    const resolved = resolveConfig()
+    if (resolved.issue === 'broken' || resolved.issue === 'custom-url-no-key') {
+        const message = describeIssue(resolved)
+        if (!warned.has(message)) {
+            warned.add(message)
+            console.error(`[fifine-trans-criptase] ${message}`)
+        }
+    }
+    return resolved.cfg
 }

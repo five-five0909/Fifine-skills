@@ -1,3 +1,5 @@
 # Claude Code
 
-把 `fifine-trans-criptase` 安装到可被发现的 skills 目录，然后调用本 skill 或要求恢复先前的会话。本 skill 在本地运行 `scripts/semantic.mjs`；需要 Node.js 18+ 以及执行本地命令的权限。不需要注册 MCP。旧版本留下的客户端注册不会自动移除。用法见 `../README.md` 和 `../SKILL.md`。
+把 `fifine-trans-criptase` 放进可被发现的 skills 目录，或运行安装脚本创建链接，然后要求恢复先前的会话。需要 Node.js 18+ 以及执行本地命令的权限，不需要注册 MCP；旧版本留下的 MCP 注册需自行在客户端移除。
+
+会话位于 `~/.claude/projects/`。用法见 `../README.md` 和 `../SKILL.md`。

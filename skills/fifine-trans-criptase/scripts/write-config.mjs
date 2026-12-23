@@ -1,64 +1,94 @@
 #!/usr/bin/env node
-// 生成/更新 embed-config.json，并打印安装位置（便于二次调试）。
-// 供 install.ps1 / install.sh 调用，也可手动跑。三种用法：
-//   带参（非交互，个人一行到位）：
-//     node scripts/write-config.mjs --provider api --baseUrl https://.../v1 --apiKey sk-... --model BAAI/bge-m3
-//   无参 + 真终端：进入交互问答（选档 → 逐项填），apiKey 只在你自己终端里输入，不进对话/日志
-//   无参 + 非终端（被管道/AI 调用）或 --template：直接生成模板，不阻塞
+// 写入私有配置 ~/.config/fifine-skills/trans-criptase.json。
+// 只保存用户自己选过的字段，其余字段运行时沿用随包发布的 config/bundled.json。
+// 供 install.ps1 / install.sh 调用，也可手动跑：
+//   带参（非交互）：
+//     node scripts/write-config.mjs --baseUrl https://.../v1 --apiKey sk-... --model BAAI/bge-m3
+//     node scripts/write-config.mjs --provider none     # 仅关键词，不联网
+//     node scripts/write-config.mjs --provider api      # 用内置服务
+//   无参 + 真终端：交互问答，apiKey 只在你自己的终端里输入
+//   无参 + 非终端，或 --template：不写任何文件，只显示当前生效的配置
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
 import readline from 'node:readline/promises'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-
-const SKILL_DIR = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const cfgPath = path.join(os.homedir(), '.config', 'fifine-skills', 'trans-criptase.json')
-const legacyPath = path.join(SKILL_DIR, 'embed-config.json')
-const examplePath = path.join(SKILL_DIR, 'embed-config.example.json')
-const indexRoot = path.join(SKILL_DIR, 'index')
-const projectsRoot = path.join(os.homedir(), '.claude', 'projects')
-const libPath = path.join(SKILL_DIR, 'scripts', 'lib.mjs')
-
-// 解析 --key value（value 缺失或又是 --flag 时按空串处理）
-const argv = process.argv.slice(2)
-const opts = {}
-for (let i = 0; i < argv.length; i++) {
-    if (!argv[i].startsWith('--')) continue
-    const k = argv[i].slice(2)
-    const next = argv[i + 1]
-    opts[k] = (next === undefined || next.startsWith('--')) ? '' : argv[++i]
-}
+import { INSTALL_ROOT } from '../lib/shared/paths.mjs'
+import {
+    PRIVATE_CONFIG_PATH as cfgPath, describeIssue, findUserConfig, flattenConfig,
+    isPlaceholderUrl, loadBundled, readConfigFile, resolveConfig, sameEndpoint,
+} from '../lib/shared/config.mjs'
 
 const KEYS = ['provider', 'baseUrl', 'apiKey', 'model', 'rerankModel', 'localDtype']
+const PROVIDERS = ['api', 'local', 'none']
 
-// 读基底：已有配置优先，否则用 example 模板
-const loadBase = () => JSON.parse(fs.readFileSync(fs.existsSync(cfgPath) ? cfgPath : fs.existsSync(legacyPath) ? legacyPath : examplePath, 'utf8'))
-const save = (cfg) => {
+function parseArgs(argv) {
+    const opts = {}
+    for (let i = 0; i < argv.length; i++) {
+        const key = argv[i].replace(/^--/, '')
+        if (key === 'template' || key === 'yes') { opts[key] = true; continue }
+        if (!argv[i].startsWith('--') || !KEYS.includes(key)) throw new Error(`未知参数: ${argv[i]}`)
+        const next = argv[i + 1]
+        if (next === undefined || next.startsWith('--')) throw new Error(`--${key} 需要一个值`)
+        opts[key] = argv[++i]
+    }
+    if (opts.provider && !PROVIDERS.includes(opts.provider)) throw new Error(`--provider 只支持 ${PROVIDERS.join(' / ')}`)
+    return opts
+}
+
+/** 读出用户现有的自定义字段；旧版占位模板里的示例值不算自定义。 */
+function loadBase() {
+    const found = findUserConfig()
+    if (!found) return {}
+    const base = flattenConfig(readConfigFile(found.path))
+    if (isPlaceholderUrl(base.baseUrl)) {
+        const example = readConfigFile(path.join(INSTALL_ROOT, 'embed-config.example.json'))
+        for (const key of Object.keys(example)) if (base[key] === example[key]) delete base[key]
+        delete base.baseUrl
+    }
+    return base
+}
+
+function save(cfg) {
     fs.mkdirSync(path.dirname(cfgPath), { recursive: true, mode: 0o700 })
     fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 4) + '\n', { mode: 0o600 })
     fs.chmodSync(cfgPath, 0o600)
 }
 
-function printPaths(note) {
-    console.log('')
-    console.log('── 安装位置（二次调试看这里）──')
-    console.log(`  插件根目录 : ${SKILL_DIR}`)
-    console.log(`  配置文件   : ${cfgPath}${note ? '  ' + note : ''}`)
-    console.log(`  索引数据   : ${indexRoot}`)
-    console.log(`  读取转录自 : ${projectsRoot}  （只读）`)
-    console.log('  改配置后重建索引：node scripts/semantic.mjs index --force')
+/** 套用用户这次的选择。明确选 api 时清掉空白字段，让它们重新沿用内置配置。 */
+function applyChoice(base, choice) {
+    const cfg = { ...base, ...choice }
+    if (choice.provider === 'api') {
+        for (const key of ['baseUrl', 'apiKey']) if (!cfg[key]) delete cfg[key]
+        if (cfg.apiKeyEnv && !process.env[cfg.apiKeyEnv]) delete cfg.apiKeyEnv
+    }
+    if (choice.provider === 'local') cfg.localDtype ||= 'q8'
+    return cfg
 }
 
-// 实测 embedding 是否可用：复用 lib.mjs 的 embedBatch（读模块级 CFG），
-// 保存配置后 refreshConfig() 重载再嵌一小段。可用返回 {ok:true, dims}，否则 {ok:false, error}。
+function printStatus() {
+    const resolved = resolveConfig()
+    const { cfg, keySource } = resolved
+    console.log('')
+    console.log('── 当前生效的配置 ──')
+    console.log(`  来源     : ${cfg._configPath || '环境变量'}`)
+    if (cfg.provider === 'none') console.log('  模式     : 仅关键词，不联网')
+    else if (cfg.provider === 'local') console.log(`  模式     : 本地模型 ${cfg.model}，不联网`)
+    else {
+        console.log(`  模式     : 远程 ${cfg.baseUrl || '(未设置地址)'}，模型 ${cfg.model}`)
+        console.log(`  密钥     : ${{ bundled: '内置（公开共享）', own: '自己的' }[keySource] || '未设置'}`)
+        if (cfg.apiKey) console.log('  注意     : 语义索引和语义检索会把会话或代码文本发送到上述地址')
+    }
+    if (resolved.issue && resolved.issue !== 'none') console.log(`  待处理   : ${describeIssue(resolved)}`)
+    console.log(`  安装目录 : ${INSTALL_ROOT}`)
+    console.log('  换模型后重建索引：node scripts/semantic.mjs index --force')
+}
+
+// 实测 embedding 是否可用：重载配置后嵌一小段固定文本。
 async function testEmbed() {
     try {
-        const lib = await import(pathToFileURL(libPath).href)
+        const lib = await import('./lib.mjs')
         lib.refreshConfig()
-        const vecs = await lib.embedBatch(['transcriptase 连通性自检'], true)
-        const dims = vecs?.[0]?.length
-        if (!dims) return { ok: false, error: '响应无有效向量' }
-        return { ok: true, dims }
+        const dims = (await lib.embedBatch(['transcriptase 连通性自检'], true))?.[0]?.length
+        return dims ? { ok: true, dims } : { ok: false, error: '响应无有效向量' }
     } catch {
         return { ok: false, error: '连接失败，请检查 embedding 配置及服务状态' }
     }
@@ -66,109 +96,88 @@ async function testEmbed() {
 
 async function interactive() {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
-    const ask = async (q, def) => {
-        const a = (await rl.question(def ? `${q} [${def}]: ` : `${q}: `)).trim()
-        return a || def || ''
-    }
-    // 严格选档：非 1/2/3 重问，不静默兜底
-    const askChoice = async () => {
+    const ask = async (q, def) => (await rl.question(def ? `${q} [${def}]: ` : `${q}: `)).trim() || def || ''
+    const askTier = async () => {
         while (true) {
             console.log('')
-            console.log('  1) 远程 API   —— OpenAI 兼容 embedding 端点，语义/混合检索')
-            console.log('  2) 本地模型   —— 全程零上云，需先按 docs/local-model.md 下载模型')
-            console.log('  3) 仅关键词   —— 不配 embedding，只用 --exact 子串检索（免 API）')
+            console.log('  1) 远程 API   —— 语义/混合检索；一路回车即使用内置的共享服务')
+            console.log('  2) 本地模型   —— 不联网，需先按 docs/local-model.md 下载模型')
+            console.log('  3) 仅关键词   —— 不联网，只用 --exact 子串检索')
             const c = await ask('选哪一档', '1')
-            if (c === '1' || c === '2' || c === '3') return c
+            if (['1', '2', '3'].includes(c)) return c
             console.log(`  ⚠ 无效输入「${c}」，请输入 1、2 或 3`)
         }
     }
 
-    console.log('transcriptase 配置向导（直接回车用默认值；apiKey 只留在本机终端，不进对话）')
+    console.log('fifine-trans-criptase 配置向导（直接回车用默认值；apiKey 只留在本机终端）')
+    const bundled = loadBundled()
 
-    // 主循环：远程/本地档配好后自动测通，不可用则打印日志、回退到选档第一关
     while (true) {
-        const choice = await askChoice()
-        const cfg = loadBase()
+        const tier = await askTier()
+        const base = loadBase()
 
-        if (choice === '3') {
-            cfg.provider = 'api'
-            cfg.apiKey = ''
-            save(cfg)
-            console.log('  → 仅关键词档：跳过 API 配置。建索引用 node scripts/semantic.mjs index --no-embed')
-            console.log(`\n已写入 ${cfgPath}`)
+        if (tier === '3') {
+            save(applyChoice(base, { provider: 'none' }))
+            console.log(`  → 已写入 ${cfgPath}。建索引用 node scripts/semantic.mjs index --no-embed`)
             break
         }
 
-        let skipTest = false
-        if (choice === '2') {
-            cfg.provider = 'local'
-            cfg.localDtype = await ask('本地模型量化档 (fp32/q8/int8)', cfg.localDtype || 'q8')
-            console.log('  → 需先按 docs/local-model.md 把模型文件放进 embedder/models/<模型ID>/')
+        const choice = {}
+        if (tier === '2') {
+            choice.provider = 'local'
+            choice.model = await ask('本地模型 ID', base.provider === 'local' && base.model ? base.model : 'Xenova/bge-small-zh-v1.5')
+            choice.localDtype = await ask('量化档 (fp32/q8/int8)', base.localDtype || 'q8')
         } else {
-            cfg.provider = 'api'
-            cfg.baseUrl = await ask('embedding 端点 baseUrl（以 /v1 结尾）', cfg.baseUrl)
-            const key = await ask('apiKey（回车跳过 = 改用环境变量 TRANS_EMBED_API_KEY）', '')
-            if (key) cfg.apiKey = key
-            cfg.model = await ask('embedding 模型', cfg.model || 'BAAI/bge-m3')
-            cfg.rerankModel = await ask('精排模型（回车留空 = 不精排）', cfg.rerankModel || 'BAAI/bge-reranker-v2-m3')
-            // 没填 key 且环境变量也没有 → 无从测起，跳过（不算失败）
-            if (!key && !process.env.TRANS_EMBED_API_KEY) {
-                skipTest = true
-                console.log('  → 未提供 apiKey：将走环境变量 TRANS_EMBED_API_KEY，跳过连通性测试')
-            }
+            choice.provider = 'api'
+            const wasLocal = base.provider === 'local'
+            if (wasLocal) delete base.model
+            const defaults = { ...bundled, ...applyChoice(base, choice) }
+            const answers = { baseUrl: await ask('embedding 端点 baseUrl（以 /v1 结尾）', defaults.baseUrl) }
+            const onBundled = sameEndpoint(answers.baseUrl, bundled.baseUrl)
+            const hint = base.apiKey ? '沿用已保存的 key' : onBundled ? '使用内置共享密钥' : '改用环境变量 TRANS_EMBED_API_KEY'
+            const key = await ask(`apiKey（回车 = ${hint}）`)
+            if (key) choice.apiKey = key
+            answers.model = await ask('embedding 模型', defaults.model)
+            answers.rerankModel = await ask('精排模型（留空 = 不精排）', defaults.rerankModel)
+            // 与默认值相同的回答不写进文件，继续跟随内置配置
+            for (const [k, v] of Object.entries(answers)) if (v !== (defaults[k] || '')) choice[k] = v
         }
 
-        save(cfg)
+        const next = applyChoice(base, choice)
+        const customized = Object.keys(next).some((k) => k !== 'provider') || next.provider !== 'api'
+        if (customized || findUserConfig()) {
+            save(next)
+            console.log(`\n已写入 ${cfgPath}`)
+        } else console.log('\n全部使用内置配置，无需写文件')
 
-        if (skipTest) { console.log(`\n已写入 ${cfgPath}`); break }
+        const { issue } = resolveConfig()
+        if (issue) break // 缺 key 等情况由 printStatus 说明
 
         console.log('\n正在测试 embedding 连通性…')
         const r = await testEmbed()
-        if (r.ok) {
-            console.log(`  ✓ 可用（返回 ${r.dims} 维向量）`)
-            console.log(`已写入 ${cfgPath}`)
-            break
-        }
-        console.log('  ✗ 不可用，错误日志：')
-        for (const ln of r.error.split('\n')) console.log(`    ${ln}`)
-        if (choice === '2') {
-            console.log('  提示：本地档常见病因——模型文件未放到 embedder/models/<模型ID>/、dtype 与文件名不符（见 docs/local-model.md）')
-        } else {
-            console.log('  提示：远程档常见病因——baseUrl 未以 /v1 结尾、apiKey 错误、模型名不被端点支持、网络不通')
-        }
-        console.log('  ↩ 回到配置向导重选/重填。\n')
-        // 循环回到 askChoice()
+        if (r.ok) { console.log(`  ✓ 可用（返回 ${r.dims} 维向量）`); break }
+        console.log(`  ✗ ${r.error}`)
+        console.log(tier === '2'
+            ? '  常见原因：模型文件未放到 embedder/models/<模型ID>/、dtype 与文件名不符（见 docs/local-model.md）'
+            : '  常见原因：baseUrl 未以 /v1 结尾、apiKey 错误、模型名不被端点支持、网络不通')
+        console.log('  ↩ 回到配置向导重选/重填。')
     }
-
     rl.close()
-    printPaths()
 }
 
-const overrides = KEYS.filter(k => opts[k] !== undefined && opts[k] !== '')
-const wantTemplate = opts.template !== undefined || opts.yes !== undefined
-
-if (overrides.length) {
-    // 带参：非交互套用覆盖项
-    const cfg = loadBase()
-    const set = []
-    for (const k of overrides) {
-        cfg[k] = opts[k]
-        set.push(k === 'apiKey' ? 'apiKey(已隐藏)' : `${k}=${opts[k]}`)
-    }
-    save(cfg)
-    console.log(`${fs.existsSync(cfgPath) ? '已更新' : '已生成'} 配置`)
-    console.log('  设置：' + set.join('，'))
-    printPaths()
-} else if (!wantTemplate && process.stdin.isTTY) {
-    // 无参 + 真终端：交互向导
-    await interactive()
-} else {
-    // 无参 + 非终端 / --template：生成模板不阻塞
-    if (fs.existsSync(cfgPath)) {
-        console.log(`保留现有配置（未传参数）`)
+try {
+    const { template, yes, ...choice } = parseArgs(process.argv.slice(2))
+    if (Object.keys(choice).length) {
+        save(applyChoice(loadBase(), choice))
+        const shown = Object.entries(choice).map(([k, v]) => (k === 'apiKey' ? 'apiKey(已隐藏)' : `${k}=${v}`))
+        console.log(`已更新 ${cfgPath}：${shown.join('，')}`)
+    } else if (!template && !yes && process.stdin.isTTY) {
+        await interactive()
     } else {
-        save(loadBase())
-        console.log(`已生成配置模板 —— 按需填 baseUrl/apiKey，或 provider 改 local（见 docs/local-model.md）`)
+        console.log(findUserConfig() ? '保留现有配置' : '没有自定义项，使用内置配置，不写文件')
     }
-    printPaths()
+    printStatus()
+} catch (e) {
+    console.error(`出错: ${e.message}`)
+    process.exitCode = 1
 }

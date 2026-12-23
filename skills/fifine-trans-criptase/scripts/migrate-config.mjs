@@ -1,39 +1,29 @@
 #!/usr/bin/env node
-// 旧配置迁移：embed-config.json（旧 schema）→ config/config.json（新共享 schema，见 Goal.md 13 节字段映射）。
-// 不移动仓库位置——install.ps1/.sh 已改为直接对当前仓库位置创建 Skill 链接，无需强制搬迁到
-// ~/.agent-tools 共享目录；本脚本只做"配置格式"迁移，且需交互确认才写入，不静默覆盖。
+// 旧配置迁移：embed-config.json（扁平结构）→ config/config.json（嵌套结构）。
+// 两种结构都能直接读取，迁移不是必须的；需确认才写入，不覆盖已有文件。
 // 用法：node scripts/migrate-config.mjs [--dry-run] [--yes]
 import fs from 'node:fs'
 import path from 'node:path'
 import readline from 'node:readline/promises'
 import { INSTALL_ROOT } from '../lib/shared/paths.mjs'
-import { LEGACY_CONFIG_PATH, SHARED_CONFIG_PATH } from '../lib/shared/config.mjs'
+import { LEGACY_CONFIG_PATH, SHARED_CONFIG_PATH, flattenConfig, readConfigFile } from '../lib/shared/config.mjs'
 
 const argv = process.argv.slice(2)
 const dryRun = argv.includes('--dry-run')
 const yes = argv.includes('--yes')
 
+// 只搬旧文件里真正写了的字段（undefined 不会写入 JSON），其余继续沿用内置配置。
 function toSharedSchema(legacy) {
+    const { provider, baseUrl, apiKey, model, rerankModel, batchSize, maxChars, stride } = legacy
     return {
         version: 1,
         embedding: {
-            provider: legacy.provider || 'api',
-            baseUrl: legacy.baseUrl || '',
-            apiKeyEnv: 'TRANS_EMBED_API_KEY',
-            model: legacy.model || 'BAAI/bge-m3',
-            rerankModel: legacy.rerankModel || '',
-            dimensions: null,
-            batchSize: legacy.batchSize || 32,
-            maxChars: legacy.maxChars || 800,
-            stride: legacy.stride || 720,
-            local: { enabled: legacy.provider === 'local', dtype: legacy.localDtype || 'q8', modelPath: legacy.localEmbedder || 'embedder/embedder.mjs' },
+            provider, baseUrl, model, rerankModel, batchSize, maxChars, stride,
+            apiKeyEnv: legacy.apiKeyEnv ?? (apiKey === undefined ? undefined : 'TRANS_EMBED_API_KEY'),
+            local: { dtype: legacy.localDtype, modelPath: legacy.localEmbedder },
         },
-        transcript: { autoRefresh: legacy.autoRefresh !== false, autoRefreshMaxChunks: legacy.autoRefreshMaxChunks || 300 },
-        codeSearch: {
-            enabled: true, defaultMode: 'hybrid', indexPath: './data/code-index', maxFileSizeBytes: 2097152,
-            ignore: { useGitignore: true, extra: [] }, security: { allowedRoots: [] },
-        },
-        clients: { claude: { installed: null }, codex: { installed: null } },
+        transcript: { autoRefresh: legacy.autoRefresh, autoRefreshMaxChunks: legacy.autoRefreshMaxChunks },
+        codeSearch: legacy.codeSearch,
     }
 }
 
@@ -48,11 +38,10 @@ async function main() {
         return
     }
 
-    const legacy = JSON.parse(fs.readFileSync(LEGACY_CONFIG_PATH, 'utf8'))
+    const legacy = flattenConfig(readConfigFile(LEGACY_CONFIG_PATH))
     const next = toSharedSchema(legacy)
     if (legacy.apiKey) {
-        console.log('⚠ 检测到旧配置里有明文 apiKey：新 schema 不再把 key 写进文件，改用环境变量 TRANS_EMBED_API_KEY。')
-        console.log(`  迁移后请自行设置: $env:TRANS_EMBED_API_KEY = "${legacy.apiKey.slice(0, 4)}...${legacy.apiKey.slice(-4)}"（此处仅作提示，不会自动写入任何文件）`)
+        console.log('⚠ 旧配置里有 apiKey：新文件不写入密钥，迁移后请把它设为环境变量 TRANS_EMBED_API_KEY，否则语义检索不可用。')
     }
 
     console.log('\n将写入:')
@@ -71,7 +60,7 @@ async function main() {
     fs.mkdirSync(path.dirname(SHARED_CONFIG_PATH), { recursive: true })
     fs.writeFileSync(SHARED_CONFIG_PATH, JSON.stringify(next, null, 4) + '\n')
     console.log(`✓ 已写入 ${SHARED_CONFIG_PATH}`)
-    console.log(`  旧文件 ${LEGACY_CONFIG_PATH} 保留未删除（仍会作为回退兼容读取，可自行清理）`)
+    console.log(`  旧文件 ${LEGACY_CONFIG_PATH} 保留未删除（新文件存在时不再读取它，可自行清理）`)
 }
 
 main().catch((e) => { console.error('迁移失败:', e.message); process.exit(1) })

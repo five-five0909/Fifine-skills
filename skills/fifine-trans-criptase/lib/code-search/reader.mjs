@@ -2,11 +2,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { loadSharedConfig } from '../shared/config.mjs'
+import { DISABLED_NOTE } from './indexer.mjs'
 import { assertPathAllowed, assertNoTraversal } from './security.mjs'
 
 export function readCodeSlice({ path: relOrAbs, root_path, start_line, end_line } = {}) {
     if (!relOrAbs) throw new Error('path 必填')
     const cfg = loadSharedConfig()
+    if (cfg.codeSearch.enabled === false) throw new Error(DISABLED_NOTE)
     const allowedRoots = cfg.codeSearch.security.allowedRoots
 
     let full

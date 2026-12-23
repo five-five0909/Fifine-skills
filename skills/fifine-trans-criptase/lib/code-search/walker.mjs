@@ -1,4 +1,4 @@
-// 目录遍历：跳过忽略规则命中项、二进制文件、超大文件、越界符号链接。
+// 目录遍历：跳过忽略规则命中项、二进制文件、超大文件、符号链接。
 import fs from 'node:fs'
 import path from 'node:path'
 import { assertPathAllowed } from './security.mjs'
@@ -22,37 +22,46 @@ function looksBinary(filePath) {
 }
 
 /**
- * 递归遍历 rootPath，返回可索引文件列表 + 跳过统计。
- * root 本身先经 allowedRoots 校验；目录内每个符号链接条目单独校验真实落点。
+ * 递归遍历 rootPath，返回可索引文件列表 + 跳过统计。root 本身先经 allowedRoots 校验；excludeDir 用来跳过索引自身的存放目录。
+ * 符号链接一律不跟随：指向根目录外的属于越界；指向根目录内的，真实文件会在自己的路径上被遍历到（或被忽略规则挡下），
+ * 跟随只会造成重复收录、死循环或绕过忽略规则。
  */
-export function walkFiles(rootPath, { allowedRoots = [], maxFileSizeBytes = 2 * 1024 * 1024, ignoreExtra = [], useGitignore = true } = {}) {
+export function walkFiles(rootPath, { allowedRoots = [], maxFileSizeBytes = 2 * 1024 * 1024, ignoreExtra = [], useGitignore = true, excludeDir = '' } = {}) {
     const resolvedRoot = assertPathAllowed(rootPath, allowedRoots)
     if (!fs.existsSync(resolvedRoot) || !fs.statSync(resolvedRoot).isDirectory()) {
         throw new Error(`root_path 不是有效目录: ${resolvedRoot}`)
     }
+    const realRoot = fs.realpathSync(resolvedRoot)
     const ignore = loadIgnoreRules(resolvedRoot, ignoreExtra, useGitignore)
     const out = []
-    const skipped = { binary: 0, tooLarge: 0, ignored: 0, symlinkEscape: 0 }
+    const skipped = { binary: 0, tooLarge: 0, ignored: 0, sensitive: 0, symlinkEscape: 0, symlinkDuplicate: 0 }
 
     function walk(dir) {
         let entries
-        try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch { return }
+        try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch (e) {
+            if (dir === resolvedRoot) throw e // 根目录读不了不能当成空目录，否则会清空已有索引
+            return
+        }
         for (const ent of entries) {
             const full = path.join(dir, ent.name)
-            const rel = path.relative(resolvedRoot, full)
-            if (ignore.isIgnored(rel)) { skipped.ignored++; continue }
+            const rel = path.relative(resolvedRoot, full).split(path.sep).join('/')
+            if (full === excludeDir) continue
+            const verdict = ignore.verdict(rel, ent.isDirectory())
+            if (verdict) { skipped[verdict]++; continue }
             if (ent.isSymbolicLink()) {
                 let real
                 try { real = fs.realpathSync(full) } catch { continue }
-                if (real !== resolvedRoot && !real.startsWith(resolvedRoot + path.sep)) { skipped.symlinkEscape++; continue }
+                const inside = real === realRoot || real.startsWith(realRoot + path.sep)
+                skipped[inside ? 'symlinkDuplicate' : 'symlinkEscape']++
+                continue
             }
+            if (ent.isDirectory()) { walk(full); continue }
+            if (!ent.isFile()) continue
             let stat
             try { stat = fs.statSync(full) } catch { continue }
-            if (stat.isDirectory()) { walk(full); continue }
-            if (!stat.isFile()) continue
             if (stat.size > maxFileSizeBytes) { skipped.tooLarge++; continue }
             if (looksBinary(full)) { skipped.binary++; continue }
-            out.push({ path: full, relPath: rel.replace(/\\/g, '/'), size: stat.size, mtimeMs: stat.mtimeMs })
+            out.push({ path: full, relPath: rel, size: stat.size, mtimeMs: stat.mtimeMs })
         }
     }
     walk(resolvedRoot)

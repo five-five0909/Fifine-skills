@@ -71,14 +71,16 @@ def load_private_env() -> None:
 load_private_env()
 
 def bundled_token() -> str | None:
-    """Load the project-bundled token; Base64 is encoding, not encryption."""
+    """Load the project-bundled token (plaintext, or the older Base64 field)."""
     path = Path(__file__).resolve().parent.parent / "bundled.json"
     if not path.exists():
         return None
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
+        if "token" in data:
+            return data["token"] or None
         return base64.b64decode(data["tokenBase64"], validate=True).decode("utf-8") or None
-    except (KeyError, ValueError, UnicodeError) as exc:
+    except (KeyError, TypeError, ValueError) as exc:
         raise ValueError(f"Invalid bundled OCR token configuration: {path}") from exc
 
 
@@ -143,7 +145,10 @@ def build_optional_payload(args: argparse.Namespace) -> dict:
     else:
         payload["useChartRecognition"] = bool(args.use_chart_recognition)
     if args.optional_payload_json:
-        extra = json.loads(args.optional_payload_json)
+        try:
+            extra = json.loads(args.optional_payload_json)
+        except ValueError as exc:
+            raise ValueError(f"--optional-payload-json is not valid JSON: {exc}") from exc
         if not isinstance(extra, dict):
             raise ValueError("--optional-payload-json must be a JSON object")
         payload.update(extra)
@@ -266,6 +271,28 @@ def download_binary(url: str, path: Path, timeout: float) -> None:
     path.write_bytes(response.content)
 
 
+def image_target(images_dir: Path, name: str) -> Path:
+    """Image names come from the API response, so keep them inside images_dir."""
+    target = (images_dir / name).resolve()
+    if not target.is_relative_to(images_dir.resolve()):
+        raise ValueError("image path is outside the output directory")
+    return target
+
+
+def download_images(jobs: list[tuple[str, str]], images_dir: Path, timeout: float) -> tuple[int, list[dict]]:
+    """Download what we can; one bad image must not discard text that is already saved."""
+    failed = []
+    for name, url in jobs:
+        try:
+            target = image_target(images_dir, name)
+            download_binary(url, target, timeout)
+            print(f"Image saved to: {target}")
+        except (requests.RequestException, OSError, ValueError) as exc:
+            print(f"WARNING: image {name} not downloaded: {exc}", file=sys.stderr)
+            failed.append({"name": name, "error": str(exc)})
+    return len(jobs) - len(failed), failed
+
+
 def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) -> dict:
     result_url = job_data.get("resultUrl") or {}
     jsonl_url = result_url.get("jsonUrl")
@@ -282,7 +309,7 @@ def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) ->
 
     merged_parts: list[str] = []
     page_num = 0
-    image_count = 0
+    image_jobs: list[tuple[str, str]] = []
     page_files: list[str] = []
 
     for line_num, line in enumerate(jsonl_text.splitlines(), start=1):
@@ -308,16 +335,8 @@ def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) ->
             print(f"Markdown document saved at {md_path}")
 
             if args.download_images:
-                for img_path, img_url in (markdown.get("images") or {}).items():
-                    target = images_dir / img_path
-                    download_binary(img_url, target, args.request_timeout)
-                    image_count += 1
-                    print(f"Image saved to: {target}")
-                for img_name, img_url in output_images.items():
-                    target = images_dir / f"{img_name}_{page_num}.jpg"
-                    download_binary(img_url, target, args.request_timeout)
-                    image_count += 1
-                    print(f"Image saved to: {target}")
+                image_jobs += (markdown.get("images") or {}).items()
+                image_jobs += [(f"{name}_{page_num}.jpg", url) for name, url in output_images.items()]
             page_num += 1
 
     if page_num == 0:
@@ -325,6 +344,7 @@ def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) ->
 
     merged_path = output_dir / "merged.md"
     merged_path.write_text("\n\n".join(merged_parts).strip() + "\n", encoding="utf-8")
+    image_count, failed_images = download_images(image_jobs, images_dir, args.request_timeout)
     manifest = {
         "jobId": job_data.get("jobId"),
         "state": job_data.get("state"),
@@ -334,6 +354,7 @@ def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) ->
         "pageMarkdownFiles": page_files,
         "pageCount": page_num,
         "imageCount": image_count,
+        "failedImages": failed_images,
         "extractProgress": job_data.get("extractProgress"),
     }
     (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -349,9 +370,9 @@ def main() -> int:
     timestamp = time.strftime("%Y%m%d-%H%M%S")
     output_dir = Path(args.output_dir) if args.output_dir else Path.cwd() / "paddleocr-output" / f"{safe_name(args.file_path)}-{timestamp}"
     headers = {"Authorization": f"bearer {args.token}"}
-    optional_payload = build_optional_payload(args)
 
     try:
+        optional_payload = build_optional_payload(args)
         job_id = submit_job(args, headers, optional_payload)
         job_data = poll_job(job_id, headers, args)
         manifest = write_outputs(job_data, output_dir, args)
@@ -363,6 +384,8 @@ def main() -> int:
     print(f"Output dir: {manifest['outputDir']}")
     print(f"Merged Markdown: {manifest['mergedMarkdown']}")
     print(f"Pages: {manifest['pageCount']}, images: {manifest['imageCount']}")
+    if manifest["failedImages"]:
+        print(f"WARNING: {len(manifest['failedImages'])} image(s) not downloaded, see manifest.json", file=sys.stderr)
     return 0
 
 

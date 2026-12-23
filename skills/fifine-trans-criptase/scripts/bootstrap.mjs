@@ -3,28 +3,15 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { spawn, spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { INSTALL_ROOT, resolveProjectRoot } from '../lib/shared/paths.mjs'
-import { loadSharedConfig } from '../lib/shared/config.mjs'
+import { resolveConfig } from '../lib/shared/config.mjs'
 import { checkEmbeddingConnectivity } from '../lib/shared/diagnostics.mjs'
 import { embedBatch } from './lib.mjs'
 
 const SEMANTIC_PATH = path.join(INSTALL_ROOT, 'scripts', 'semantic.mjs')
-const CONFIG_WRITER = path.join(INSTALL_ROOT, 'scripts', 'write-config.mjs')
-
-function run(command, args) {
-    const result = spawnSync(command, args, {
-        encoding: 'utf8',
-        shell: process.platform === 'win32',
-        timeout: 15_000,
-    })
-    return {
-        ok: !result.error && result.status === 0,
-        output: `${result.stdout || ''}\n${result.stderr || ''}`.trim(),
-        error: result.error?.message || '',
-    }
-}
+const SKILL_NAME = 'fifine-trans-criptase'
 
 function linkedTo(target, source) {
     try {
@@ -48,7 +35,6 @@ export function ensureSkillLink(target, source = INSTALL_ROOT) {
     }
 }
 
-
 function startInitialIndex(project, embeddingReady) {
     const args = [SEMANTIC_PATH, 'index', '--project', project]
     if (!embeddingReady) args.push('--no-embed')
@@ -59,13 +45,6 @@ function startInitialIndex(project, embeddingReady) {
     } catch (error) {
         return { status: 'WARN', detail: `could not start index: ${error.message}` }
     }
-}
-
-function ensureConfigTemplate() {
-    const configPath = path.join(INSTALL_ROOT, 'embed-config.json')
-    const sharedPath = path.join(INSTALL_ROOT, 'config', 'config.json')
-    if (fs.existsSync(configPath) || fs.existsSync(sharedPath)) return
-    run(process.execPath, [CONFIG_WRITER, '--template'])
 }
 
 async function checkEmbedding(cfg) {
@@ -82,25 +61,26 @@ async function checkEmbedding(cfg) {
 }
 
 export async function bootstrap({ project = resolveProjectRoot(), startIndex = true, clients = ['claude', 'codex', 'agents'] } = {}) {
-    ensureConfigTemplate()
     const home = os.homedir()
     const checks = {}
     if (clients.includes('claude')) {
-        checks.claudeSkill = ensureSkillLink(path.join(home, '.claude', 'skills', 'trans'))
+        checks.claudeSkill = ensureSkillLink(path.join(home, '.claude', 'skills', SKILL_NAME))
     }
     if (clients.includes('codex')) {
-        checks.codexSkill = ensureSkillLink(path.join(home, '.codex', 'skills', 'trans'))
+        checks.codexSkill = ensureSkillLink(path.join(home, '.codex', 'skills', SKILL_NAME))
     }
     if (clients.includes('agents')) {
         // 通用 agent 目录供其他客户端发现 Skill。
-        checks.agentsSkill = ensureSkillLink(path.join(home, '.agents', 'skills', 'trans'))
+        checks.agentsSkill = ensureSkillLink(path.join(home, '.agents', 'skills', SKILL_NAME))
     }
-    const embeddingResult = await checkEmbedding(loadSharedConfig())
+    const { cfg, keySource } = resolveConfig()
+    const embeddingResult = await checkEmbedding(cfg)
     const embedding = embeddingResult.status === 'FAIL'
         ? { ...embeddingResult, detail: 'embedding probe failed; check configuration and service status' }
         : embeddingResult
     checks.embedding = embedding
-    if (startIndex) checks.index = startInitialIndex(project, embedding.status === 'PASS')
+    // 内置密钥是公开共享的：把会话发给远程服务要先征得用户同意，安装时只建本地关键词索引
+    if (startIndex) checks.index = startInitialIndex(project, embedding.status === 'PASS' && keySource !== 'bundled')
     return checks
 }
 

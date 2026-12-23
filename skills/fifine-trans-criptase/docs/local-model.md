@@ -61,17 +61,12 @@ embedder/
 
 ## 第 5 步：改配置
 
-`~/.config/fifine-skills/trans-criptase.json`（旧版安装目录下的 `embed-config.json` 仍可读取）：
-
-```jsonc
-{
-    "provider": "local",                       // ← 关键开关
-    "model": "Xenova/bge-small-zh-v1.5",       // ← 与目录名一致
-    "localDtype": "q8",                        // ← 与 onnx 文件名对应
-    "localEmbedder": "embedder/embedder.mjs",
-    "rerankModel": ""                          // 本地档没有 reranker，留空
-}
+```powershell
+# model 与目录名一致，localDtype 与 onnx 文件名对应
+node scripts/write-config.mjs --provider local --model Xenova/bge-small-zh-v1.5 --localDtype q8
 ```
+
+配置写入 `~/.config/fifine-skills/trans-criptase.json`。本地档没有精排，也不会使用任何远程地址和密钥。
 
 ## 第 6 步：验证
 

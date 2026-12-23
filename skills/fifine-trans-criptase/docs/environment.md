@@ -1,54 +1,78 @@
 # 环境配置
 
-本 skill 附带项目专用 embedding 配置 `config/bundled.json`。其中 Base64 编码的 key 可被任何拿到项目或发布包的人直接解码；Base64 不是加密。环境变量、私有配置和旧配置可覆盖内置配置。
+不做任何配置时，使用随包发布的 `config/bundled.json`（Mistral，`mistral-embed`）。其中的密钥是明文存放的，任何拿到仓库的人都能使用并共用额度。
 
-## 1. 环境变量清单
+## 1. 常用操作
 
-| 变量 | 必需性 | 默认 | 作用 |
-| --- | --- | --- | --- |
-| `TRANS_EMBED_PROVIDER` | 可选 | `api` | 嵌入提供方；`local` 时改用本地模型。 |
-| `TRANS_EMBED_BASE_URL` | provider=api 时必需 | 空 | OpenAI 兼容端点，**必须以 `/v1` 结尾**。留空则请求打到 skill 自身路径，直接失败。 |
-| `TRANS_EMBED_API_KEY` | provider=api 时必需 | 空 | 嵌入接口密钥。兜底：未设置时读 `MISTRAL_API_KEY`（`lib/shared/config.mjs:73`）。 |
-| `TRANS_EMBED_MODEL` | 可选 | `BAAI/bge-m3` | 嵌入模型名。必须是嵌入模型，不能是聊天/代码模型。 |
-| `TRANS_RERANK_MODEL` | 可选 | 空 | rerank 模型。空串表示关闭 rerank（`semantic.mjs query --rerank` 不可用）；Mistral 官方没有 rerank 模型。 |
-| `FIFINE_SKILLS_ENV` | 可选 | 空 | 自定义私有 env 文件路径，优先级最高（`lib/shared/config.mjs:15-19`）。 |
+```bash
+node scripts/write-config.mjs --provider api      # 使用内置服务
+node scripts/write-config.mjs --provider none     # 仅关键词，不联网
+node scripts/write-config.mjs --baseUrl https://example.com/v1 --apiKey <key> --model <model>
+node scripts/write-config.mjs                     # 终端里交互配置
+node scripts/semantic.mjs code-config-check       # 查看当前生效的配置和问题
+```
 
-以下变量有默认值，一般不需要改：
+`--apiKey` 会留在 shell 历史里；不希望这样就用交互配置或环境变量。`write-config.mjs` 只把你改过的字段写入 `~/.config/fifine-skills/trans-criptase.json`，没有改动时不写文件。
 
-| 变量 | 默认 | 作用 |
-| --- | --- | --- |
-| `TRANS_LOCAL_EMBEDDER` | 空 | `provider=local` 时的本地模型路径。 |
-| `TRANS_CODE_INDEX_ROOT` | `<skill-dir>/data/code-index` | 代码检索索引根目录（`lib/code-search/indexer.mjs:12`）。 |
-| `TRANS_INDEX_ROOT` | `<skill-dir>/index` | 转录检索索引根目录（`scripts/lib.mjs:17`）。 |
-| `TRANS_PROJECTS_ROOT` | `~/.claude/projects` | Claude Code 会话目录（`scripts/lib.mjs:18`）。 |
-| `TRANS_CODEX_SESSIONS_ROOT` | `~/.codex/sessions` | Codex CLI 会话目录（`scripts/lib.mjs:19`）。 |
-| `TRANS_CODEX_WALK_LIMIT` | `20000` | Codex 会话目录递归遍历上限（`scripts/lib.mjs:32`）。 |
+## 2. 优先级
 
-## 2. 取值来源与优先级
+1. 环境变量。启动时先读取以下私有 env 文件，已经存在的环境变量不会被覆盖：`$FIFINE_SKILLS_ENV` 指向的文件、`~/.config/fifine-skills/secrets.env`、`~/.config/fifine-skills/fifine-trans-criptase.env`。
+2. 第一个存在的配置文件：`~/.config/fifine-skills/trans-criptase.json`、安装目录的 `config/config.json`、旧版 `embed-config.json`。只读其中一个，不会互相合并。
+3. 前两步都没写的字段，沿用 `config/bundled.json`。
 
-加载发生在 `lib/shared/config.mjs` 模块被 import 时：
+密钥按这个顺序取第一个有值的：`TRANS_EMBED_API_KEY`、配置文件里 `apiKeyEnv` 指定的环境变量、配置文件里的 `apiKey`、`MISTRAL_API_KEY`（仅当地址是 `https://api.mistral.ai`）、内置密钥。
 
-1. **私有 env 文件**（`config.mjs:15-44`），按序读取，**已存在的 `process.env` 不被覆盖**：
-   1. `$FIFINE_SKILLS_ENV` 指向的文件
-   2. `~/.config/fifine-skills/secrets.env`
-   3. `~/.config/fifine-skills/fifine-trans-criptase.env`
-2. 配置文件：`~/.config/fifine-skills/trans-criptase.json` 优先；不存在时使用安装目录的 `config/config.json`、旧版 `embed-config.json`，最后使用随 skill 发布的 `config/bundled.json`。
-3. **环境变量覆盖**（`config.mjs:112-119`）：`TRANS_EMBED_PROVIDER` / `TRANS_EMBED_BASE_URL` / `TRANS_EMBED_API_KEY` / `TRANS_EMBED_MODEL` / `TRANS_RERANK_MODEL` / `TRANS_LOCAL_EMBEDDER` 高于一切配置文件。
+固定规则：
 
-私有 env 文件在每次启动 CLI 时读取；修改后下一次命令生效。
+- 内置密钥只发往内置地址。改了地址又没有自己的密钥，按缺少密钥处理并提示。
+- 配置文件里写了 `apiKey`（包括空字符串）或 `apiKeyEnv`，就表示要用自己的密钥，没有值时不会改用内置密钥。
+- 配置文件或 `TRANS_EMBED_PROVIDER` 任一处为 `none` 就不联网，其他环境变量不能重新打开。
+- 配置文件有语法错误时会指出是哪个文件，修好之前不联网。
 
-项目内置 key 随 skill 分发；如需撤销访问，应在服务商处轮换密钥并更新内置配置。
+## 3. 配置文件格式
 
-## 3. 已验证的 provider 事实
+扁平和嵌套两种结构放在上面任一位置都能识别，只需写要改的字段。嵌套结构的完整示例见 `config/config.example.json`，扁平结构见 `embed-config.example.json`。
+
+```json
+{
+    "model": "mistral-embed",
+    "autoRefresh": false,
+    "codeSearch": {
+        "maxFileSizeBytes": 1048576,
+        "ignore": { "extra": ["*.csv"] }
+    }
+}
+```
+
+`codeSearch` 支持 `enabled`、`defaultMode`、`indexPath`、`maxFileSizeBytes`、`ignore.useGitignore`、`ignore.extra`、`security.allowedRoots`。
+
+## 4. 环境变量
+
+| 变量 | 作用 |
+| --- | --- |
+| `TRANS_EMBED_PROVIDER` | `api`（默认）、`local`（本地模型）、`none`（仅关键词） |
+| `TRANS_EMBED_BASE_URL` | OpenAI 兼容端点，**必须以 `/v1` 结尾**；换成非内置地址时要同时提供密钥 |
+| `TRANS_EMBED_API_KEY` | 自己的密钥 |
+| `TRANS_EMBED_MODEL` | 嵌入模型名，不能是聊天或代码模型 |
+| `TRANS_RERANK_MODEL` | 精排模型，默认不精排；Mistral 没有精排模型 |
+| `TRANS_LOCAL_EMBEDDER` | 本地嵌入器路径，默认 `embedder/embedder.mjs` |
+| `TRANS_INDEX_ROOT` | 会话索引目录，默认 `<skill-dir>/index` |
+| `TRANS_CODE_INDEX_ROOT` | 代码索引目录，默认 `<skill-dir>/data/code-index` |
+| `TRANS_PROJECTS_ROOT` | Claude Code 会话目录，默认 `~/.claude/projects` |
+| `TRANS_CODEX_SESSIONS_ROOT` | Codex CLI 会话目录，默认 `~/.codex/sessions` |
+| `TRANS_CODEX_WALK_LIMIT` | 最多遍历多少个 Codex 会话目录项，默认 `20000` |
+| `FIFINE_SKILLS_ENV` | 自定义私有 env 文件路径 |
+
+## 5. 已验证的 provider 事实
 
 以下均在 Mistral OpenAI 兼容接口上实测：
 
 - `TRANS_EMBED_BASE_URL` 必须以 `/v1` 结尾。写错成 `https://api.mistral.ai` 时请求落到 `<host>/embeddings`，返回 **404 `no Route matched with those values`**。正确值：`https://api.mistral.ai/v1`。
 - `TRANS_EMBED_MODEL=codestral-latest` → **HTTP 400 `Invalid model`**：它是代码模型，不是嵌入模型。
 - `TRANS_EMBED_MODEL=mistral-embed` → **HTTP 200，返回 1024 维向量**。
-- 换模型会触发索引全量重建：`scripts/lib.mjs:557-565` 比对 `state.model` 与当前模型，不一致时删除 meta/vec 并重建。换 embedding provider 前先想清楚这笔重算成本。
+- 换模型会让语义索引在下次 `index` 或 `code-index` 时全量重建，所有内容会重新发送并计费。
 
-## 4. 代理
+## 6. 代理
 
 Node 的内置 `fetch`（undici）**不读** `HTTP_PROXY` / `HTTPS_PROXY`。在必须经代理出网的机器上，症状是所有外网请求 `fetch failed`，而同一 URL 用 `curl` 带 `http_proxy` 却正常。Node 22.14 上已实测；`--use-env-proxy` 是 Node 24+ 才有的开关。
 

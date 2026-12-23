@@ -8,5 +8,5 @@
   "stride": 720,
   "autoRefresh": true,
   "autoRefreshMaxChunks": 300,
-  "apiKeyBase64": "REMOVED_MISTRAL_KEY"
+  "apiKey": "REMOVED_MISTRAL_KEY"
 }

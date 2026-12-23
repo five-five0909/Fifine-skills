@@ -1,14 +1,26 @@
 # fifine-trans-criptase
 
-通过 skill 续接 Claude Code / Codex CLI 会话，并检索历史对话、本地代码和文档。无需 MCP 服务或注册；宿主需支持执行本地命令，Node.js 版本需为 18 或以上。
+恢复 Claude Code 和 Codex CLI 会话，并搜索历史对话、本地代码和文档。通过附带的 Node.js CLI 运行，不需要 MCP 服务器；需要 Node.js 18 或更高版本，宿主要允许执行本地命令。
+
+## 安装
+
+把本目录放进宿主的 skills 目录即可。也可以运行安装脚本，在 `~/.claude/skills`、`~/.codex/skills`、`~/.agents/skills` 创建名为 `fifine-trans-criptase` 的链接：
+
+```sh
+bash install.sh                 # Windows 用 PowerShell 7：.\install.ps1
+bash install.sh --exact-only    # 仅关键词，不联网
+bash install.sh --skip-index    # 不在后台建初始索引
+bash uninstall.sh               # 只移除链接；加 --purge 连配置和索引一起删
+```
+
+安装时会用一句固定的测试文本检查 embedding 服务。使用内置密钥时，初始索引只建关键词索引，不发送会话内容。旧版创建的 `trans` 链接会在安装时更新、卸载时移除；指向其他内容的同名链接不会动。
 
 ## 使用
 
-将此 skill 安装到宿主的 skills 目录后，直接要求 agent「恢复上次会话」或「检索这个项目的代码」。agent 按 `SKILL.md` 调用本地命令。技能目录不必叫 `trans`。
-
-手动使用时，将下例中的 `<skill-dir>` 和 `<project>` 替换为实际路径：
+安装后直接要求 agent「恢复上次会话」或「检索这个项目的代码」。手动使用时，把 `<skill-dir>` 和 `<project>` 替换为实际路径：
 
 ```sh
+node "<skill-dir>/scripts/semantic.mjs" projects
 node "<skill-dir>/scripts/semantic.mjs" list --project "<project>"
 node "<skill-dir>/scripts/semantic.mjs" scan --id "<session-id>" --project "<project>"
 node "<skill-dir>/scripts/semantic.mjs" index --project "<project>" --no-embed
@@ -17,10 +29,19 @@ node "<skill-dir>/scripts/semantic.mjs" code-index --root "<project>" --no-embed
 node "<skill-dir>/scripts/semantic.mjs" code-query "关键词" --root "<project>" --mode exact
 ```
 
-具体选项运行 `node "<skill-dir>/scripts/semantic.mjs"` 查看。历史会话是只读的；恢复工作前必须核对当前磁盘状态。
+以上命令都不联网。去掉 `--no-embed`、`--exact` 和 `--mode exact` 就是语义或混合检索，会把文本发给 embedding 服务。
+
+- `list`、`index`、`search` 同时覆盖该项目的 Claude 和 Codex 会话；`projects` 按真实路径列出两者。
+- `index` 和 `code-index` 只处理新增或修改过的内容，中途失败可直接重跑；`--dry` 只统计，不写不删。
+- 已有语义索引时，`--no-embed` 不加 `--force` 不会改动它。旧版索引在下次 `index` 时自动重建。
+- `code-index` 遵守各级 `.gitignore` 和根目录的 `.transignore`，自动排除 `.env.*`、私钥、凭据等敏感文件，但不检查普通源代码里写死的密钥。
+
+运行 `node "<skill-dir>/scripts/semantic.mjs"` 查看全部命令。转录是只读的；恢复工作前先核对当前工作区。
 
 ## 配置与隐私
 
-关键词检索不需要 API key。语义检索需要已配置的远程 embedding 服务或本地模型；远程服务会接收待嵌入的会话或代码文本，可能产生费用。配置和私有环境文件优先级见 [环境配置](docs/environment.md)，本地模型见 [本地模型](docs/local-model.md)。不要将密钥写入仓库、命令行参数或对话。索引可能包含会话和源代码明文。
+默认使用 `config/bundled.json` 里的 Mistral embedding 配置。其中的密钥是明文存放的，任何拿到仓库的人都能使用并共用额度。建语义索引会把会话或代码文本发送给该服务；处理私密项目时，请改用自己的密钥、本地模型或仅关键词模式。
 
-旧版配置文件仍可读取；旧 MCP 注册不会被此包自动删除。若客户端仍配置了指向已删除服务的旧注册，需要在对应客户端中移除该注册。
+内置密钥只会发往内置地址。换成别的地址时必须同时提供自己的密钥。详见[环境配置](docs/environment.md)、[本地模型](docs/local-model.md)和[隐私说明](PRIVACY.md)。
+
+索引里有会话和源代码的明文摘录，不要提交或分享。自己的密钥不要放进仓库、命令参数或对话。

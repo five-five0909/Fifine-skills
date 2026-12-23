@@ -14,26 +14,16 @@ import {
 import { embedBatch, INDEX_ROOT, statusLines } from './lib.mjs'
 import { CODE_INDEX_ROOT } from '../lib/code-search/indexer.mjs'
 
-function skillLinkTarget(p) {
-    try {
-        const st = fs.lstatSync(p)
-        if (st.isSymbolicLink() || st.isDirectory() && st.isSymbolicLink) {
-            // Windows Junction 也会报 isSymbolicLink() = false，需要用 readlink 兜底
-        }
-        try { return fs.readlinkSync(p) } catch { return st.isDirectory() ? '(普通目录，非链接)' : null }
-    } catch {
-        return null
+function checkSkillInstall(label, skillsDir) {
+    const target = path.join(skillsDir, 'fifine-trans-criptase')
+    if (fs.existsSync(path.join(target, 'SKILL.md'))) {
+        const linked = fs.lstatSync(target).isSymbolicLink()
+        return { name: label, status: 'PASS', detail: linked ? `${target} → ${fs.realpathSync(target)}` : `${target}（直接安装）` }
     }
+    const old = path.join(skillsDir, 'trans')
+    if (fs.existsSync(path.join(old, 'SKILL.md'))) return { name: label, status: 'WARN', detail: `仍在使用旧名称 ${old}，重跑安装脚本可更新` }
+    return { name: label, status: 'WARN', detail: `未安装: ${target}` }
 }
-
-function checkSkillLink(label, linkPath) {
-    if (!fs.existsSync(linkPath)) return { name: label, status: 'WARN', detail: `未安装: ${linkPath}` }
-    const target = skillLinkTarget(linkPath)
-    if (!target) return { name: label, status: 'WARN', detail: `存在但无法读取链接目标: ${linkPath}` }
-    if (target === '(普通目录，非链接)') return { name: label, status: 'WARN', detail: `${linkPath} 是普通目录而非共享链接（可能是旧版直接安装）` }
-    return { name: label, status: 'PASS', detail: `${linkPath} → ${target}` }
-}
-
 
 function checkTranscriptIndex() {
     const lines = statusLines()
@@ -44,8 +34,6 @@ function checkTranscriptIndex() {
 export async function run() {
     const cfg = loadSharedConfig()
     const home = os.homedir()
-    const claudeSkill = path.join(home, '.claude', 'skills', 'trans')
-    const codexSkill = path.join(home, '.agents', 'skills', 'trans')
 
     const checks = [
         checkNodeVersion(),
@@ -57,8 +45,9 @@ export async function run() {
         checkTranscriptIndex(),
         checkDirWritable('转录索引目录', INDEX_ROOT),
         checkDirWritable('代码索引目录', CODE_INDEX_ROOT),
-        checkSkillLink('Claude Skill 链接', claudeSkill),
-        checkSkillLink('Codex Skill 链接', codexSkill),
+        checkSkillInstall('Claude Skill', path.join(home, '.claude', 'skills')),
+        checkSkillInstall('Codex Skill', path.join(home, '.codex', 'skills')),
+        checkSkillInstall('通用 Agents Skill', path.join(home, '.agents', 'skills')),
         checkCliPresence('Claude CLI', 'claude'),
         checkCliPresence('Codex CLI', 'codex'),
         checkLockLeftovers('锁文件残留', collectLockFiles()),
@@ -92,8 +81,8 @@ function printReport(cfg, result) {
     console.log(`\n总体状态: ${result.overall}（FAIL ${result.failCount}，WARN ${result.warnCount}）`)
     if (result.overall !== 'PASS') {
         console.log('\n常见修复:')
-        console.log('  未配置 embedding → node scripts/write-config.mjs  （或改用纯关键词: index --no-embed / query --exact）')
-        console.log('  Skill 链接缺失   → 重跑 install.ps1 / install.sh')
+        console.log('  embedding 未配好  → 按上面「配置文件」一行处理；不想联网：node scripts/write-config.mjs --provider none')
+        console.log('  Skill 未安装     → 重跑 install.ps1 / install.sh')
     }
     console.log('')
 }

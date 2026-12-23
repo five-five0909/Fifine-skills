@@ -21,12 +21,13 @@ function parseArgs(rest) {
     }
     const numbers = {
         '--top': 'top', '--limit': 'limit', '--tail': 'tail', '--max-msgs': 'maxMsgs',
-        '--detail-line': 'detailLine', '--detail': 'detailLine', '--line': 'line',
+        '--detail-line': 'detailLine', '--detail': 'detailLine', '--line': 'line', '--max-len': 'maxLen',
         '--before': 'before', '--after': 'after', '--start-line': 'startLine', '--end-line': 'endLine',
     }
     const flags = {
         '--all': 'all', '--dry': 'dry', '--force': 'force', '--rerank': 'rerank',
         '--exact': 'exact', '--semantic': 'semantic', '--no-embed': 'noEmbed',
+        '--auto': 'auto', // SessionEnd hook 用：只增量，不触发全量重建
     }
     for (let i = 0; i < rest.length; i++) {
         const a = rest[i]
@@ -47,7 +48,7 @@ function parseArgs(rest) {
 
 const usage = `Usage: node semantic.mjs <command> [options]
   list [--project PATH] [--limit N]
-  scan [--id ID | --path PATH] [--project PATH] [--tail N] [--max-msgs N] [--detail-line N]
+  scan [--id ID | --path PATH] [--project PATH] [--tail N] [--max-msgs N] [--detail-line N] [--max-len N]
   projects [--query TEXT] [--limit N]
   search TEXT [--project PATH] [--all] [--top N] [--mode exact|semantic|hybrid] [--no-rerank]
   query TEXT [--project PATH] [--all] [--top N] [--exact|--semantic] [--rerank]
@@ -79,22 +80,18 @@ try {
     } else if (cmd === 'query' || cmd === 'search') {
         if (!text) throw new Error('query is required')
         if (cmd === 'search' && !(opts.exact || opts.mode === 'exact')) {
-            const notes = []
+            let notes
             try {
-                const idx = await lib.autoRefreshIndex(opts.project)
-                if (idx.some(l => l.includes('+'))) notes.push(...idx)
-                if (opts.all) {
-                    const codexIdx = await lib.autoRefreshCodexIndex()
-                    if (codexIdx.some(l => l.includes('+'))) notes.push(...codexIdx)
-                }
+                notes = await lib.autoRefreshIndex(opts.project)
             } catch (e) {
-                notes.push(`(index auto-refresh failed, using existing index: ${String(e.message).slice(0, 120)})`)
+                notes = [`(索引自动刷新失败，沿用现有索引: ${String(e.message).slice(0, 300)})`]
             }
             if (notes.length) print(notes)
         }
         print(await lib.queryLines(text, {
             ...opts, exact: opts.exact || opts.mode === 'exact', semantic: opts.semantic || opts.mode === 'semantic',
-            rerank: cmd === 'search' ? opts.rerank !== false : opts.rerank,
+            // 精确检索承诺不联网，只有明确要求 --rerank 时才调用远程精排
+            rerank: opts.rerank ?? (cmd === 'search' && !opts.exact && opts.mode !== 'exact'),
         }))
     } else if (cmd === 'list') {
         print(lib.listLines(opts))

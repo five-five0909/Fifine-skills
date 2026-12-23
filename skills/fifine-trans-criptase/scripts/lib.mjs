@@ -3,9 +3,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import { spawn } from 'node:child_process'
+import { StringDecoder } from 'node:string_decoder'
 import { pathToFileURL } from 'node:url'
 import { INSTALL_ROOT } from '../lib/shared/paths.mjs'
-import { loadSharedConfig, LEGACY_CONFIG_PATH } from '../lib/shared/config.mjs'
+import { loadSharedConfig, describeIssue, LEGACY_CONFIG_PATH } from '../lib/shared/config.mjs'
 import { acquireLock, atomicWriteSync, readLockInfo } from '../lib/shared/locking.mjs'
 
 // SKILL_DIR：兼容旧命名，实际由 lib/shared/paths.mjs 按文件位置反推，不写死 ~/.claude/skills/trans，
@@ -17,6 +18,7 @@ export const CONFIG_PATH = LEGACY_CONFIG_PATH
 export const INDEX_ROOT = process.env.TRANS_INDEX_ROOT || path.join(SKILL_DIR, 'index')
 export const PROJECTS_ROOT = process.env.TRANS_PROJECTS_ROOT || path.join(os.homedir(), '.claude', 'projects')
 export const CODEX_SESSIONS_ROOT = process.env.TRANS_CODEX_SESSIONS_ROOT || path.join(os.homedir(), '.codex', 'sessions')
+// 旧版把所有 Codex 会话放进这一个全局索引；现在按 cwd 归入各项目，它只保留、不再查询。
 export const CODEX_INDEX_ENC = '-codex-sessions'
 
 // 配置加载委派给共享层（新 config/config.json 优先，否则回退 embed-config.json），
@@ -25,8 +27,17 @@ export const loadConfig = loadSharedConfig
 export let CFG = loadConfig()
 export function refreshConfig() { CFG = loadConfig(); return CFG }
 
-export const encodeProject = (p) => p.replace(/[^A-Za-z0-9]/g, '-')
+const IS_WIN = process.platform === 'win32'
+const fold = (s) => IS_WIN ? s.toLowerCase() : s
+// WSL 下可能遇到 Windows 会话记录的 C:\ 路径，path.resolve 会把它当成相对路径
+const absPath = (p) => !IS_WIN && /^[A-Za-z]:[\\/]/.test(p) ? p : path.resolve(p)
+const samePath = (a, b) => fold(absPath(a)) === fold(absPath(b))
+
+export const encodeProject = (p) => absPath(p).replace(/[^A-Za-z0-9]/g, '-')
 export const projectTranscriptDir = (project) => path.join(PROJECTS_ROOT, encodeProject(project || process.cwd()))
+
+const SEMANTIC_CLI = path.join(SKILL_DIR, 'scripts', 'semantic.mjs')
+const cli = (args) => `node "${SEMANTIC_CLI}" ${args}`
 
 const CONTROL = /^(\[Request interrupted|Continue from where you left off|\[Image)|^#\S+$/
 const CODEX_WALK_LIMIT = Number(process.env.TRANS_CODEX_WALK_LIMIT || 20000)
@@ -36,17 +47,27 @@ function cut(s, n, flat = true) {
     s = flat ? String(s).replace(/\s+/g, ' ').trim() : String(s).trim()
     return s.length <= n ? s : s.slice(0, n) + '…'
 }
-const stampOf = (j) => j?.timestamp ? String(j.timestamp).slice(0, 16).replace('T', ' ') : ''
-function shortSid(sid) {
-    const m = String(sid || '').match(/([0-9a-f]{8})-[0-9a-f-]+$/i)
-    return m ? m[1] : String(sid || '').slice(0, 8)
+function stampOf(j) {
+    const ts = j?.timestamp || j?.payload?.timestamp
+    return ts ? String(ts).slice(0, 16).replace('T', ' ') : ''
 }
+const mtimeStamp = (st) => stampOf({ timestamp: st.mtime.toISOString() })
+const sidOf = (file) => path.basename(file, '.jsonl')
+
+function shortSid(sid) {
+    const m = String(sid || '').match(/([0-9a-f]{8})(-[0-9a-f]{4}-([0-9a-f])[0-9a-f]{3})-[0-9a-f-]+$/i)
+    if (!m) return String(sid || '').slice(0, 8)
+    // UUIDv7（Codex）前 12 位是时间戳，并行启动的会话会相同，要带上第三段才能区分
+    return m[3] === '7' ? m[1] + m[2] : m[1]
+}
+
+// ---------- 记录解析 ----------
 
 function msgText(c) {
     if (typeof c === 'string') return c
     if (Array.isArray(c)) {
         return c
-            .filter(b => ['text', 'input_text', 'output_text'].includes(b.type))
+            .filter(b => ['text', 'input_text', 'output_text'].includes(b?.type))
             .map(b => b.text)
             .filter(Boolean)
             .join(' ')
@@ -54,59 +75,131 @@ function msgText(c) {
     return ''
 }
 
-function codexPayload(j) {
-    return j?.type === 'response_item' ? j.payload : null
+function plain(v) {
+    if (v == null) return ''
+    if (typeof v === 'string' || Array.isArray(v)) return msgText(v)
+    try { return JSON.stringify(v) } catch { return '(序列化失败)' }
 }
 
-function codexMessageText(j) {
-    const p = codexPayload(j)
-    if (p?.type !== 'message') return ''
-    return (msgText(p.content) || '').trim()
+function parseRecord(line) {
+    try {
+        const j = JSON.parse(line)
+        return j && typeof j === 'object' ? j : null
+    } catch { return null }
+}
+
+/** 压缩摘要的正文；不是摘要记录返回 null。Codex 远程压缩的正文可能为空。 */
+function summaryOf(j) {
+    if (j.type === 'summary') return String(j.summary || '').trim()
+    if (j.type === 'compacted') return String(j.payload?.message || j.payload?.summary || '').trim()
+    if (j.type === 'user' && j.isCompactSummary) return msgText(j.message?.content).trim()
+    return null
+}
+
+/** 把 Claude / Codex 的一条记录统一成若干片段：summary / text / call / result。 */
+function partsOf(j) {
+    if (j.isSidechain) return []
+    const summary = summaryOf(j)
+    if (summary !== null) return [{ kind: 'summary', text: summary || '（没有可读的摘要正文）' }]
+    if (j.type === 'response_item') {
+        const p = j.payload || {}
+        const type = String(p.type || '')
+        if (type === 'message') {
+            const who = { user: 'USER', assistant: 'AI' }[p.role] || String(p.role || '').toUpperCase()
+            const text = msgText(p.content).trim()
+            return who && text ? [{ kind: 'text', who, text }] : []
+        }
+        // Codex 的工具类型一直在增加（function_call / custom_tool_call / local_shell_call / web_search_call…），按后缀识别
+        if (type.endsWith('_output')) return [{ kind: 'result', text: plain(p.output) }]
+        if (type.endsWith('_call')) {
+            const args = plain(p.arguments ?? p.input ?? p.action ?? p.query ?? p.revised_prompt)
+            return [{ kind: 'call', who: 'TOOL_CALL', name: p.name || type.slice(0, -5), text: args }]
+        }
+        return []
+    }
+    if (j.type !== 'user' && j.type !== 'assistant') return []
+    const who = j.type === 'user' ? 'USER' : 'AI'
+    const c = j.message?.content
+    if (typeof c === 'string') return c.trim() ? [{ kind: 'text', who, text: c.trim() }] : []
+    const out = []
+    for (const b of Array.isArray(c) ? c : []) {
+        if (b?.type === 'text' && b.text?.trim()) out.push({ kind: 'text', who, text: b.text.trim() })
+        else if (b?.type === 'tool_use') out.push({ kind: 'call', who, name: b.name, text: plain(b.input) })
+        else if (b?.type === 'tool_result') out.push({ kind: 'result', text: plain(b.content) })
+    }
+    return out
 }
 
 function isRealUserText(t) {
-    return !!(t && !/^\s*</.test(t) && !CONTROL.test(t) && t.length > 5)
+    // Codex 把 AGENTS.md 内容作为首条 user 消息注入，不是用户说的话
+    return !/^\s*<|^# AGENTS\.md instructions/.test(t) && !CONTROL.test(t)
 }
 
 export function extractRecord(j) {
     if (j.isSidechain) return null
-    if (j.type === 'summary') return j.summary ? { role: 'summary', text: String(j.summary) } : null
-    if (j.type === 'compacted') {
-        const text = String(j.payload?.message || j.payload?.summary || '').trim()
-        return text ? { role: 'summary', text } : null
-    }
-    const p = codexPayload(j)
-    if (p?.type === 'message' && (p.role === 'user' || p.role === 'assistant')) {
-        const text = codexMessageText(j)
-        if (!text || text.length <= 5) return null
-        if (p.role === 'user' && !isRealUserText(text)) return null
-        return { role: p.role === 'user' ? 'user' : 'ai', text }
-    }
-    if (j.type !== 'user' && j.type !== 'assistant') return null
-    const text = (msgText(j.message?.content) || '').trim()
-    if (!text || text.length <= 5) return null
-    if (j.type === 'user' && !isRealUserText(text)) return null
-    return { role: j.type === 'user' ? 'user' : 'ai', text }
+    const summary = summaryOf(j)
+    if (summary !== null) return summary ? { role: 'summary', text: summary } : null
+    const texts = partsOf(j).filter(p => p.kind === 'text')
+    const who = texts[0]?.who
+    const text = texts.map(p => p.text).join(' ')
+    if ((who !== 'USER' && who !== 'AI') || text.length <= 5) return null
+    if (who === 'USER' && !isRealUserText(text)) return null
+    return { role: who === 'USER' ? 'user' : 'ai', text }
 }
 
 // ---------- 转录读取 / 会话发现 ----------
 
-function readRecords(file) {
-    const out = []
+/** 已写完的行。会话可能正在写入：末尾没有换行且解析不了的半行不算，留给下次。 */
+function readLines(file) {
     const lines = fs.readFileSync(file, 'utf8').split('\n')
-    for (let i = 0; i < lines.length; i++) {
-        if (!lines[i].trim()) continue
-        try { out.push({ line: i + 1, j: JSON.parse(lines[i]) }) } catch { }
+    const last = lines.pop()
+    if (parseRecord(last)) lines.push(last)
+    return lines
+}
+
+function readRecords(file) {
+    const lines = readLines(file)
+    const records = []
+    lines.forEach((l, i) => {
+        const j = parseRecord(l)
+        if (j) records.push({ line: i + 1, j })
+    })
+    return { records, totalLines: lines.length }
+}
+
+/** 逐条产出文件开头的记录，按需分块读，不把大转录整个读进来。 */
+function* headRecords(file, maxLines = 400) {
+    const fd = fs.openSync(file, 'r')
+    try {
+        const dec = new StringDecoder('utf8')
+        let rest = ''
+        let count = 0
+        for (let size = 65536; ; size = Math.min(size * 2, 1 << 24)) {
+            const buf = Buffer.alloc(size)
+            const n = fs.readSync(fd, buf, 0, size, null)
+            const lines = (rest + dec.write(buf.subarray(0, n))).split('\n')
+            rest = n ? lines.pop() : ''
+            for (const l of lines) {
+                if (count++ >= maxLines) return
+                const j = parseRecord(l)
+                if (j) yield j
+            }
+            if (!n) return
+        }
+    } finally {
+        fs.closeSync(fd)
     }
-    return { records: out, totalLines: lines.length }
 }
 
 function safeStat(p) {
     try { return fs.statSync(p) } catch { return null }
 }
 
+function listDir(dir) {
+    try { return fs.readdirSync(dir) } catch { return [] }
+}
+
 function codexSessionFiles() {
-    if (!fs.existsSync(CODEX_SESSIONS_ROOT)) return []
     const out = []
     const stack = [CODEX_SESSIONS_ROOT]
     let seen = 0
@@ -114,111 +207,100 @@ function codexSessionFiles() {
         const dir = stack.pop()
         let entries
         try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch { continue }
-        entries.sort((a, b) => b.name.localeCompare(a.name))
+        entries.sort((a, b) => a.name.localeCompare(b.name)) // 后进先出：先走最近的日期目录，触到上限时舍弃的是最旧的
         for (const e of entries) {
-            if (++seen > CODEX_WALK_LIMIT) break
+            if (++seen > CODEX_WALK_LIMIT) return out
             const p = path.join(dir, e.name)
             if (e.isDirectory()) stack.push(p)
             else if (e.isFile() && e.name.endsWith('.jsonl')) out.push(p)
         }
-        if (seen > CODEX_WALK_LIMIT) break
     }
     return out
-        .map(f => ({ f, st: safeStat(f) }))
-        .filter(e => e.st)
-        .sort((a, b) => b.st.mtimeMs - a.st.mtimeMs)
-        .map(e => e.f)
-}
-
-function codexMatches(id) {
-    if (!id) return []
-    return codexSessionFiles().filter(f => path.basename(f).includes(id))
-}
-
-function recordTimestamp(j) {
-    return j?.timestamp || j?.payload?.timestamp || ''
 }
 
 function firstUserMsg(file) {
-    const lines = fs.readFileSync(file, 'utf8').split('\n').slice(0, 400)
-    for (const l of lines) {
-        if (!l.trim()) continue
-        let j
-        try { j = JSON.parse(l) } catch { continue }
-        const cp = codexPayload(j)
-        if (cp?.type === 'message' && cp.role === 'user') {
-            const t = codexMessageText(j)
-            if (isRealUserText(t)) return cut(t, 120)
-            continue
-        }
-        if (j.type !== 'user' || j.isSidechain) continue
-        const t = (msgText(j.message?.content) || '').trim()
-        if (isRealUserText(t)) return cut(t, 120)
+    for (const j of headRecords(file)) {
+        const r = extractRecord(j)
+        if (r?.role === 'user') return cut(r.text, 120)
     }
     return '(前 400 行内无真实用户消息)'
 }
 
-// 从转录读回真实 cwd：编码目录名（非字母数字全替成 -）有损，无法反推原始路径，
-// 只能从 user 记录里的 cwd 字段读回。供跨项目发现用。
-function transcriptCwd(file) {
-    const lines = fs.readFileSync(file, 'utf8').split('\n').slice(0, 400)
-    for (const l of lines) {
-        if (!l.trim()) continue
-        let j
-        try { j = JSON.parse(l) } catch { continue }
-        if (typeof j.cwd === 'string' && j.cwd) return j.cwd
-        if (typeof j.payload?.cwd === 'string' && j.payload.cwd) return j.payload.cwd
-        const envs = j.payload?.state?.environments || {}
-        for (const v of Object.values(envs)) {
-            if (typeof v?.cwd === 'string' && v.cwd) return v.cwd
-        }
+// 从转录读回真实 cwd：编码目录名（非字母数字全替成 -）有损，无法反推原始路径。
+// Codex 的 cwd 在首行 session_meta；Claude 会话中途可能换目录，传 enc 时只认与目录名对得上的那个。
+function transcriptCwd(file, enc = null) {
+    for (const j of headRecords(file)) {
+        const cwd = j.cwd || j.payload?.cwd
+        if (typeof cwd === 'string' && cwd && (!enc || fold(encodeProject(cwd)) === fold(enc))) return cwd
     }
     return null
+}
+
+/**
+ * 收集 Claude 与 Codex 会话，按 mtime 降序。enc 为项目编码名，不传则收集全部。
+ * 编码名有损，不同路径可能同名；Codex 会话带 cwd，需要精确到项目时由调用方再比对。
+ */
+function collectSessions(enc = null) {
+    const out = []
+    for (const d of enc ? [enc] : listDir(PROJECTS_ROOT)) {
+        for (const name of listDir(path.join(PROJECTS_ROOT, d))) {
+            if (!name.endsWith('.jsonl')) continue
+            const f = path.join(PROJECTS_ROOT, d, name)
+            const st = safeStat(f)
+            if (st?.isFile()) out.push({ f, st, source: 'Claude', enc: d, cwd: null })
+        }
+    }
+    for (const f of codexSessionFiles()) {
+        const st = safeStat(f)
+        if (!st) continue
+        const cwd = transcriptCwd(f)
+        const e = cwd && encodeProject(cwd)
+        if (!enc || (e && fold(e) === fold(enc))) out.push({ f, st, source: 'Codex', enc: e, cwd })
+    }
+    return out.sort((a, b) => b.st.mtimeMs - a.st.mtimeMs)
+}
+
+function projectSessions(project) {
+    const root = absPath(project || process.cwd())
+    return collectSessions(encodeProject(root)).filter(e => !e.cwd || samePath(e.cwd, root))
+}
+
+function requireSessions(project) {
+    const files = projectSessions(project)
+    if (!files.length) throw new Error(`没有找到该项目的会话：${absPath(project || process.cwd())}（已检查 ${projectTranscriptDir(project)} 与 ${CODEX_SESSIONS_ROOT} 中 cwd 相同的会话）；用 projects 命令查看所有项目`)
+    return files
 }
 
 // 发现所有已知项目：真实 cwd + 最近活跃时间 + 会话数 + 是否已建索引 + 最新会话首条消息。
 // 跨项目检索先定位目标路径，再限定项目搜索。
 export function projectsLines({ limit = 40, query = '' } = {}) {
-    const rows = []
-    if (fs.existsSync(PROJECTS_ROOT)) {
-        for (const d of fs.readdirSync(PROJECTS_ROOT)) {
-            const pd = path.join(PROJECTS_ROOT, d)
-            let st
-            try { st = fs.statSync(pd) } catch { continue }
-            if (!st.isDirectory()) continue
-            const files = fs.readdirSync(pd).filter(f => f.endsWith('.jsonl')).map(f => path.join(pd, f))
-            if (!files.length) continue
-            const newest = files.map(f => ({ f, m: fs.statSync(f).mtimeMs })).sort((a, b) => b.m - a.m)[0]
-            rows.push({
-                enc: d,
-                cwd: transcriptCwd(newest.f) || `(未知路径，编码名: ${d})`,
-                sessions: files.length,
-                mtime: newest.m,
-                preview: firstUserMsg(newest.f),
-                indexed: fs.existsSync(indexPaths(d).state),
+    const sessions = collectSessions()
+    if (!sessions.length) return ['尚无任何 Claude/Codex 转录']
+    const claudeCwd = new Map()
+    for (const e of sessions) {
+        if (e.source === 'Claude' && !claudeCwd.get(e.enc)) claudeCwd.set(e.enc, transcriptCwd(e.f, e.enc))
+    }
+    const rows = new Map()
+    for (const e of sessions) { // 已按时间降序，每个项目遇到的第一条就是最新会话
+        const cwd = e.source === 'Claude' ? claudeCwd.get(e.enc) : e.cwd
+        const key = cwd ? fold(absPath(cwd)) : `?${e.enc}`
+        if (!rows.has(key)) {
+            rows.set(key, {
+                cwd: cwd || (e.enc ? `(未知路径，编码名: ${e.enc})` : '(没有记录 cwd 的 Codex 会话)'),
+                count: { Claude: 0, Codex: 0 },
+                st: e.st,
+                preview: firstUserMsg(e.f),
+                indexed: !!e.enc && fs.existsSync(indexPaths(e.enc).state),
             })
         }
+        rows.get(key).count[e.source]++
     }
-    const codexFiles = codexSessionFiles()
-    if (codexFiles.length) {
-        const newest = codexFiles.map(f => ({ f, m: fs.statSync(f).mtimeMs })).sort((a, b) => b.m - a.m)[0]
-        rows.push({
-            enc: CODEX_INDEX_ENC,
-            cwd: `${CODEX_SESSIONS_ROOT} (Codex CLI)`,
-            sessions: codexFiles.length,
-            mtime: newest.m,
-            preview: firstUserMsg(newest.f),
-            indexed: fs.existsSync(indexPaths(CODEX_INDEX_ENC).state),
-        })
-    }
-    if (!rows.length) return ['尚无任何 Claude/Codex 转录']
-    let filtered = rows
-    if (query && query.trim()) {
-        const q = query.trim().toLowerCase()
-        const hit = rows.filter(r => r.cwd.toLowerCase().includes(q) || r.preview.toLowerCase().includes(q))
+    let filtered = [...rows.values()]
+    const q = query.trim().toLowerCase()
+    if (q) {
+        const hit = filtered.filter(r => r.cwd.toLowerCase().includes(q) || r.preview.toLowerCase().includes(q))
         if (hit.length) filtered = hit  // 有命中才收窄；无命中退回全量，避免 AI 关键词猜错就啥都看不到
     }
-    filtered.sort((a, b) => b.mtime - a.mtime)
     const out = [
         '=== 已知项目（按最近活跃降序）===',
         '跨项目检索：将下面的【路径】传给 search 或 scan 的 --project 参数。',
@@ -226,37 +308,22 @@ export function projectsLines({ limit = 40, query = '' } = {}) {
         '',
     ]
     for (const r of filtered.slice(0, limit)) {
+        const { Claude, Codex } = r.count
         out.push(`• ${r.cwd}`)
-        out.push(`    ${r.sessions} 会话 / 最近 ${stampOf({ timestamp: new Date(r.mtime).toISOString() })} / 索引${r.indexed ? '已建' : '未建'}`)
+        out.push(`    ${Claude + Codex} 会话（Claude ${Claude} / Codex ${Codex}） / 最近 ${mtimeStamp(r.st)} / 索引${r.indexed ? '已建' : '未建'}`)
         out.push(`    最新首条: ${r.preview}`)
     }
     if (filtered.length > limit) out.push('', `（共 ${filtered.length} 个，只列前 ${limit}；用 query 收窄或调大 limit）`)
     return out
 }
 
-function sessionFiles(project) {
-    const dir = projectTranscriptDir(project)
-    if (!fs.existsSync(dir)) throw new Error(`项目转录目录不存在：${dir}`)
-    const files = fs.readdirSync(dir).filter(f => f.endsWith('.jsonl')).map(f => path.join(dir, f))
-        .map(f => ({ f, st: fs.statSync(f) })).sort((a, b) => b.st.mtimeMs - a.st.mtimeMs)
-    if (!files.length) throw new Error(`目录内没有转录：${dir}`)
-    return files
-}
-
 export function listLines({ project, limit = 12 } = {}) {
-    let files
-    let source = 'Claude'
-    try {
-        files = sessionFiles(project)
-    } catch (error) {
-        files = codexSessionFiles().map(f => ({ f, st: safeStat(f) })).filter(e => e.st)
-        source = 'Codex'
-        if (!files.length) throw error
-    }
-    const out = [`=== 候选会话（${source}，mtime 降序；最新的通常是当前会话本身）===`]
+    const files = requireSessions(project)
+    const codex = files.filter(e => e.source === 'Codex').length
+    const out = [`=== 候选会话（Claude ${files.length - codex} / Codex ${codex}，mtime 降序；最新的通常是当前会话本身）===`]
     files.slice(0, limit).forEach((e, i) => {
         const tag = i === 0 ? ' ←可能是当前会话' : ''
-        out.push(`${i + 1}. ${path.basename(e.f, '.jsonl')}  ${stampOf({ timestamp: e.st.mtime.toISOString() })}  ${(e.st.size / 1024).toFixed(0)}KB${tag}`)
+        out.push(`${i + 1}. ${sidOf(e.f)}  [${e.source}]  ${mtimeStamp(e.st)}  ${(e.st.size / 1024).toFixed(0)}KB${tag}`)
         out.push('   首条: ' + firstUserMsg(e.f))
     })
     return out
@@ -268,140 +335,75 @@ export function resolveTranscript({ id, path: p, project } = {}) {
         return { file: p, note: '' }
     }
     if (id) {
-        const dir = projectTranscriptDir(project)
-        let found = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.includes(id) && f.endsWith('.jsonl')).map(f => path.join(dir, f)) : []
-        if (!found.length && fs.existsSync(PROJECTS_ROOT)) {
-            for (const d of fs.readdirSync(PROJECTS_ROOT)) {
-                const pd = path.join(PROJECTS_ROOT, d)
-                if (!fs.statSync(pd).isDirectory()) continue
-                for (const f of fs.readdirSync(pd)) {
-                    if (f.includes(id) && f.endsWith('.jsonl')) found.push(path.join(pd, f))
-                }
-            }
-        }
-        if (!found.length) found = codexMatches(id)
+        const hit = (e) => path.basename(e.f).includes(id)
+        let found = projectSessions(project).filter(hit)
+        if (!found.length) found = collectSessions().filter(hit)
         if (!found.length) throw new Error(`未找到匹配 '${id}' 的 Claude/Codex 转录；已检查 ${PROJECTS_ROOT} 与 ${CODEX_SESSIONS_ROOT}，未做全盘搜索`)
-        if (found.length > 1) throw new Error(`匹配到 ${found.length} 个转录，请用更长前缀：\n` + found.join('\n'))
-        return { file: found[0], note: '' }
+        if (found.length > 1) throw new Error(`匹配到 ${found.length} 个转录，请用更长前缀：\n` + found.map(e => e.f).join('\n'))
+        return { file: found[0].f, note: '' }
     }
-    let files
-    let source = 'Claude'
-    try {
-        files = sessionFiles(project)
-    } catch (error) {
-        files = codexSessionFiles().map(f => ({ f, st: safeStat(f) })).filter(e => e.st)
-        source = 'Codex'
-        if (!files.length) throw error
-    }
-    const pick = files.length >= 2 ? files[1] : files[0]
-    return { file: pick.f, note: `（未给 ID：${source} 跳过最新的 ${path.basename(files[0].f, '.jsonl')}（疑似当前会话），取次新）` }
+    const files = requireSessions(project)
+    if (files.length === 1) return { file: files[0].f, note: '（未给 ID：该项目只有这一个会话）' }
+    const pick = files[1]
+    return { file: pick.f, note: `（未给 ID：跳过最新的 ${sidOf(files[0].f)}（${files[0].source}，疑似当前会话），取次新的 ${pick.source} 会话）` }
 }
 
-function realUserMsgs(records) {
-    const out = []
-    for (const r of records) {
-        const j = r.j
-        const cp = codexPayload(j)
-        if (cp?.type === 'message' && cp.role === 'user') {
-            const t = codexMessageText(j)
-            if (isRealUserText(t)) out.push({ line: r.line, stamp: stampOf({ timestamp: recordTimestamp(j) }), text: t })
-            continue
-        }
-        if (j.type !== 'user' || j.isSidechain) continue
-        const t = (msgText(j.message?.content) || '').trim()
-        if (isRealUserText(t)) out.push({ line: r.line, stamp: stampOf(j), text: t })
-    }
-    return out
+function tailLine(r, maxLen) {
+    const parts = partsOf(r.j)
+    if (!parts.length) return null
+    const [first] = parts
+    if (first.kind === 'summary') return `[${r.line}] SUMMARY: ${cut(first.text, maxLen)}`
+    if (first.who === 'TOOL_CALL') return `[${r.line}] TOOL_CALL ${first.name}: ${cut(first.text, 120)}`
+    const texts = parts.filter(p => p.kind === 'text')
+    const calls = parts.filter(p => p.kind === 'call').map(p => p.name).join(',')
+    if (texts.length) return `[${r.line}] ${texts[0].who}: ${cut(texts.map(p => p.text).join(' '), maxLen)}${calls ? ` [${calls}]` : ''}`
+    if (calls) return `[${r.line}] AI [${calls}]`
+    return `[${r.line}] TOOL_RESULT${first.text ? ': ' + cut(first.text, 220) : ''}`
 }
 
-function tailLine(r) {
-    const j = r.j
-    if (j.isSidechain) return null
-    if (j.type === 'summary') return `[${r.line}] SUMMARY: ${cut(j.summary, 300)}`
-    if (j.type === 'compacted') return `[${r.line}] SUMMARY: ${cut(j.payload?.message || j.payload?.summary, 300)}`
-    const cp = codexPayload(j)
-    if (cp) {
-        if (cp.type === 'message') {
-            const t = codexMessageText(j)
-            if (!t) return null
-            const who = cp.role === 'user' ? 'USER' : cp.role === 'assistant' ? 'AI' : cp.role?.toUpperCase()
-            return who ? `[${r.line}] ${who}: ${cut(t, 300)}` : null
-        }
-        if (cp.type === 'function_call') return `[${r.line}] TOOL_CALL ${cp.name || '(unknown)'}`
-        if (cp.type === 'function_call_output') return `[${r.line}] TOOL_RESULT: ${cut(cp.output || '', 220)}`
-        if (j.type === 'event_msg' && cp.type) return `[${r.line}] EVENT ${cp.type}`
-        return null
-    }
-    if (j.type === 'user') {
-        const t = msgText(j.message?.content)
-        if (t) return `[${r.line}] USER: ${cut(t, 300)}`
-        if (Array.isArray(j.message?.content) && j.message.content.some(b => b.type === 'tool_result')) return `[${r.line}] TOOL_RESULT`
-    } else if (j.type === 'assistant') {
-        const t = msgText(j.message?.content)
-        const tools = Array.isArray(j.message?.content) ? j.message.content.filter(b => b.type === 'tool_use').map(b => b.name).join(',') : ''
-        let s = t ? 'AI: ' + cut(t, 300) : ''
-        if (tools) s = s ? `${s} [${tools}]` : `AI [${tools}]`
-        if (s) return `[${r.line}] ${s}`
-    }
-    return null
-}
-
-export function scanLines({ id, path: p, project, tail = 60, maxMsgs = 60, detailLine = 0 } = {}) {
+export function scanLines({ id, path: p, project, tail = 60, maxMsgs = 60, detailLine = 0, maxLen = 300 } = {}) {
     const { file, note } = resolveTranscript({ id, path: p, project })
     const st = fs.statSync(file)
     const { records, totalLines } = readRecords(file)
     const out = []
     if (note) out.push(note)
     out.push('=== 会话文件 ===', file,
-        `${totalLines} 行 / ${(st.size / 1024).toFixed(0)} KB / 最后写入 ${stampOf({ timestamp: st.mtime.toISOString() })}`)
+        `${totalLines} 行 / ${(st.size / 1024).toFixed(0)} KB / 最后写入 ${mtimeStamp(st)}`)
 
-    const summaries = records.filter(r => r.j.type === 'summary')
+    const summaries = records.filter(r => partsOf(r.j)[0]?.kind === 'summary')
     if (summaries.length) {
-        out.push('', `=== 压缩摘要（共 ${summaries.length} 条，示最后一条）===`, cut(summaries.at(-1).j.summary, 1500))
+        const last = summaries.at(-1)
+        out.push('', `=== 压缩摘要（共 ${summaries.length} 条，示最后一条）===`, `[${last.line}] ${cut(partsOf(last.j)[0].text, 1500)}`)
     }
 
-    const userMsgs = realUserMsgs(records)
-    const shown = maxMsgs > 0 && userMsgs.length > maxMsgs ? userMsgs.slice(-maxMsgs) : userMsgs
+    const userMsgs = []
+    for (const r of records) {
+        const rec = extractRecord(r.j)
+        if (rec?.role === 'user') userMsgs.push({ line: r.line, stamp: stampOf(r.j), text: rec.text })
+    }
+    const shown = maxMsgs > 0 ? userMsgs.slice(-maxMsgs) : userMsgs
     const omit = userMsgs.length - shown.length
     out.push('', `=== 用户消息脉络（共 ${userMsgs.length} 条真实消息${omit > 0 ? `，略去更早 ${omit} 条` : ''}）===`)
     for (const m of shown) out.push(`[${m.line}${m.stamp ? ' ' + m.stamp : ''}] ${cut(m.text, 400)}`)
 
     out.push('', `=== 尾部概览（最后 ${tail} 条记录）===`)
-    for (const r of records.slice(-tail)) {
-        const line = tailLine(r)
+    for (const r of tail > 0 ? records.slice(-tail) : []) {
+        const line = tailLine(r, maxLen)
         if (line) out.push(line)
     }
 
-    let anchorMsg = null
-    for (let i = userMsgs.length - 1; i >= 0; i--) {
-        if (!CONTROL.test(userMsgs[i].text)) { anchorMsg = userMsgs[i]; break }
-    }
-    const anchor = detailLine > 0 ? detailLine : (anchorMsg?.line ?? userMsgs.at(-1)?.line ?? 1)
-    out.push('', `=== 断点明细（锚点 [${anchor}] ${detailLine > 0 ? '手动指定' : anchorMsg ? cut(anchorMsg.text, 80) : ''}）===`)
+    const anchorMsg = userMsgs.at(-1)
+    const anchor = detailLine > 0 ? detailLine : anchorMsg?.line ?? 1
+    out.push('', `=== 断点明细（锚点 [${anchor}] ${detailLine > 0 ? '手动指定' : cut(anchorMsg?.text, 80)}）===`)
     const acts = []
     for (const r of records) {
-        if (r.line < anchor || r.j.isSidechain) continue
-        const cp = codexPayload(r.j)
-        if (cp) {
-            if (cp.type === 'message' && cp.role === 'assistant') {
-                const t = codexMessageText(r.j)
-                if (t) acts.push(`[${r.line}] 文本: ${cut(t, 600)}`)
-            } else if (cp.type === 'function_call') {
-                acts.push(`[${r.line}] ${cp.name || 'tool_call'}: ${cut(cp.arguments || cp.input || '', 1200)}`)
-            }
-            continue
-        }
-        if (r.j.type !== 'assistant') continue
-        for (const b of r.j.message?.content ?? []) {
-            if (b.type === 'text') acts.push(`[${r.line}] 文本: ${cut(b.text, 600)}`)
-            else if (b.type === 'tool_use') {
-                let inp
-                try { inp = JSON.stringify(b.input) } catch { inp = '(input 序列化失败)' }
-                acts.push(`[${r.line}] ${b.name}: ${cut(inp, 1200)}`)
-            }
+        if (r.line < anchor) continue
+        for (const part of partsOf(r.j)) {
+            if (part.kind === 'call') acts.push(`[${r.line}] ${part.name}: ${cut(part.text, 1200)}`)
+            else if (part.kind === 'text' && part.who === 'AI') acts.push(`[${r.line}] 文本: ${cut(part.text, 600)}`)
         }
     }
-    if (acts.length > 100) out.push(`（动作过多，示最后 100 条；detailLine 可换锚点）`, ...acts.slice(-100))
+    if (acts.length > 100) out.push('（动作过多，示最后 100 条；--detail-line 可换锚点）', ...acts.slice(-100))
     else out.push(...acts)
 
     out.push('', '=== 下一步（对账，转录≠磁盘事实）===',
@@ -412,56 +414,84 @@ export function scanLines({ id, path: p, project, tail = 60, maxMsgs = 60, detai
 }
 
 export function expandLines({ sessionId, line, before = 6, after = 14, project } = {}) {
-    if (!sessionId || !line) throw new Error('需要 sessionId 和 line')
+    if (!sessionId || !line) throw new Error('需要会话 ID（--id）和行号（--line）')
     const { file } = resolveTranscript({ id: sessionId, project })
-    const { records } = readRecords(file)
-    const out = [`=== ${path.basename(file, '.jsonl').slice(0, 8)} 行 ${line} 前后上下文（-${before}/+${after}）===`]
-    for (const r of records) {
+    const out = [`=== ${shortSid(sidOf(file))} 行 ${line} 前后上下文（-${before}/+${after}）===`]
+    for (const r of readRecords(file).records) {
         if (r.line < line - before || r.line > line + after) continue
-        const j = r.j
         const mark = r.line === line ? ' ◀◀' : ''
-        if (j.type === 'compacted') { out.push(`[${r.line}] SUMMARY: ${cut(j.payload?.message || j.payload?.summary, 800)}${mark}`); continue }
-        const cp = codexPayload(j)
-        if (cp) {
-            if (cp.type === 'message') {
-                const who = cp.role === 'user' ? 'USER' : cp.role === 'assistant' ? 'AI' : cp.role?.toUpperCase()
-                const t = codexMessageText(j)
-                if (who && t) out.push(`[${r.line}${stampOf({ timestamp: recordTimestamp(j) }) ? ' ' + stampOf({ timestamp: recordTimestamp(j) }) : ''}] ${who}: ${cut(t, 1200, false)}${mark}`)
-            } else if (cp.type === 'function_call') {
-                out.push(`[${r.line}] TOOL_CALL ${cp.name || '(unknown)'}: ${cut(cp.arguments || cp.input || '', 800)}${mark}`)
-            } else if (cp.type === 'function_call_output') {
-                out.push(`[${r.line}] TOOL_RESULT: ${cut(cp.output || '', 300)}${mark}`)
-            }
-            continue
-        }
-        if (j.type === 'summary') { out.push(`[${r.line}] SUMMARY: ${cut(j.summary, 800)}${mark}`); continue }
-        if (j.type !== 'user' && j.type !== 'assistant') continue
-        const who = j.type === 'user' ? 'USER' : 'AI'
-        const c = j.message?.content
-        if (typeof c === 'string') { out.push(`[${r.line}${stampOf(j) ? ' ' + stampOf(j) : ''}] ${who}: ${cut(c, 1200, false)}${mark}`); continue }
-        for (const b of c ?? []) {
-            if (b.type === 'text') out.push(`[${r.line}${stampOf(j) ? ' ' + stampOf(j) : ''}] ${who}: ${cut(b.text, 1200, false)}${mark}`)
-            else if (b.type === 'tool_use') {
-                let inp
-                try { inp = JSON.stringify(b.input) } catch { inp = '(?)' }
-                out.push(`[${r.line}] ${who} ${b.name}: ${cut(inp, 800)}${mark}`)
-            } else if (b.type === 'tool_result') {
-                out.push(`[${r.line}] TOOL_RESULT: ${cut(msgText(b.content) || (typeof b.content === 'string' ? b.content : ''), 200)}${mark}`)
-            }
+        const stamp = stampOf(r.j)
+        for (const p of partsOf(r.j)) {
+            if (p.kind === 'summary') out.push(`[${r.line}] SUMMARY: ${cut(p.text, 800)}${mark}`)
+            else if (p.kind === 'text') out.push(`[${r.line}${stamp ? ' ' + stamp : ''}] ${p.who}: ${cut(p.text, 1200, false)}${mark}`)
+            else if (p.kind === 'call') out.push(`[${r.line}] ${p.who} ${p.name}: ${cut(p.text, 800)}${mark}`)
+            else out.push(`[${r.line}] TOOL_RESULT: ${cut(p.text, 300)}${mark}`)
         }
     }
     return out
 }
 
 // ---------- 索引 ----------
+//
+// 每个项目一个目录：state.json 是提交点，记录已提交的行数（rows）和 meta.jsonl 字节数（metaBytes）；
+// 超出的部分是中断留下的，读取时忽略、下次写入前截掉，所以 meta 与 vec 始终一一对应。
+// 全量重建写在 rebuild/ 子目录，完成后才替换；中断时原索引照常可用，重跑从已完成的会话继续。
+
+const INDEX_VERSION = 2 // 旧版（没有 version 字段）的行数多算了一行，增量时漏记录
 
 function indexPaths(enc) {
-    const iDir = path.join(INDEX_ROOT, enc)
-    return { iDir, state: path.join(iDir, 'state.json'), meta: path.join(iDir, 'meta.jsonl'), vec: path.join(iDir, 'vec.bin'), lock: path.join(iDir, 'state.json.lock') }
+    const at = (dir) => ({ dir, state: path.join(dir, 'state.json'), meta: path.join(dir, 'meta.jsonl'), vec: path.join(dir, 'vec.bin') })
+    const dir = path.join(INDEX_ROOT, enc)
+    return { ...at(dir), lock: path.join(dir, 'state.json.lock'), rebuild: at(path.join(dir, 'rebuild')) }
+}
+
+function readState(p) {
+    try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return null }
 }
 
 function writeStateSync(P, state) {
     atomicWriteSync(P.state, (tmp) => fs.writeFileSync(tmp, JSON.stringify(state)))
+}
+
+const modeOf = (state) => state.mode || 'vec'
+const vecBytes = (state) => state.rows * state.dims * 4
+
+/** 索引不能继续增量的原因；可以增量返回 null。 */
+function rebuildReason(P, state) {
+    if (state.version !== INDEX_VERSION) return '索引是旧版格式（行数记录有误，可能漏了部分记录）'
+    if (modeOf(state) === 'vec' && state.model !== CFG.model) return `索引模型 ${state.model} 与当前配置 ${CFG.model} 不同`
+    const size = (p) => safeStat(p)?.size ?? -1
+    if (size(P.meta) < state.metaBytes || (modeOf(state) === 'vec' && size(P.vec) < vecBytes(state))) return '索引文件不完整'
+    return null
+}
+
+/** 当前应读取的文件：重建已完成但替换到一半时，还没搬走的仍在 rebuild/ 里。 */
+function livePaths(P) {
+    if (!readState(P.rebuild.state)?.done) return P
+    const pick = (k) => fs.existsSync(P.rebuild[k]) ? P.rebuild[k] : P[k]
+    return { state: pick('state'), meta: pick('meta'), vec: pick('vec') }
+}
+
+/** 用已完成的重建替换原索引。state 最后搬，中途中断时下次可以接着搬完。 */
+function finishRebuild(P) {
+    const R = P.rebuild
+    const state = readState(R.state)
+    if (!state?.done) return
+    if (modeOf(state) === 'kw') fs.rmSync(P.vec, { force: true })
+    for (const k of ['vec', 'meta', 'state']) {
+        if (fs.existsSync(R[k])) fs.renameSync(R[k], P[k])
+    }
+    fs.rmSync(R.dir, { recursive: true, force: true })
+}
+
+/** 截掉上次中断时写了一半、没有提交的内容。 */
+function dropUncommitted(P, state) {
+    fs.mkdirSync(P.dir, { recursive: true })
+    for (const [file, size] of [[P.meta, state.metaBytes], [P.vec, vecBytes(state)]]) {
+        if (file === P.vec && modeOf(state) === 'kw') continue
+        fs.closeSync(fs.openSync(file, 'a'))
+        if (fs.statSync(file).size !== size) fs.truncateSync(file, size)
+    }
 }
 
 export function chunkText(text, maxChars, stride) {
@@ -487,7 +517,7 @@ export async function embedBatch(texts, isQuery = false) {
         let emb = CFG.localEmbedder
         if (emb && !path.isAbsolute(emb)) emb = path.join(SKILL_DIR, emb)
         if (!emb || !fs.existsSync(emb)) {
-            throw new Error(`provider=local 但 localEmbedder 无效：${CFG.localEmbedder || '(未填)'}（embed-config.json）`)
+            throw new Error(`provider=local 但 localEmbedder 无效：${CFG.localEmbedder || '(未填)'}`)
         }
         if (!localEmbed) {
             localEmbed = (await import(pathToFileURL(emb).href)).embed
@@ -495,7 +525,7 @@ export async function embedBatch(texts, isQuery = false) {
         return localEmbed(texts, { model: CFG.model, dtype: CFG.localDtype, isQuery })
     }
     if (!CFG.baseUrl || !CFG.apiKey) {
-        throw new Error(`缺 API 配置：请填 ${CONFIG_PATH}（baseUrl 含 /v1、apiKey、model；或 provider 设 "local" 走本地模型）`)
+        throw new Error(describeIssue() || '缺少 embedding 地址或 API key')
     }
     const url = CFG.baseUrl.replace(/\/+$/, '') + '/embeddings'
     for (let attempt = 1; ; attempt++) {
@@ -505,26 +535,29 @@ export async function embedBatch(texts, isQuery = false) {
                 headers: { Authorization: `Bearer ${CFG.apiKey}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({ model: CFG.model, input: texts }),
             })
-            if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`)
+            if (!res.ok) {
+                const error = new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`)
+                // 请求本身有问题（密钥、模型名、输入过长）时重试没有意义
+                error.permanent = res.status >= 400 && res.status < 500 && ![408, 429].includes(res.status)
+                throw error
+            }
             const j = await res.json()
             if (!j.data?.length) throw new Error('响应无 data: ' + JSON.stringify(j).slice(0, 300))
             return j.data.sort((a, b) => a.index - b.index).map(d => d.embedding)
         } catch (e) {
-            if (attempt >= 3) throw e
+            if (e.permanent || attempt >= 3) throw e
             await new Promise(r => setTimeout(r, attempt * 4000))
         }
     }
 }
 
 function extractFileChunks(file, fromLine) {
-    const sid = path.basename(file, '.jsonl')
-    const lines = fs.readFileSync(file, 'utf8').split('\n')
+    const sid = sidOf(file)
+    const lines = readLines(file)
     const chunks = []
     for (let li = fromLine; li < lines.length; li++) {
-        if (!lines[li].trim()) continue
-        let j
-        try { j = JSON.parse(lines[li]) } catch { continue }
-        const r = extractRecord(j)
+        const j = parseRecord(lines[li])
+        const r = j && extractRecord(j)
         if (!r) continue
         chunkText(r.text, CFG.maxChars, CFG.stride).forEach((p, k) =>
             chunks.push({ sid, line: li + 1, role: r.role, ts: stampOf(j), part: k, text: p }))
@@ -532,174 +565,217 @@ function extractFileChunks(file, fromLine) {
     return { chunks, totalLines: lines.length }
 }
 
-export async function buildIndexLines(transcriptDir, opts = {}) {
-    const out = []
-    const enc = opts.enc || path.basename(transcriptDir)
-    const P = indexPaths(enc)
-    fs.mkdirSync(P.iDir, { recursive: true })
+async function embedChunks(chunks, state) {
+    const bufs = []
+    let dims = state.dims
+    for (let i = 0; i < chunks.length; i += CFG.batchSize) {
+        const batch = chunks.slice(i, i + CFG.batchSize)
+        const vecs = await embedBatch(batch.map(c => c.text))
+        if (vecs.length !== batch.length) throw new Error(`embedding 返回 ${vecs.length} 条，应为 ${batch.length} 条`)
+        for (const raw of vecs) {
+            const v = normalize(Float32Array.from(raw))
+            dims ||= v.length
+            if (v.length !== dims) throw new Error(`embedding 维度从 ${dims} 变成 ${v.length}，请用 --force 重建`)
+            bufs.push(Buffer.from(v.buffer))
+        }
+    }
+    return { dims, data: Buffer.concat(bufs) }
+}
 
+/** 建立或增量更新一个项目的索引。sessions 来自 collectSessions（mtime 降序）。 */
+async function buildIndex(enc, sessions, opts = {}) {
+    const P = indexPaths(enc)
+    if (opts.dry) return buildIndexLocked(P, enc, sessions, opts)
     // 并发建索引保护：同一索引目录同一时刻只允许一个写者。
     const release = acquireLock(P.lock)
     if (!release) {
         const info = readLockInfo(P.lock)
         const who = info ? `pid ${info.pid}@${info.host}（${new Date(info.acquiredAt).toISOString()} 起）` : '未知进程'
-        return [`${enc}: 索引正被 ${who} 建索引占用，本次跳过（如确认是陈旧锁，10 分钟后会自动回收）`]
+        return [`! ${enc}: ${who} 正在建索引，本次跳过。该进程退出后锁会自动失效；确认是误判时可手动删除 ${P.lock}`]
     }
     try {
-        return await buildIndexLinesLocked(transcriptDir, opts, out, enc, P)
+        return await buildIndexLocked(P, enc, sessions, opts)
     } finally {
         release()
     }
 }
 
-async function buildIndexLinesLocked(transcriptDir, opts, out, enc, P) {
-    const mode = opts.noEmbed ? 'kw' : 'vec'
-    let state = fs.existsSync(P.state) ? JSON.parse(fs.readFileSync(P.state, 'utf8')) : { model: CFG.model, dims: 0, mode, files: {} }
-    if (opts.force || (state.model && state.model !== CFG.model) || (state.mode && state.mode !== mode)) {
-        if (state.model && state.model !== CFG.model) out.push(`${enc}: 模型从 ${state.model} 换成 ${CFG.model}，全量重建`)
-        else if (state.mode && state.mode !== mode) out.push(`${enc}: 索引模式 ${state.mode} → ${mode}，全量重建`)
-        state = { model: CFG.model, dims: 0, mode, files: {} }
-        fs.rmSync(P.meta, { force: true })
-        fs.rmSync(P.vec, { force: true })
+async function buildIndexLocked(P, enc, sessions, opts) {
+    const out = []
+    const { dry, auto, force } = opts
+    if (!dry) finishRebuild(P)
+    const live = livePaths(P)
+    const old = readState(live.state)
+    // 自动刷新沿用已有索引的模式，绝不触发重建
+    const mode = auto && old ? modeOf(old) : opts.noEmbed ? 'kw' : 'vec'
+    if (old && modeOf(old) === 'vec' && mode === 'kw' && !force) {
+        return [`! ${enc}: 已有语义索引，--no-embed 会丢掉其中的向量，所以没有做任何改动。`
+            + '增量更新请去掉 --no-embed；确实要换成纯关键词索引，请用 index --no-embed --force']
     }
-    state.mode = mode
-    let files = opts.files || fs.readdirSync(transcriptDir).filter(f => f.endsWith('.jsonl')).map(f => path.join(transcriptDir, f))
-    if (opts.skipLatest && files.length > 1) {
-        const byMtime = files.map(f => ({ f, m: fs.statSync(f).mtimeMs })).sort((a, b) => b.m - a.m)
-        files = byMtime.slice(1).map(e => e.f)  // 跳过 mtime 最新者（当前活跃会话，交给 SessionEnd hook/显式 index）
+
+    const R = P.rebuild
+    const staged = readState(R.state)
+    const resumable = !auto && staged && !staged.done && modeOf(staged) === mode && !rebuildReason(R, staged)
+        && sessions.every(e => e.st.size >= (staged.files[sidOf(e.f)]?.size ?? 0))
+    let reason = null
+    if (old) {
+        reason = force ? '按 --force 要求' : rebuildReason(live, old)
+            || (modeOf(old) !== mode ? `索引模式 ${modeOf(old)} → ${mode}` : null)
+            || (resumable ? '上次重建没有完成' : null)
     }
+    if (auto && reason) return [] // 查询时会提示原因
+    if (reason) {
+        out.push(`${enc}: ${reason}，${dry ? '将' : ''}全量重建${resumable ? `（接着上次中断处继续，已完成 ${Object.keys(staged.files).length} 个会话）` : ''}`)
+        const sids = new Set(sessions.map(e => sidOf(e.f)))
+        const gone = Object.keys(old.files || {}).filter(sid => !sids.has(sid)).length
+        if (gone) out.push(`  原索引中有 ${gone} 个会话的转录文件已不存在，重建后不再包含`)
+    }
+
+    const T = reason ? R : P
+    const state = (reason ? resumable && staged : old)
+        || { version: INDEX_VERSION, id: `${process.pid}-${Date.now()}`, model: CFG.model, mode, dims: 0, rows: 0, metaBytes: 0, files: {} }
+    if (!dry) {
+        if (!auto && !(reason && resumable)) fs.rmSync(R.dir, { recursive: true, force: true })
+        dropUncommitted(T, state)
+    }
+
+    if (opts.skipLatest && sessions.length > 1) sessions = sessions.slice(1) // 最新的多半是当前活跃会话，交给 SessionEnd hook 或显式 index
     let totalNew = 0
-    let budgetHit = false
-    for (const f of files) {
-        if (opts.maxChunks && !opts.noEmbed && !opts.dry && totalNew >= opts.maxChunks) { budgetHit = true; break }
-        const sid = path.basename(f, '.jsonl')
-        const st = fs.statSync(f)
-        const prev = state.files[sid]
-        let from = 0
-        if (prev) {
-            if (prev.mtimeMs === st.mtimeMs && prev.lines != null) continue
-            const curLines = fs.readFileSync(f, 'utf8').split('\n').length
-            if (curLines < prev.lines) {
-                out.push(`! ${sid.slice(0, 8)} 行数变少(${prev.lines}→${curLines})，跳过；如需重建用 force`)
+    let saved = 0
+    try {
+        for (const e of sessions) {
+            if (opts.maxChunks && mode === 'vec' && totalNew >= opts.maxChunks) {
+                out.push(`  预算已满(${opts.maxChunks}块)，剩余会话本次未索引（下次查询或 SessionEnd 后台会继续补）`)
+                break
+            }
+            const sid = sidOf(e.f)
+            const prev = state.files[sid]
+            if (prev && prev.mtimeMs === e.st.mtimeMs && prev.size === e.st.size) continue
+            const { chunks, totalLines } = extractFileChunks(e.f, prev?.lines ?? 0)
+            if (prev && totalLines < prev.lines) {
+                out.push(`! ${shortSid(sid)} 行数变少(${prev.lines}→${totalLines})，跳过；如需重建用 --force`)
                 continue
             }
-            from = prev.lines
-        }
-        const { chunks, totalLines } = extractFileChunks(f, from)
-        if (opts.dry) {
-            if (chunks.length) out.push(`  [dry] ${sid.slice(0, 8)}: +${chunks.length} 块`)
             totalNew += chunks.length
-            continue
-        }
-        if (chunks.length && opts.noEmbed) {
-            const metaFd = fs.openSync(P.meta, 'a')
-            try {
-                for (const c of chunks) fs.writeSync(metaFd, JSON.stringify(c) + '\n')
-            } finally { fs.closeSync(metaFd) }
-        } else if (chunks.length) {
-            const vecFd = fs.openSync(P.vec, 'a')
-            const metaFd = fs.openSync(P.meta, 'a')
-            try {
-                for (let i = 0; i < chunks.length; i += CFG.batchSize) {
-                    const batch = chunks.slice(i, i + CFG.batchSize)
-                    const vecs = await embedBatch(batch.map(c => c.text))
-                    if (!state.dims) state.dims = vecs[0].length
-                    for (let k = 0; k < batch.length; k++) {
-                        const v = normalize(Float32Array.from(vecs[k]))
-                        fs.writeSync(vecFd, Buffer.from(v.buffer, v.byteOffset, v.byteLength))
-                        fs.writeSync(metaFd, JSON.stringify(batch[k]) + '\n')
-                    }
-                }
-            } finally {
-                fs.closeSync(vecFd)
-                fs.closeSync(metaFd)
+            if (chunks.length) out.push(`  ${dry ? '[dry] ' : ''}${shortSid(sid)}: +${chunks.length} 块`)
+            if (dry) continue
+
+            // 整个会话的向量都拿到后才落盘，最后写 state 提交
+            const meta = Buffer.from(chunks.map(c => JSON.stringify(c) + '\n').join(''))
+            if (mode === 'vec' && chunks.length) {
+                const { dims, data } = await embedChunks(chunks, state)
+                fs.appendFileSync(T.vec, data)
+                state.dims = dims
             }
+            fs.appendFileSync(T.meta, meta)
+            state.rows += chunks.length
+            state.metaBytes += meta.length
+            state.files[sid] = { lines: totalLines, size: e.st.size, mtimeMs: e.st.mtimeMs, ...(e.cwd && { cwd: e.cwd }) }
+            writeStateSync(T, state)
+            saved++
         }
-        state.files[sid] = { lines: totalLines, mtimeMs: st.mtimeMs }
-        writeStateSync(P, state)
-        totalNew += chunks.length
-        if (chunks.length) out.push(`  ${shortSid(sid)}: +${chunks.length} 块`)
+    } catch (e) {
+        e.message = `${enc}: 建索引中断，本次已保存 ${saved} 个会话，重跑 index 只处理剩余部分${reason ? '；原索引未改动，仍可使用' : ''}。原因: ${e.message}`
+        throw e
     }
-    const tailNote = opts.noEmbed && !opts.dry ? '（纯关键词索引，查询走 exact；填好 key 后 force 重建升级混合）' : ''
-    if (budgetHit) out.push(`  预算已满(${opts.maxChunks}块)，剩余会话本次未索引（下次查询或 SessionEnd 后台会继续补）`)
-    out.push(opts.dry ? `[dry] ${enc}: 共将新增 ${totalNew} 块（未调 API）` : `${enc}: 新增 ${totalNew} 块，索引就绪${tailNote}`)
+    if (dry) return [...out, `[dry] ${enc}: 共将新增 ${totalNew} 块（未调 API，未改动任何文件）`]
+    if (reason) {
+        writeStateSync(R, { ...state, done: true })
+        finishRebuild(P)
+    }
+    out.push(`${enc}: 新增 ${totalNew} 块，索引就绪${mode === 'kw' ? '（纯关键词索引，查询走 exact；配置好 embedding 后运行不带 --no-embed 的 index 升级为混合检索）' : ''}`)
     return out
 }
 
 export async function indexCommand(opts = {}) {
+    const project = absPath(opts.project || process.cwd())
+    const groups = new Map()
+    let noCwd = 0
+    for (const e of collectSessions(opts.all ? null : encodeProject(project))) {
+        if (!e.enc) { noCwd++; continue }
+        const key = fold(e.enc)
+        if (!groups.has(key)) groups.set(key, [])
+        groups.get(key).push(e)
+    }
     const out = []
-    const dirs = opts.all && fs.existsSync(PROJECTS_ROOT)
-        ? fs.readdirSync(PROJECTS_ROOT).map(d => path.join(PROJECTS_ROOT, d)).filter(d => fs.statSync(d).isDirectory())
-        : [projectTranscriptDir(opts.project)]
-    for (const d of dirs) {
-        if (!fs.existsSync(d)) { out.push(`目录不存在: ${d}`); continue }
-        out.push(...await buildIndexLines(d, opts))
-    }
-    if (opts.all) {
-        const files = codexSessionFiles()
-        if (files.length) out.push(...await buildIndexLines(CODEX_SESSIONS_ROOT, { ...opts, enc: CODEX_INDEX_ENC, files }))
-    }
+    if (!groups.size) out.push(`没有找到${opts.all ? '任何' : '该项目的'} Claude/Codex 会话：${opts.all ? `${PROJECTS_ROOT} 与 ${CODEX_SESSIONS_ROOT}` : project}`)
+    for (const sessions of groups.values()) out.push(...await buildIndex(sessions[0].enc, sessions, opts))
+    if (noCwd) out.push(`! ${noCwd} 个 Codex 会话没有记录 cwd，无法归入项目，未索引`)
     return out
 }
 
+/** 查询前的自动增量；没有值得告知的变化时返回空数组。 */
 export async function autoRefreshIndex(project) {
     if (!CFG.autoRefresh) return []
-    const dir = projectTranscriptDir(project)
-    if (!fs.existsSync(dir)) return []
-    const P = indexPaths(path.basename(dir))
-    const state = fs.existsSync(P.state) ? JSON.parse(fs.readFileSync(P.state, 'utf8')) : null
-    // 首次（无索引）：只建关键词让 exact 立即可用，向量首建留给显式 trans_index / SessionEnd hook（避免查询路径全量 embed 卡死）
+    project = absPath(project || process.cwd())
+    const enc = encodeProject(project)
+    const sessions = collectSessions(enc)
+    if (!sessions.length) return []
+    // 首次（无索引）：只建关键词让 exact 立即可用，向量首建留给显式 index（避免查询路径全量 embed 卡死）
     // 已有索引：沿用其模式增量；跳过当前活跃会话；embed 有预算上限
-    const noEmbed = state ? state.mode === 'kw' : true
-    const out = await buildIndexLines(dir, { noEmbed, skipLatest: true, maxChunks: CFG.autoRefreshMaxChunks })
-    if (!state) out.push('（首次仅建关键词索引：语义/混合检索请先跑一次 trans_index 建立向量）')
-    return out
+    const first = !fs.existsSync(livePaths(indexPaths(enc)).state)
+    const out = await buildIndex(enc, sessions, { auto: true, noEmbed: true, skipLatest: true, maxChunks: CFG.autoRefreshMaxChunks })
+    if (first) out.push(`（首次仅建关键词索引：语义/混合检索请先运行 ${cli(`index --project "${project}"`)} 建立向量）`)
+    return first || out.some(l => /^!|\+/.test(l.trim())) ? out : []
 }
 
-export async function autoRefreshCodexIndex() {
-    if (!CFG.autoRefresh) return []
-    const files = codexSessionFiles()
-    if (!files.length) return []
-    const P = indexPaths(CODEX_INDEX_ENC)
-    const state = fs.existsSync(P.state) ? JSON.parse(fs.readFileSync(P.state, 'utf8')) : null
-    const noEmbed = state ? state.mode === 'kw' : true
-    const out = await buildIndexLines(CODEX_SESSIONS_ROOT, {
-        noEmbed,
-        enc: CODEX_INDEX_ENC,
-        files,
-        maxChunks: CFG.autoRefreshMaxChunks,
-    })
-    if (!state) out.push('（Codex 首次仅建关键词索引：语义/混合检索请先跑一次 trans_index --all 建立向量）')
-    return out
-}
-
-// 后台增量索引（detached，供 SessionEnd hook 用）：只维护已建过索引的项目，不给新项目主动建
+// 后台增量索引（detached，供 SessionEnd hook 用）：只维护已建过索引的项目，不给新项目主动建；
+// --auto 保证不会在后台触发全量重建或模式升级（那会产生用户没有要求的费用）
 export function spawnBackgroundIndex(project) {
-    const enc = encodeProject(project || process.cwd())
-    if (!fs.existsSync(indexPaths(enc).state)) return false
-    const semantic = path.join(SKILL_DIR, 'scripts', 'semantic.mjs')
-    const child = spawn(process.execPath, [semantic, 'index', '--project', project || process.cwd()], {
+    project = absPath(project || process.cwd())
+    if (!fs.existsSync(indexPaths(encodeProject(project)).state)) return false
+    const child = spawn(process.execPath, [SEMANTIC_CLI, 'index', '--auto', '--project', project], {
         detached: true, stdio: 'ignore', windowsHide: true,
     })
     child.unref()
     return true
 }
 
+const isLegacyCodexIndex = (enc, state) => enc === CODEX_INDEX_ENC && state.version !== INDEX_VERSION
+
+function parseMeta(buf) {
+    const metas = []
+    for (const l of buf.toString('utf8').split('\n')) {
+        if (!l) continue
+        const m = parseRecord(l)
+        if (!m) break // 旧版索引可能留有半行；行号要与向量对应，后面的不能再用
+        metas.push(m)
+    }
+    return metas
+}
+
 function loadIndex(enc) {
     const P = indexPaths(enc)
-    if (!fs.existsSync(P.state) || !fs.existsSync(P.meta)) return null
-    const state = JSON.parse(fs.readFileSync(P.state, 'utf8'))
-    const metas = fs.readFileSync(P.meta, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
-    let fa = null
-    let n = metas.length
-    if (state.dims && fs.existsSync(P.vec)) {
-        const raw = fs.readFileSync(P.vec)
-        const ab = new ArrayBuffer(raw.length)
-        Buffer.from(ab).set(raw)
-        fa = new Float32Array(ab)
-        n = Math.min(Math.floor(fa.length / state.dims), metas.length)
+    // 读取途中索引可能刚好被重建结果替换，id 变了或文件被搬走就重读
+    for (let attempt = 0; attempt < 5; attempt++) {
+        const L = livePaths(P)
+        const state = readState(L.state)
+        if (!state || isLegacyCodexIndex(enc, state)) return null
+        let meta
+        let raw = null
+        try {
+            meta = fs.readFileSync(L.meta)
+            if (state.dims && fs.existsSync(L.vec)) raw = fs.readFileSync(L.vec)
+        } catch { continue }
+        if (readState(livePaths(P).state)?.id !== state.id) continue
+        const metas = parseMeta(meta.subarray(0, state.metaBytes ?? meta.length))
+        const fa = raw && new Float32Array(new Uint8Array(raw).buffer, 0, Math.floor(raw.length / 4))
+        const n = fa ? Math.min(Math.floor(fa.length / state.dims), metas.length) : metas.length
+        return { enc, state, fa, metas, n, stale: rebuildReason(L, state) }
     }
-    return { enc, state, fa, metas, n }
+    return null
+}
+
+/** 编码名有损，同一索引里可能混有另一路径的 Codex 会话，按 cwd 剔除。 */
+function onlyProject(ix, project) {
+    const foreign = new Set(Object.entries(ix.state.files).filter(([, v]) => v.cwd && !samePath(v.cwd, project)).map(([sid]) => sid))
+    if (!foreign.size) return ix
+    const keep = []
+    for (let i = 0; i < ix.n; i++) if (!foreign.has(ix.metas[i].sid)) keep.push(i)
+    const { dims } = ix.state
+    const fa = ix.fa && new Float32Array(keep.length * dims)
+    if (fa) keep.forEach((from, to) => fa.set(ix.fa.subarray(from * dims, (from + 1) * dims), to * dims))
+    return { ...ix, fa, metas: keep.map(i => ix.metas[i]), n: keep.length }
 }
 
 export function keywordScores(text, indexes) {
@@ -754,22 +830,22 @@ async function rerankHits(queryText, hits, topN) {
 export async function queryLines(text, opts = {}) {
     const out = []
     const top = opts.top || 8
-    const encs = opts.all
-        ? fs.existsSync(INDEX_ROOT) ? fs.readdirSync(INDEX_ROOT) : []
-        : [encodeProject(opts.project || process.cwd())]
-    const indexes = encs.map(loadIndex).filter(Boolean)
-    if (!indexes.length) return ['没有可用索引，先建索引（无 key 可建纯关键词索引 noEmbed/--no-embed）']
+    const project = absPath(opts.project || process.cwd())
+    const encs = opts.all ? listDir(INDEX_ROOT) : [encodeProject(project)]
+    let indexes = encs.map(loadIndex).filter(Boolean)
+    if (!opts.all) indexes = indexes.map(ix => onlyProject(ix, project))
+    if (!indexes.length) return [`没有可用索引，先运行 ${cli(opts.all ? 'index --all' : `index --project "${project}"`)}（没有 embedding 配置可加 --no-embed 建纯关键词索引）`]
+    for (const ix of indexes) {
+        if (ix.stale) out.push(`! ${ix.enc}: ${ix.stale}，本次沿用原索引；重建请运行 ${cli(opts.all ? 'index --all' : `index --project "${project}"`)}`)
+    }
     const mode = opts.exact ? 'exact' : opts.semantic ? 'semantic' : 'hybrid'
     let vecList = []
     let kwList = []
     if (mode !== 'exact') {
-        const vecIndexes = indexes.filter(ix => ix.fa)
-        for (const ix of vecIndexes) {
-            if (ix.state.model !== CFG.model) out.push(`! ${ix.enc} 索引模型 ${ix.state.model} ≠ 当前配置 ${CFG.model}，建议 force 重建`)
-        }
+        const vecIndexes = indexes.filter(ix => ix.fa && ix.state.model === CFG.model) // 不同模型的向量不可比
         if (!vecIndexes.length) {
-            if (mode === 'semantic') return [...out, '索引没有向量（纯关键词索引），填好 key 后 force 重建']
-            out.push('(索引无向量，本次纯关键词)')
+            if (mode === 'semantic') return [...out, '索引没有当前模型的向量；配置好 embedding 后运行不带 --no-embed 的 index 建立']
+            out.push('(索引没有当前模型的向量，本次纯关键词)')
         } else {
             try {
                 const qv = normalize(Float32Array.from((await embedBatch([text], true))[0]))
@@ -817,20 +893,20 @@ export async function queryLines(text, opts = {}) {
         const m = h.meta
         out.push(`${h.score.toFixed(4)}  ${shortSid(m.sid)}:${m.line}  [${m.role}${m.ts ? ' ' + m.ts : ''}]${m.part ? ` (段${m.part + 1})` : ''} ${cut(m.text, 180)}`)
     }
-    out.push('', '→ 放大上下文: node <skill-dir>/scripts/semantic.mjs expand --id <前缀> --line <行号>')
+    out.push('', `→ 放大上下文: ${cli('expand --id <前缀> --line <行号>')}`)
     return out
 }
 
 export function statusLines() {
-    if (!fs.existsSync(INDEX_ROOT)) return ['尚无任何索引']
     const out = []
-    for (const enc of fs.readdirSync(INDEX_ROOT)) {
-        const P = indexPaths(enc)
-        if (!fs.existsSync(P.state)) continue
-        const state = JSON.parse(fs.readFileSync(P.state, 'utf8'))
-        const chunks = fs.existsSync(P.meta) ? fs.readFileSync(P.meta, 'utf8').split('\n').filter(Boolean).length : 0
-        const mb = fs.existsSync(P.vec) ? (fs.statSync(P.vec).size / 1048576).toFixed(1) : '0'
-        out.push(`${enc}`, `  模式 ${state.mode || 'vec'} / 模型 ${state.model} / ${state.dims} 维 / ${chunks} 块 / 向量 ${mb}MB / 覆盖 ${Object.keys(state.files).length} 个会话`)
+    for (const enc of listDir(INDEX_ROOT)) { // 每个索引固定两行，doctor 按此计数
+        const L = livePaths(indexPaths(enc))
+        const state = readState(L.state)
+        if (!state) continue
+        const rows = state.rows ?? (fs.existsSync(L.meta) ? parseMeta(fs.readFileSync(L.meta)).length : 0)
+        const mb = ((safeStat(L.vec)?.size ?? 0) / 1048576).toFixed(1)
+        const stale = isLegacyCodexIndex(enc, state) ? '旧的全局 Codex 索引，已不参与查询' : rebuildReason(L, state)
+        out.push(enc, `  模式 ${modeOf(state)} / 模型 ${state.model} / ${state.dims} 维 / ${rows} 块 / 向量 ${mb}MB / 覆盖 ${Object.keys(state.files).length} 个会话${stale ? ` / ${stale}` : ''}`)
     }
-    return out
+    return out.length ? out : ['尚无任何索引']
 }

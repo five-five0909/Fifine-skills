@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { redactConfigForDisplay } from './redact.mjs'
-import { loadSharedConfig } from './config.mjs'
+import { resolveConfig, describeIssue } from './config.mjs'
 
 export const mkCheck = (name, status, detail = '') => ({ name, status, detail })
 
@@ -15,16 +15,18 @@ export function checkNodeVersion() {
 }
 
 export function checkConfigFile() {
-    const cfg = loadSharedConfig()
-    if (cfg._configPath) return mkCheck('配置文件', 'PASS', `${cfg._source}: ${cfg._configPath}`)
-    if (cfg.provider === 'local' || (cfg.baseUrl && cfg.apiKey)) return mkCheck('配置文件', 'PASS', '使用环境变量配置')
-    return mkCheck('配置文件', 'WARN', '未找到配置文件；未配置 embedding 时仅支持精确检索')
+    const resolved = resolveConfig()
+    const { cfg, issue } = resolved
+    if (issue === 'broken') return mkCheck('配置文件', 'FAIL', describeIssue(resolved))
+    if (issue && issue !== 'none') return mkCheck('配置文件', 'WARN', describeIssue(resolved))
+    return mkCheck('配置文件', 'PASS', `${cfg._source}: ${cfg._configPath || '使用环境变量配置'}${issue ? '（仅关键词，不联网）' : ''}`)
 }
 
 export function checkApiKeyPresence(cfg) {
     if (cfg.provider === 'local') return mkCheck('API Key', 'SKIP', 'provider=local，无需 API Key')
-    if (cfg.apiKey) return mkCheck('API Key', 'PASS', '已设置（不回显）')
-    return mkCheck('API Key', 'WARN', '未设置：semantic/hybrid 检索不可用，exact 仍可用')
+    if (cfg.provider === 'none') return mkCheck('API Key', 'SKIP', '仅关键词，无需 API Key')
+    if (!cfg.apiKey) return mkCheck('API Key', 'WARN', '未设置：semantic/hybrid 检索不可用，exact 仍可用')
+    return mkCheck('API Key', 'PASS', resolveConfig().keySource === 'bundled' ? '使用内置的公开共享密钥' : '使用自己的密钥（不回显）')
 }
 
 export async function checkEmbeddingConnectivity(cfg, embedBatchFn) {
@@ -32,7 +34,7 @@ export async function checkEmbeddingConnectivity(cfg, embedBatchFn) {
         return mkCheck('Embedding 连通性', 'SKIP', 'provider=local，跳过远程探测')
     }
     if (!cfg.baseUrl || !cfg.apiKey) {
-        return mkCheck('Embedding 连通性', 'SKIP', '未配置 baseUrl/apiKey，跳过探测')
+        return mkCheck('Embedding 连通性', 'SKIP', cfg.provider === 'none' ? '仅关键词，不联网' : '未配置 baseUrl/apiKey，跳过探测')
     }
     try {
         const vecs = await embedBatchFn(['trans 连通性自检'], true)

@@ -1,3 +1,7 @@
-# 迁移到 skill CLI
+# 从旧版迁移
 
-MCP 服务器已移除。调用已安装的 skill，或运行 `node scripts/semantic.mjs` 使用其本地命令。已有的 `config/config.json` 和旧版 `embed-config.json` 仍可读取，索引不会被删除。安装过程不会修改客户端侧旧的 MCP 注册；如果过时的注册仍指向已移除的服务器，请从客户端中移除。私有配置见 `environment.md`，用法见 `../README.md`。
+- **MCP**：服务器已移除，改为直接调用 skill 或 `node scripts/semantic.mjs`。客户端里旧的 MCP 注册需自行移除。
+- **链接名**：旧版安装脚本创建的链接叫 `trans`，现在叫 `fifine-trans-criptase`。重跑安装脚本会替换指向本目录的旧链接。
+- **索引**：旧版会话索引在下次 `index` 时自动重建；语义索引重建会重新调用 embedding 服务。
+- **配置**：`config/config.json` 和 `embed-config.json` 仍可读取，不必迁移。需要统一成嵌套结构时可运行 `node scripts/migrate-config.mjs --dry-run` 预览。
+- **占位模板**：旧版会写出一个地址为 `your-openai-compatible-endpoint`、密钥为空的配置。它无法说明你想要哪种模式，所以现在按不联网处理，`doctor` 会提示。要用内置服务，运行 `node scripts/write-config.mjs --provider api`；只用关键词，运行 `node scripts/write-config.mjs --provider none`。

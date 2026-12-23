@@ -1,19 +1,17 @@
 #!/usr/bin/env bash
-# trans 双客户端安装器：Claude Code + Codex CLI 通用（镜像 install.ps1 的逻辑，未在 Linux/macOS 实机验证，
-# 逻辑与 Windows 版一一对应，供审查/后续实机测试用）。
-#
-# 不会移动/复制仓库文件——共享源就是"当前脚本所在目录"，两个客户端都创建 symlink 指向这里。
-# 如需搬到统一的 ~/.agent-tools/trans 共享目录，用 scripts/migrate-config.mjs（需交互确认）。
+# fifine-trans-criptase 安装器：Claude Code + Codex CLI（与 install.ps1 行为一致）。
+# 不复制文件，只在各客户端的 skills 目录创建指向本目录的链接。
 #
 # 用法：
-#   ./install.sh --clients claude,codex
+#   ./install.sh                                   # 两个客户端都装，使用内置 embedding 配置
 #   ./install.sh --clients claude
 #   ./install.sh --baseUrl https://api.mistral.ai/v1 --apiKey sk-xxx --model mistral-embed
-#   ./install.sh --provider local --localDtype q8
-#   ./install.sh --skip-index
-#   ./install.sh --exact-only
+#   ./install.sh --provider local --model Xenova/bge-small-zh-v1.5 --localDtype q8
+#   ./install.sh --skip-index                      # 不在后台建初始索引
+#   ./install.sh --exact-only                      # 仅关键词，不联网
 set -e
-skill="$(cd "$(dirname "$0")" && pwd)"
+skill="$(cd "$(dirname "$0")" && pwd -P)"
+name="fifine-trans-criptase"
 
 clients="claude,codex"
 skip_index=""
@@ -22,76 +20,70 @@ cfg_args=()
 
 while [ $# -gt 0 ]; do
     case "$1" in
-        --clients) clients="$2"; shift 2 ;;
         --skip-index) skip_index=1; shift ;;
         --exact-only) exact_only=1; shift ;;
-        --provider|--baseUrl|--apiKey|--model|--rerankModel|--localDtype)
-            cfg_args+=("$1" "$2"); shift 2 ;;
-        *) shift ;;
+        --clients|--provider|--baseUrl|--apiKey|--model|--rerankModel|--localDtype)
+            if [ $# -lt 2 ]; then echo "$1 需要一个值" >&2; exit 2; fi
+            if [ "$1" = "--clients" ]; then clients="$2"; else cfg_args+=("$1" "$2"); fi
+            shift 2 ;;
+        # 拼错的参数不能忽略：例如 --exact-only 写错会变成联网安装
+        *) echo "未知参数: $1" >&2; exit 2 ;;
     esac
 done
 
-echo "trans 安装器 —— 共享源目录: $skill"
+echo "$name 安装器 —— 共享源目录: $skill"
 
 new_skill_link() {
-    target="$1"
-    src="$2"
-    mkdir -p "$(dirname "$target")"
-    if [ -L "$target" ]; then
-        current="$(readlink "$target")"
-        if [ "$current" = "$src" ]; then
-            echo "  = 已存在且指向正确: $target"
-            return
-        fi
-        echo "  ⚠ $target 已是链接但指向别处 ($current)，重建为指向当前仓库"
-        rm -f "$target"
-    elif [ -e "$target" ]; then
-        echo "  ⚠ $target 已存在且是普通目录（非本安装器创建的链接），跳过，不覆盖用户数据"
+    local target="$1/$name" old="$1/trans"
+    mkdir -p "$1"
+    # 旧版把链接命名为 trans；只清理指向本目录的那个
+    if [ -L "$old" ] && [ "$old" -ef "$skill" ]; then
+        rm -f "$old"
+        echo "  ✓ 已移除旧名称链接: $old"
+    fi
+    if [ "$target" -ef "$skill" ]; then
+        echo "  = 已就位: $target"
         return
     fi
-    ln -s "$src" "$target"
-    echo "  ✓ 创建链接: $target -> $src"
+    if [ -L "$target" ]; then
+        echo "  ⚠ $target 指向别处 ($(readlink "$target"))，改为指向当前目录"
+        rm -f "$target"
+    elif [ -e "$target" ]; then
+        echo "  ⚠ $target 已存在且是普通目录，跳过，不覆盖"
+        return
+    fi
+    ln -s "$skill" "$target"
+    echo "  ✓ 创建链接: $target -> $skill"
 }
 
-install_claude() {
-    new_skill_link "$HOME/.claude/skills/trans" "$skill"
-}
-
-install_codex() {
-    new_skill_link "$HOME/.codex/skills/trans" "$skill"
-    # 通用 agent 目录：部分 CLI/agent（含 Codex）以及未来客户端会去 ~/.agents/skills 发现 Skill，
-    # 与上面 Codex 专属链接并存，两条都指向同一份源目录。
-    new_skill_link "$HOME/.agents/skills/trans" "$skill"
-}
-
-# 1. 配置
+# 1. 配置：没有自定义参数时不写文件，直接用内置配置
 if [ -n "$exact_only" ]; then
-    node "$skill/scripts/write-config.mjs" --provider api --apiKey ''
-    echo "仅关键词模式：跳过 embedding 配置，semantic/hybrid 不可用，exact 立即可用"
+    node "$skill/scripts/write-config.mjs" --provider none
 else
     node "$skill/scripts/write-config.mjs" "${cfg_args[@]}"
 fi
 
-# 2. 逐客户端安装：互不阻断
-IFS=',' read -ra CLIENT_LIST <<< "$clients"
-for c in "${CLIENT_LIST[@]}"; do
+# 2. 逐客户端创建链接
+IFS=',' read -ra client_list <<< "$clients"
+for c in "${client_list[@]}"; do
     case "$c" in
-        claude) echo ""; echo "[Claude Code]"; install_claude ;;
-        codex) echo ""; echo "[Codex CLI]"; install_codex ;;
+        claude) echo ""; echo "[Claude Code]"; new_skill_link "$HOME/.claude/skills" ;;
+        codex)
+            echo ""; echo "[Codex CLI]"
+            new_skill_link "$HOME/.codex/skills"
+            new_skill_link "$HOME/.agents/skills" # 通用 agent 目录，部分客户端从这里发现 skill
+            ;;
         *) echo "未知客户端: $c（支持 claude / codex）" ;;
     esac
 done
 
-# 3. 首次自检：验证 embedding 配置，并后台启动适合当前配置的初始索引。
+# 3. 自检并按需在后台建初始索引
 bootstrap_args=("$skill/scripts/bootstrap.mjs" --clients "$clients")
 if [ -n "$skip_index" ]; then bootstrap_args+=(--no-index); fi
+echo ""
 node "${bootstrap_args[@]}"
 
 echo ""
 echo "── 安装完成 ──"
-echo "  共享源目录   : $skill"
-echo "  Claude Skill : $HOME/.claude/skills/trans"
-echo "  Codex Skill  : $HOME/.codex/skills/trans"
-echo "  Agents Skill : $HOME/.agents/skills/trans"
-echo "  验证         : node scripts/doctor.mjs"
-echo "  卸载         : ./uninstall.sh --clients claude,codex        （加 --purge 连索引/配置一起删）"
+echo "  验证 : node \"$skill/scripts/doctor.mjs\""
+echo "  卸载 : bash \"$skill/uninstall.sh\"（加 --purge 连索引和配置一起删）"
