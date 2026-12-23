@@ -4,61 +4,6 @@
   "repository": "five-five0909/Fifine-skills",
   "skills": [
     {
-      "name": "fifine-live-humanizer",
-      "path": "skills/fifine-live-humanizer",
-      "description": "通用中文创作与改稿工具，适用于知乎回答、论坛长帖、公众号文章、故事、评论、教程、评测、小说和演讲稿，强调材料充分、事实核验、自然中文韵律与活人感。 Trigger: /fifine-live-humanizer, 活人感写作, 中文创作, 中文改稿."
-    },
-    {
-      "name": "fifine-paper-idea-hook-forge",
-      "path": "skills/fifine-paper-idea-hook-forge",
-      "description": "当用户想把研究论文 PDF 拆解为结构化组件、提取 hook，并生成 idea、实验和写作产物时使用，以 HTML 报告为主要输出。触发词：/fifine-paper-idea-hook-forge、paper PDF、extract hook、论文拆解、idea extraction。"
-    },
-    {
-      "name": "fifine-lit-speed-read",
-      "path": "skills/fifine-lit-speed-read",
-      "description": "当用户需要对论文、URL、PDF 或 HTML 来源做快速但结构化的阅读时使用，尤其适合总结核心论断并生成供学术审阅的报告。触发词：/fifine-lit-speed-read、speed read、速读、paper summary、文献摘要。"
-    },
-    {
-      "name": "fifine-paper-llm-research-grill",
-      "path": "skills/fifine-paper-llm-research-grill",
-      "description": "当用户需要严格审计 LLM 或 PyTorch 研究方向、数据集、实验或论文理解时使用本 skill，尤其是在投入实现或答辩之前。触发词：/fifine-paper-llm-research-grill、LLM research、PyTorch、研究方向审查、audit experiment。"
-    },
-    {
-      "name": "fifine-paper-weaver",
-      "path": "skills/fifine-paper-weaver",
-      "description": "当用户想从 PDF 出发执行结构化的论文阅读流水线时使用，尤其适合分阶段产出摘要、引言、相关工作、方法、公式和实验的结果。触发词：/fifine-paper-weaver、read paper、论文阅读、structured reading、abstract introduction。"
-    },
-    {
-      "name": "fifine-research-radar",
-      "path": "skills/fifine-research-radar",
-      "description": "论文方向追踪雷达 Skill。根据用户输入的研究方向或关键词，从 arXiv / OpenAlex / Semantic Scholar 检索最新论文，按 A-T+U 分类体系打标签，提取 8 类 Hook，生成 H1/H2/H3 优先级，输出 HTML + Markdown 报告。触发词：帮我搜、检索最新、找论文、雷达、有没有新论文、追踪、mamba / ssm / 高光谱 / soc / pinn 方向、fifine-research-radar。负向排除：如果用户只是要阅读或精读一篇已有 PDF，使用 fifine-paper-weaver 或 fifine-lit-speed-read，不触发本 skill。"
-    },
-    {
-      "name": "fifine-pdf-ref-classify",
-      "path": "skills/fifine-pdf-ref-classify",
-      "description": "当用户需要把研究文献 PDF 归入预定义的主题类别时使用，尤其适合批量整理文献文件夹，匹配不确定时回退到用户确认。触发词：/fifine-pdf-ref-classify、classify references、文献分类、PDF bucket。"
-    },
-    {
-      "name": "fifine-pdf-ref-rename",
-      "path": "skills/fifine-pdf-ref-rename",
-      "description": "当用户想根据提取的元数据批量重命名研究文献 PDF 时使用，尤其适合增量整理文献库，并由用户确认命名选择。触发词：/fifine-pdf-ref-rename、rename PDF、文献重命名、batch rename。"
-    },
-    {
-      "name": "fifine-research-search",
-      "path": "skills/fifine-research-search",
-      "description": "学术检索方法论 Skill。当 AI 需要在学术平台搜索论文、提取元数据、判断开放获取状态时，提供平台选择策略、查询扩展方法、多源去重规则、学科路由、站点经验和统一元数据 schema。触发词：帮我查文献、查一下这篇论文、找这个作者的论文、查引用数、搜索学术、fifine-research-search、搜 Google Scholar、搜 CNKI、找 BibTeX、查 DOI、找 PDF、开放获取。负向排除：如果用户要追踪某个方向的最新论文并生成雷达报告，使用 fifine-research-radar；如果用户只是要阅读一篇已有 PDF，使用 fifine-paper-weaver 或 fifine-lit-speed-read。"
-    },
-    {
-      "name": "fifine-paper-topic-refiner",
-      "path": "skills/fifine-paper-topic-refiner",
-      "description": "当用户的研究方向过宽、论文立意薄弱或问题不清晰时使用，尤其适合把原始想法转化为聚焦且经得起推敲的研究问题。触发词：/fifine-paper-topic-refiner、refine topic、选题精炼、research question、研究问题。"
-    },
-    {
-      "name": "fifine-paper-write-research-grill",
-      "path": "skills/fifine-paper-write-research-grill",
-      "description": "当用户准备写论文、开题/申请书、报告或论证文章，并需要在起草之前接受结构化的写前审问时，使用本 skill。触发词：/fifine-paper-write-research-grill、写稿审问、pre-writing、paper draft、写作前。"
-    },
-    {
       "name": "fifine-trans-criptase",
       "path": "skills/fifine-trans-criptase",
       "description": "恢复历史会话并检索对话、本地代码和文档，通过 skill 自带的本地命令运行，无需 MCP。"
@@ -74,29 +19,9 @@
       "description": "面向目标的会话交接，把上下文转给一个全新的 agent 会话（提取要点，而非有损压缩）。当用户运行 /fifine-handoff、要求移交上下文、带着明确目标开启新会话、把工作拆到另一个会话，或在结束会话前保留连续性时使用。参数是下一个会话的目标，例如 /fifine-handoff 实现计划的第一阶段。产出一份用完即弃的交接文件，外加一段可直接粘贴的首条消息。触发词：/fifine-handoff、handoff、hand off context、hand off this session、start a new session、continue in a new session、split work to another thread、交接文档、会话续接。不适用于原地压缩（compaction）、会话分支（branch/fork）或写入持久记忆。"
     },
     {
-      "name": "fifine-rethlas",
-      "path": "skills/fifine-rethlas",
-      "description": "当用户想用 Rethlas 形式化验证系统证明数学题时使用本 skill。通过 MCP 工具驱动完整证明工作流；输出写入以题目命名的文件夹。触发词：/fifine-rethlas、/rethlas（旧名）、prove、math proof、证明、形式化证明。"
-    },
-    {
       "name": "fifine-media-to-txt",
       "path": "skills/fifine-media-to-txt",
       "description": "使用 ffmpeg 和阿里云 DashScope ASR，把本地视频或音频文件转写为文本。仅当用户要求处理本地视频/音频文件、提取 transcript（转写稿）、把媒体语音转成文本（speech to text），或生成 text稿/文稿/类似字幕的纯文本转写稿时使用。不适用于 URL 下载、网页抓取、抖音（Douyin）链接解析、PDF、图片或一般文本文件。"
-    },
-    {
-      "name": "fifine-translation-multiple-kanban",
-      "path": "skills/fifine-translation-multiple-kanban",
-      "description": "当用户想在保留结构的前提下翻译来自图片、PDF、文档、文本或混合批次的大量内容，或需要多语言输出、分块、可续跑的 JobID 跟踪，或可选中文字的 HTML/Markdown 产物时，使用本 skill。产出忠实、对齐的译文，以及可选的 HTML/Markdown 文件。触发词：/fifine-translation-multiple-kanban、multiple translation、batch translation、document translation、多语言翻译、批量翻译、论文翻译。不适用于仅 OCR 提取、文献检索或音视频转写。"
-    },
-    {
-      "name": "fifine-research-paper-writing",
-      "path": "skills/fifine-research-paper-writing",
-      "description": "提升 ML/CV/NLP 类学术论文的写作质量，使章节结构清晰、段落连贯、呈现方式便于审稿人阅读。适用于起草或修改 Abstract、Introduction、Related Work、Method、Experiments、Conclusion，打磨图表，检查论断与证据是否对应，以及投稿前自审。触发词：academic paper writing、research paper、claim-support alignment、self-review、figures/tables、论文写作、论文修改、章节润色、摘要、引言、相关工作、方法、实验、结论、投稿前自审。"
-    },
-    {
-      "name": "fifine-english-research-write",
-      "path": "skills/fifine-english-research-write",
-      "description": "当用户需要在句子、段落或 IMRaD 章节层面写作英文科研论文时使用本 skill，依据短语库、时态/衔接/语态规则、宏观章节模板和已发表论文的句子基线。触发词：/fifine-english-research-write、English research writing、scientific English、IMRaD writing、academic English polishing、科技英语写作、英文学术润色。产出章节规划、修订后的文稿、短语级诊断，或带证据占位符的草稿。不适用于宽泛的 ML/CV/NLP 论文叙事评审——改用 fifine-research-paper-writing。"
     },
     {
       "name": "fifine-grill-me-cn",
@@ -114,16 +39,6 @@
       "description": "当用户想把一条指令改写成更强的执行 prompt，再交给另一个模型或工作流时使用，尤其适合重视遵循度和精确性的情况。触发词：/fifine-prompt-amplifier、amplify prompt、强化指令、rewrite instruction。"
     },
     {
-      "name": "fifine-writing-style",
-      "path": "skills/fifine-writing-style",
-      "description": "当用户想用选定的写作角色或可复用的个人风格来撰写、改写、改编或润色文本时使用本 skill。触发词：/fifine-writing-style、writing style、写作风格、改写风格、角色写作、模仿风格、选择角色、platform copywriting。"
-    },
-    {
-      "name": "fifine-science-research-writing-skills",
-      "path": "skills/fifine-science-research-writing-skills",
-      "description": "面向 STEMM 研究论文、学位论文和期刊稿件的主动写作助手，基于 Glasman-Deal 的《Science Research Writing》（第 2 版，Imperial College Press）。只要用户提到撰写、起草、修改、润色或审阅学术论文的任何部分（Abstract、Introduction、Methods、Results、Discussion、Conclusion、Title），谈到期刊投稿，需要学术英语或科技写作方面的帮助，想改善稿件的行文流畅度或论证结构，或询问研究写作中的动词时态、确定性措辞或叙事支架，就使用本 skill；逆向拆解已发表论文以建立写作模型时也会触发。触发词：writing、drafting、revising、polishing、reviewing、academic paper、dissertation、manuscript、journal submission、academic English、science writing、manuscript flow、argument structure、verb tense、certainty language、narrative scaffold、reverse-engineering、论文写作、起草、改稿、润色、审阅、期刊投稿、学术英语、科技写作、动词时态、逆向拆解。"
-    },
-    {
       "name": "fifine-adaptive-runtime-orchestrator",
       "path": "skills/fifine-adaptive-runtime-orchestrator",
       "description": "当命令、构建、训练、下载、benchmark、性能诊断或远程任务可能超出单次工具调用的时长，或 agent 需要在不询问用户的情况下自行决定使用哪种 shell、执行器、主机、等待、profiling 或 benchmark 策略时，使用此 skill。产出探测得到的 Runtime Profile、执行器/shell 选择、带真实 Job ID 的已启动任务、自适应轮询，以及可选的先测量后优化的性能优化。触发词：/fifine-adaptive-runtime-orchestrator、long-running task、performance tuning、benchmark、profiling、background job、poll、sleep、nohup、timeout、SSH long task、SSH 长任务、性能诊断、性能优化、后台任务、长任务、轮询、卡死检测、wait for job、Slurm、tmux、Start-Process。不适用于几秒内返回的一次性短命令，这类命令直接运行即可。"
@@ -136,7 +51,7 @@
     {
       "name": "fifine-file-naming-organizer",
       "path": "skills/fifine-file-naming-organizer",
-      "description": "Use this skill when the user creates a file or folder that should follow the 【状态标签】+YYYYMMDD+核心信息+版本号 convention, or asks to audit, tidy, unify, version-bump, or rename existing files and folders. Trigger: /fifine-file-naming-organizer, file naming, naming convention, folder structure, rename files, 整理文件, 整理文件夹, 命名规范, 文件重命名, 状态标签, 版本号, 定稿锁定. Produces compliance diagnostics, proposed target names, and an executed rename/move plan with mapping log and rollback. Not for research-PDF title renaming — use fifine-pdf-ref-rename; not for literature topic buckets — use fifine-pdf-ref-classify."
+      "description": "当用户新建的文件或文件夹应遵循“【状态标签】+YYYYMMDD+核心信息+版本号”规范，或要求对现有文件和文件夹做体检、整理、统一、升版本或重命名时使用。触发词：/fifine-file-naming-organizer、file naming、naming convention、folder structure、rename files、整理文件、整理文件夹、命名规范、文件重命名、状态标签、版本号、定稿锁定。产出合规诊断、建议的目标名称，以及附带映射日志和回滚能力的重命名/移动执行方案。不适用于按标题重命名研究文献 PDF，也不适用于按主题归类文献。"
     },
     {
       "name": "generative-ui",
@@ -184,49 +99,9 @@
       "description": "以科学问题为驱动的论文配图规划与编排 skill，面向投往 NeurIPS、ICML、ICLR、ACL、CVPR、AAAI、Nature Machine Intelligence、TPAMI、JMLR 和 Nature 系列期刊的 AI、machine learning、deep learning、LLM、RAG、Agent、computer vision 与系统论文。用于从 18 类、180 种类型的图注册表中选型，设计 Nature/NMI 多 panel 证据链，选择 R/Python/Graphviz/交互式/生成式后端，并把执行委派给已安装的可视化 skill，不编造实证证据。触发词：figure planner、multi-panel figure、论文配图、科研绘图、多 panel 图。"
     },
     {
-      "name": "kiterlin-anti-defensive-writing",
-      "path": "skills/kiterlin-anti-defensive-writing",
-      "description": "减少学术与专业草稿中不必要的防御性表述，同时保留证据、不确定性、局限和阴性结果；用于让文字更清晰、更直接，或进行反防御性修订。触发词：kiterlin、anti-defensive writing、defensive framing、反防御性写作、去防御性表述、写得更直接。MIT 来源适配器。"
-    },
-    {
-      "name": "adkid-anti-defensive-writing",
-      "path": "skills/adkid-anti-defensive-writing",
-      "description": "审查或修订中英文学术写作，去除不必要的防御性修辞，让贡献更清晰、论证流程有证据支持，同时不压制局限或阴性结果。触发词：adkid、anti-defensive writing、defensive rhetoric、反防御性写作、防御性修辞、贡献表述。MIT 来源适配器。"
-    },
-    {
-      "name": "academic-defensive-writing-auditor",
-      "path": "skills/academic-defensive-writing-auditor",
-      "description": "审查学术稿件中面向审稿人的预先辩护、堆叠的保留性说明、宣传性补偿和反复出现的防御性行文，区分可删除的修辞与必要的科学边界。触发词：defensive writing audit、prebuttal、caveat stacking、防御性写作审查、预先辩护、免责堆叠。MIT 来源适配器。"
-    },
-    {
-      "name": "ai-revision-guard",
-      "path": "skills/ai-revision-guard",
-      "description": "通过最小编辑和原稿与修订稿对比，防止学术与专业文本在修订中被过度打磨、抹去作者语气、丢失具体性或发生科学论断漂移。触发词：revision guard、over-refinement、voice preservation、claim drift、minimal edits、过度润色、保留语气、论断漂移、最小修改。MIT 来源适配器。"
-    },
-    {
-      "name": "writing-guard-skill",
-      "path": "skills/writing-guard-skill",
-      "description": "在本地审查科学类纯文本稿件的修订，检查写作规范、论证精简、控制上下文泄漏和证据漂移；采用人工审查，或经明确授权后使用独立的文本扫描器。触发词：writing guard、manuscript audit、evidence drift、写作规范审查、证据漂移、修订审查。仅限本地：第三方许可与声明问题解决之前，不进入公开分发。"
-    },
-    {
-      "name": "momojee-writing-skills",
-      "path": "skills/momojee-writing-skills",
-      "description": "仅限本地使用的 MoMoJee 写作 bundle 适配器，用于研究论文起草、分阶段提纲、中英文学术修订、LaTeX 正文、实验报告和稿件审查。当用户要求使用 MoMoJee 写作方法，或提出匹配的学术写作任务时使用；只选择 bundle 中相关的组件。触发词：MoMoJee、academic writing、LaTeX prose、lab report、manuscript review、论文起草、学术润色、实验报告、审稿。混有许可未明和非商业材料，不可公开安装。"
-    },
-    {
-      "name": "nature-paper-skills",
-      "path": "skills/nature-paper-skills",
-      "description": "使用 Nature Paper Skills bundle，按意图路由科学稿件的写作与审查。用于章节起草、稿件逻辑、Results 行文、综述文章、文字润色、引用与统计审查、投稿检查、Nature Portfolio 契合度判断；在可选的仅限本地使用的回复载荷存在时，也用于审稿意见回复。触发词：Nature Paper Skills、manuscript writing、section drafting、Results flow、review article、citation audit、submission check、reviewer response、论文写作、综述、投稿检查、审稿回复。保留 MIT/Apache 声明；许可未明的 rebuttal-response 载荷仅限本地，不随公开安装提供。"
-    },
-    {
       "name": "fifine-ppt-typography-designer",
       "path": "skills/fifine-ppt-typography-designer",
       "description": "使用从 ModelScope 同步或用户指定的字体库，设计专业的 PowerPoint 字体排印系统。用于选择 PPT 字体、搭配中英文字体、设计幻灯片标题层级、给出字体搭配建议或生成字体预览。触发词：PPT typography、font pairing、PPT 字体、字体搭配、标题层级、字体预览。"
-    },
-    {
-      "name": "fifine-writing-orchestrator",
-      "path": "skills/fifine-writing-orchestrator",
-      "description": "根据日常语言请求，自动协调写作、起草、改写、润色、编辑、列提纲、审稿和翻译。适用于论文、学位论文、综述（review/survey/Perspective）、申请书、报告、文章、帖子、故事、对白、脚本、演讲稿、邮件和平台文案；用户说“帮我写、改一下、润色、去 AI 味、理顺结构、写引言、审稿、翻译”等即可，无需点名 skill。只选一个写作主责 skill，并只加必要的限定范围专项 skill，保留证据、用户锁定内容、原有体裁、语言和语气。触发词：writing、drafting、rewriting、polishing、editing、outlining、reviewing、translation、帮我写、改一下、润色、去 AI 味、理顺结构、写引言、审稿、翻译。不适用于代码实现、仅 OCR 提取、单纯文献检索、数学证明或独立的图渲染。"
     },
     {
       "name": "pstack-architect",

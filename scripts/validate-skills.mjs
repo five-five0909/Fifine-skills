@@ -230,6 +230,11 @@ for (const skillFile of foundSkillFiles) {
   }
 }
 
+// Archived skills must stay invisible to installers that scan the repo for SKILL.md.
+for (const skillFile of walkFiles(path.join(repoRoot, "archive"), "SKILL.md")) {
+  fail(`Archived skill must use SKILL.archived.md instead of SKILL.md: ${skillFile}`);
+}
+
 const forbiddenPublishFiles = [
   "AGENTS.md",
   "CLAUDE.md",

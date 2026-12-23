@@ -12,6 +12,7 @@
 │       ├── SKILL.md       ← 必需：供 AI 阅读的 skill 定义
 │       ├── agents/openai.yaml
 │       └── references/ scripts/ assets/（按需）
+├── archive/               ← 已归档的 skill，不安装、不分发
 ├── scripts/
 │   └── postinstall.js     ← npm postinstall：把 skill 分发到 AI 工具目录
 ├── skills.json            ← 供扫描器使用的根索引
@@ -43,6 +44,12 @@ description: 显示在 skill 选择器中的一行描述。触发词：/skill-na
 仓库校验器只接受单行的 frontmatter 字段。原创 Fifine skill 通常使用 `fifine-` 命名空间；引入的第三方 skill 保留上游 `SKILL.md` 中的 `name`；pstack 系列是中文本地化版，统一使用 `pstack-` 前缀。无论哪种情况，目录名、frontmatter 的 `name`、`skills.json` 条目、可发布列表和 `agents/openai.yaml` 的 display name 都必须完全一致。
 
 可发布白名单是 `scripts/publishable-skills.json`，`scripts/postinstall.js` 中的后备列表要与它保持同步。PPT 页面美化路由到 `fifine-enhance-slide-image`；它附带的视觉示例是可选的，不是默认风格，所要求的图像服务必须在运行时可用。
+
+---
+
+## 归档 skill
+
+`archive/{skill-name}/` 存放不再分发的 skill，入口文件改名为 `SKILL.archived.md`，防止递归扫描仓库的安装器发现它。归档时要同时从 `skills.json`、`scripts/publishable-skills.json`、`scripts/postinstall.js` 的后备列表、README 和 AGENTS.md 中移除对应条目，并更新 `archive/README.md`。恢复步骤见 [`archive/README.md`](archive/README.md)。
 
 ---
 

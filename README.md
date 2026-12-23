@@ -54,22 +54,17 @@ npm install github:five-five0909/Fifine-skills
 
 ## Skill 总览
 
-原创的 Fifine skill 大多使用 `fifine-<原名>` 命名。部分引入的 skill 保留上游名称；写作类引入使用独立的、与宿主无关的适配器名称，原始指令以 `INSTRUCTIONS.md` 的形式保留在 `references/upstream/` 下，不单独注册为嵌套 skill。pstack 系列是中文本地化版，统一使用 `pstack-` 前缀。
+原创的 Fifine skill 大多使用 `fifine-<原名>` 命名。部分引入的 skill 保留上游名称。pstack 系列是中文本地化版，统一使用 `pstack-` 前缀。
 
 完整的本地扫描索引见 [`skills.json`](skills.json)，其中包含仅限本地使用的条目。它不是公开安装白名单，白名单是 [`scripts/publishable-skills.json`](scripts/publishable-skills.json)。
 
-### 文献与写作
-
-- `fifine-live-humanizer`、`fifine-paper-weaver`、`fifine-pdf-ref-classify`、`fifine-paper-idea-hook-forge` 等覆盖中文创作、论文阅读、文献整理和 hook 提取。
-- `fifine-media-to-txt` 把本地音视频转成文稿。
-- `fifine-translation-multiple-kanban` 处理单文件或多文件的结构化翻译，支持可恢复的 JobID 分块和可选的 HTML/Markdown 输出。
-- `fifine-english-research-write` 用短语库、章节模板和句式基线支持英文科技写作与 IMRaD 润色。
-- `fifine-science-research-writing-skills` 是范围更广的 STEMM 论文写作助手，覆盖起草、修订、审阅和分章节指导。
+写作、学术研究、数学证明和批量翻译类的 25 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
 
 ### 运行时、记忆与文件
 
 - `fifine-adaptive-runtime-orchestrator` 探测真实的执行环境，自动选择执行器和 shell，用自适应轮询等待长时间的构建、训练和远程任务，并能按“先测量”的方法做性能诊断与优化，不为利用率而追求利用率。
 - `fifine-session-memory-curator` 把长期有效的偏好、纠正、踩坑和经验保存在可审计的账本里，只把有依据、可修订的规则提升为全局 agent 指令。
+- `fifine-media-to-txt` 把本地音视频转成文稿。
 - `fifine-file-naming-organizer` 应用【状态标签】+YYYYMMDD+核心信息+版本号的命名公式：为新文件提议规范名称，只读体检现有文件夹，并在确认后执行重命名/移动计划，含定稿锁定、冲突拒绝、映射日志和回滚。
 
 ### 图表与视觉
@@ -174,61 +169,24 @@ pstack 是 Lauren Tan（poteto）为 Cursor 编写的一套工程 skill，MIT �
 
 </details>
 
-### 写作类引入与发布边界
+### 选择性安装
 
-本地保留了七个引入的适配器，另有原创的 `fifine-writing-orchestrator`：
-
-| 根 skill | 公开安装 | 来源 / 许可边界 |
-|---|---|---|
-| `kiterlin-anti-defensive-writing` | 是 | Kiterlin/anti-defensive-writing；MIT |
-| `adkid-anti-defensive-writing` | 是 | Adkid-Zephyr/anti-defensive-writing-Skill；MIT，含中英文资源 |
-| `academic-defensive-writing-auditor` | 是 | Worigin0314/academic-defensive-writing-auditor；MIT，保留原始署名 |
-| `ai-revision-guard` | 是 | ShiyanW/ai-revision-guard；MIT |
-| `nature-paper-skills` | 仅获许可的子集 | Boom5426/Nature-Paper-Skills；各组件分别适用 MIT/Apache-2.0 声明 |
-| `momojee-writing-skills` | 否，仅限本地 | MoMoJee/MoMoJeeObsidian；混有许可未明和非商业材料 |
-| `writing-guard-skill` | 否，仅限本地 | xmutfyh/writing-guard-skill；声明为 MIT，但第三方 Apache 署名/NOTICE 义务尚未解决 |
-| `fifine-writing-orchestrator` | 是 | 原创的轻量策划与单一主笔编排 |
-
-已下载或可公开访问，**不等于**允许再分发。每个引入的包都保留自己的 `source.json`、适用的许可证、署名和声明，仓库的 MIT 声明不会改变第三方内容的许可。两个仅限本地的包既不进入 npm 归档，也不在 postinstall 白名单中。`nature-paper-skills` 中许可未明的 `references/upstream/skills/core/rebuttal-response/` 子树不进入 npm 归档，postinstall **也不会**复制它，直接从 GitHub 安装时同样如此。它的清单记录的是本地库存，不保证列出的每个文件都会发布；适配器在使用这个可选组件之前会先检查它是否存在。
-
-其他安装器或直接扫描源码的工具可能会发现仅限本地的 skill，需要自行明确选择，npm 白名单管不到它们。仅限本地的 `momojee-writing-skills` 保留了上游的 `.codex` 参考目录，供本地使用和许可记录，不属于 npm 发布内容。
-
-pstack 系列同样遵循这套规则：每个目录都带有上游的 MIT `LICENSE`，以及记录来源提交、原始文件哈希和改动说明的 `source.json`。
-
-### 写作路由与推荐组合
-
-涉及多个 skill 的写作策划、起草、修订或审校，用自然语言向 `fifine-writing-orchestrator` 提出。它选定一个主笔，只在需要时加载专家，保留证据和原文锁定，并在回退之前检查实际可用性、说明缺失。简单编辑可以直接用某个专家；只要求策划的请求不代表授权写出全稿。自动路由取决于宿主是否发现已安装的元数据，不保证在每个宿主、每次请求上都生效。
-
-- ML/CV/NLP 论文结构：`fifine-research-paper-writing`。
-- 通用 STEMM 起草：`fifine-science-research-writing-skills`。
-- 英文科技写作，以及有模板化或 AI 味的英文：`fifine-english-research-write`，按需加 `ai-revision-guard`。不要把中文 humanizer 的标点和风格约束用在英文论文上。
-- 面向读者的中文创作/修订：`fifine-live-humanizer`；指定角色或风格：`fifine-writing-style`。
-- Nature 风格的全稿/综述架构和专项检查：`nature-paper-skills`；防御式表达诊断：`academic-defensive-writing-auditor`；保留证据的去防御式编辑：`kiterlin-anti-defensive-writing`；重构贡献叙事：只在需要时用 `adkid-anti-defensive-writing`，不要连续做三次全文重写。
-- 忠实翻译：`fifine-translation-multiple-kanban`；图表证据规划仍由 `fifine-visual-creation-orchestrator` 负责。
-
-选择性 npm 安装时，推荐在使用方项目的 `skills.json` 中写入以下写作组合：
+选择性 npm 安装时，在使用方项目的 `skills.json` 中写入需要的 skill：
 
 ```json
 {
-  "include": [
-    "fifine-writing-orchestrator",
-    "fifine-research-paper-writing",
-    "fifine-science-research-writing-skills",
-    "fifine-english-research-write",
-    "fifine-live-humanizer",
-    "fifine-writing-style",
-    "fifine-translation-multiple-kanban",
-    "ai-revision-guard",
-    "academic-defensive-writing-auditor",
-    "kiterlin-anti-defensive-writing",
-    "adkid-anti-defensive-writing",
-    "nature-paper-skills"
-  ],
+  "include": ["fifine-visual-creation-orchestrator", "nature-figure", "tech-diagrams"],
   "targets": ["claude", "codex", "agents"]
 }
 ```
 
-省略 `include` 会安装全部可发布的 skill。省略 `targets` 会选择已存在的 `.claude`、`.codex` 和 `.agents` 目录；都不存在时，postinstall 跳过安装。没有依赖解析：只选编排器不会附带安装它的专家。写作集成部分只做过静态检查，没有做过运行时测试、安装或 skill 执行。
+省略 `include` 会安装全部可发布的 skill。省略 `targets` 会选择已存在的 `.claude`、`.codex` 和 `.agents` 目录；都不存在时，postinstall 跳过安装。没有依赖解析：只选编排器不会附带安装它调用的 skill。
+
+安装只增加或覆盖文件，不会删除旧文件。以前装过、现已归档的 skill 会留在使用方项目里，不需要时请手动删除。
+
+### 引入内容的许可
+
+已下载或可公开访问，**不等于**允许再分发。每个引入的包都保留自己的许可证、署名和声明，仓库的 MIT 声明不会改变第三方内容的许可。pstack 系列的每个目录都带有上游的 MIT `LICENSE`，以及记录来源提交、原始文件哈希和改动说明的 `source.json`。
 
 ## 提示词模板
 
@@ -288,6 +246,7 @@ skills/<skill-name>/references/
 skills/<skill-name>/scripts/
 skills/<skill-name>/assets/
 prompts/<prompt-name>.md
+archive/<skill-name>/SKILL.archived.md
 ```
 
-仓库级脚本在 `scripts/` 下，提示词模板在 `prompts/` 下，`skills.json` 是供扫描器使用的根索引。
+仓库级脚本在 `scripts/` 下，提示词模板在 `prompts/` 下，不再分发的 skill 在 `archive/` 下，`skills.json` 是供扫描器使用的根索引。

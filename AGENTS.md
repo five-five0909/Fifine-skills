@@ -29,39 +29,22 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 ```json
 {
-  "include": ["fifine-lit-speed-read", "fifine-pdf-ref-classify"],
+  "include": ["fifine-handoff", "tech-diagrams"],
   "targets": ["claude", "codex"]
 }
 ```
 
-省略 `include` 会安装全部可发布的 skill。省略 `targets` 会自动检测已存在的 `.claude`、`.codex` 和 `.agents` 目录；都不存在时跳过安装。根目录的 `skills.json` 是本地扫描索引，不是安装白名单。推荐的写作 `include` 组合见 README；只选编排器不会安装专家，也不会解析依赖。pstack 系列的 skill 互相引用，建议整套安装。
+省略 `include` 会安装全部可发布的 skill。省略 `targets` 会自动检测已存在的 `.claude`、`.codex` 和 `.agents` 目录；都不存在时跳过安装。根目录的 `skills.json` 是本地扫描索引，不是安装白名单。安装时不解析依赖：只选编排器不会附带安装它调用的 skill。pstack 系列的 skill 互相引用，建议整套安装。
 
 ## 可发布的 skill
 
 | Skill | 说明 |
 |-------|-------------|
-| fifine-rethlas | AI 驱动的数学公式形式化证明工具，驱动完整证明工作流 |
-| fifine-paper-idea-hook-forge | 论文 PDF 结构化解构工具，提取 hook 并输出 HTML 分析报告 |
-| fifine-paper-weaver | 统一论文阅读 skill，支持 first-pass / second-pass / full / custom 模式 |
 | fifine-paddleocr-vl | PaddleOCR-VL 官方 AI Studio API 文档解析工具，将 PDF/图片/扫描件解析为 Markdown 和图片资产 |
 | fifine-handoff | 面向新会话目标的交接文档：写出一次性 handoff 文件 + 可直接粘贴的首条消息，让下一位 agent 带着目标继续 |
-| fifine-lit-speed-read | 学术文献速读/精读引导工具，输出 HTML 阅读报告 |
-| fifine-paper-topic-refiner | 研究选题精炼工具 |
-| fifine-pdf-ref-rename | 文献文件批量重命名 |
-| fifine-pdf-ref-classify | 文献自动分类 |
 | fifine-grill-me-cn | 方案压力测试工具 |
-| fifine-paper-llm-research-grill | LLM/PyTorch 研究方向自检 |
-| fifine-paper-write-research-grill | 写稿前结构化审问 |
-| fifine-live-humanizer | 中文创作与改稿，保留材料事实、自然中文韵律和活人感 |
-| fifine-writing-style | 可选择角色的写作风格工具，支持按角色特点写作/改写，并通过 original/final 自动学习风格规则 |
-| fifine-science-research-writing-skills | STEMM 研究论文、学位论文和期刊稿件的起草、修订、审阅与分章节指导 |
-| fifine-research-radar | 论文方向追踪雷达，调用 Node 脚本检索 arXiv/OpenAlex/S2，生成 H1/H2/H3 分级 HTML 报告 |
-| fifine-research-search | 学术检索方法论知识库 skill，提供平台路由、API 优先策略、元数据 schema 和站点经验 |
 | fifine-prompt-amplifier | 指令强化工具 |
 | fifine-media-to-txt | 本地视频/音频转文稿工具，使用 ffmpeg + DashScope ASR 输出 transcript.txt |
-| fifine-translation-multiple-kanban | 多语言/批量文档翻译工具，保留结构并支持 JobID 分块、可选 HTML/Markdown 输出 |
-| fifine-research-paper-writing | ML/CV/NLP 论文 Abstract / Introduction / Method / Experiments / Conclusion 写作与改写 |
-| fifine-english-research-write | 英文科技论文写作与润色，按 IMRaD 章节调用短语库、时态/衔接/语态规则和句式基线 |
 | fifine-tavily-search | Tavily 实时网络搜索 |
 | fifine-trans-criptase | 会话续接与本地代码/文档检索工具 |
 | fifine-adaptive-runtime-orchestrator | 自适应运行时编排与性能诊断：自动探测执行环境、选择执行器与 Shell、自适应轮询长任务，并按 measure-first 方法做性能优化 |
@@ -76,12 +59,6 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 | academic-figure-skill | 面向 Nature/Cell/Science 风格投稿的学术图表规划、润色、QA 与导出 |
 | nature-figure | 面向 Nature/高影响力期刊的 Python/R 投稿级科学图表工作流 |
 | fifine-visual-creation-orchestrator | 面向 AI/计算机顶会与 Nature 投稿的科研 Figure Planner：按科学问题从 18 类 180 图型中选图，规划多 panel 证据链、Nature/NMI 风格、后端与专业 skill |
-| fifine-writing-orchestrator | 写作策划与主导编排：唯一主笔、按需专家、事实/原文锁定优先、缺失技能诚实降级 |
-| kiterlin-anti-defensive-writing | MIT 来源适配器，保留证据边界的去防御式改写 |
-| adkid-anti-defensive-writing | MIT 中英文贡献叙事与去防御式表达适配器 |
-| academic-defensive-writing-auditor | MIT 学术防御式表达审计，区分修辞冗余与科学边界 |
-| ai-revision-guard | MIT 最小修改与原文对照，防止过度精修和事实漂移 |
-| nature-paper-skills | MIT/Apache-2.0 获许可子集，保留署名/NOTICE；未许可 rebuttal-response 不发布 |
 
 ### pstack 系列（中文版）
 
@@ -150,48 +127,28 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 | pstack-unslop | 去除文字中的 AI 痕迹 |
 | pstack-why | 依据提交与 PR 记录解释原因 |
 
-## 本地/引入的写作 skill 与许可
+## 已归档的 skill
 
-本地有七个引入的适配器：`kiterlin-anti-defensive-writing`、`adkid-anti-defensive-writing`、`academic-defensive-writing-auditor`、`ai-revision-guard`、`nature-paper-skills`、`momojee-writing-skills` 和 `writing-guard-skill`。第八个是原创的轻量编排层 `fifine-writing-orchestrator`。扫描索引包含全部八个，但这不代表授权再分发。
+写作、学术研究、数学证明和批量翻译类的 25 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
 
-`momojee-writing-skills` 因混有许可未明和非商业材料而仅限本地。`writing-guard-skill` 虽然声明为 MIT，但缺少第三方 Apache 署名/声明，补齐之前仅限本地。两者都不在可发布白名单中，并由 `.npmignore` 按确切路径排除。`nature-paper-skills` 中许可未明的 `references/upstream/skills/core/rebuttal-response/` 不进入 npm 归档，postinstall 也不会复制，直接从 GitHub 安装时同样如此。它的 `source.json` 描述的是保留在本地的库存，不代表无条件发布；使用之前先检查该可选文件是否存在，缺失时要说明。
+归档目录中的入口文件一律叫 `SKILL.archived.md`。不要在 `archive/` 下放 `SKILL.md`，否则递归扫描仓库的安装器会重新发现它；校验器会拒绝这种情况。
 
-每个引入的包（包括 pstack 系列）都要保留 `source.json`、适用的许可证、署名和声明。已下载或在 GitHub 上公开，不等于允许再分发；根目录的 MIT 声明不会覆盖组件的许可。其他源码扫描器/安装器可能发现仅限本地的条目，需要明确选择；postinstall 的白名单管不到那些工具。
+## 引入 skill 的许可
+
+每个引入的包（包括 pstack 系列）都要保留 `source.json`、适用的许可证、署名和声明。已下载或在 GitHub 上公开，不等于允许再分发；根目录的 MIT 声明不会覆盖组件的许可。
 
 ## Skill 路由
 
-自然语言自动路由取决于宿主是否发现已安装的 skill 元数据，不作保证。使用一个主笔、按需的专家、证据优先的约束，并检查实际可用性、说明回退；不要创建相互竞争的调度器，也不要重复全文重写。写作集成部分只做过静态审查，没有做过运行时测试、安装或 skill 执行。
+自然语言自动路由取决于宿主是否发现已安装的 skill 元数据，不作保证。使用前检查 skill 是否实际可用，不可用时说明回退方式。
 
 | 用户意图 | Skill |
 |----------|-------|
-| 自然语言写作策划、起草、改写或审校，需要选一个主笔并按需组合专家 | fifine-writing-orchestrator |
-| 通用 STEMM 论文、学位论文分章节写作 | fifine-science-research-writing-skills |
-| Nature 类全稿结构、Review/Survey 架构、引文/统计/投稿专项审校 | nature-paper-skills |
-| 原文锁定、最小修改、防止反复精修和事实漂移 | ai-revision-guard |
-| 防御式表达诊断（默认只审计） | academic-defensive-writing-auditor |
-| 保留证据、局限和负结果的去防御式改写 | kiterlin-anti-defensive-writing |
-| 需要重构中英文贡献叙事，且证据支持 | adkid-anti-defensive-writing |
-| ML/CV/NLP 论文分章节写作、改写、段落逻辑和审稿人自检 | fifine-research-paper-writing |
-| 英文科技论文句子/段落/IMRaD 章节润色，需短语库、时态、衔接和语态指导 | fifine-english-research-write |
-| 英文学术写作有模板化或 AI 味，需保真润色 | fifine-english-research-write，按需 ai-revision-guard |
-| 中文面向读者创作/改稿有模板化或 AI 味 | fifine-live-humanizer（中文风格/标点约束不得扩散到英文论文） |
-| 写作/改写时需要先选择角色、按角色特点输出 | fifine-writing-style |
-| 证明数学题，形式化验证 | fifine-rethlas |
 | 方案压力测试、找逻辑漏洞 | fifine-grill-me-cn |
-| 论文 PDF 结构化拆解、提取 hook | fifine-paper-idea-hook-forge |
-| 文献快速阅读、输出摘要报告 | fifine-lit-speed-read |
-| LLM/PyTorch 研究方向审查 | fifine-paper-llm-research-grill |
 | 本地视频或音频转文稿 | fifine-media-to-txt |
-| 多语言、批量或文件翻译，并保留段落/表格结构 | fifine-translation-multiple-kanban |
-| 论文全流程精读（摘要/引言/方法/实验） | fifine-paper-weaver |
 | OCR、解析扫描件/图片/PDF 为 Markdown | fifine-paddleocr-vl |
 | 需要把当前会话按明确目标交接到新会话，并生成可直接粘贴的首条消息 | fifine-handoff |
 | 强化/改写一条 AI 指令 | fifine-prompt-amplifier |
-| PDF 文献自动分类到主题桶 | fifine-pdf-ref-classify |
-| PDF 文献按元数据批量重命名 | fifine-pdf-ref-rename |
 | 需要实时联网搜索当前信息 | fifine-tavily-search |
-| 研究选题模糊，需要聚焦精炼 | fifine-paper-topic-refiner |
-| 写稿/论文前的结构化自我审问 | fifine-paper-write-research-grill |
 | 归纳当前会话的用户偏好、纠错和踩坑经验，并维护可修订的全局 agent 记忆 | fifine-session-memory-curator |
 | 命令、构建、训练或远程任务可能超出单次调用，需要后台运行与等待 | fifine-adaptive-runtime-orchestrator |
 | 不确定该用 Bash 还是 PowerShell、能等多久、任务是否还活着 | fifine-adaptive-runtime-orchestrator |
