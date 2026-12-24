@@ -38,7 +38,7 @@ def cap(name):
     """大写字母高与字号之比。原字体用固定值，保证与旧图逐像素一致；替代字体从字体文件量。"""
     known = {'simsun.ttc': .683, 'simhei.ttf': .683, 'times.ttf': .662, 'timesbd.ttf': .662, 'timesi.ttf': .653, 'arial.ttf': .716, 'arialbd.ttf': .716, 'ariali.ttf': .716}
     if name in known: return known[name]
-    t = TTFont(FONTS / name); p = BoundsPen(t.getGlyphSet()); t.getGlyphSet()[t.getBestCmap()[ord('H')]].draw(p); return p.bounds[3] / t['head'].unitsPerEm
+    t = TTFont(FONTS / name, fontNumber=0); p = BoundsPen(t.getGlyphSet()); t.getGlyphSet()[t.getBestCmap()[ord('H')]].draw(p); return p.bounds[3] / t['head'].unitsPerEm
 class Fig:
     MIN_DASH = 0        # 虚线末段短于它就不画，避免留下碎点；parts.py 设为 .35，样例源码保持 0 以便逐像素复现
     def __init__(s, name, w, h):

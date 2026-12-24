@@ -30,3 +30,6 @@ build/
 /skills/fifine-ppt-typography-designer/PPT推荐字体/**/*.TTC
 /skills/fifine-ppt-typography-designer/PPT推荐字体/**/*.otc
 /skills/fifine-ppt-typography-designer/PPT推荐字体/**/*.OTC
+# 机理图字体不随仓库分发，缺少时使用本机字体。
+/skills/fifine-visual-creation-orchestrator/modules/cad-mechanism-figure/fonts/*
+!/skills/fifine-visual-creation-orchestrator/modules/cad-mechanism-figure/fonts/README.md
