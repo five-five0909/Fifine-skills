@@ -58,7 +58,7 @@ npm install github:five-five0909/Fifine-skills
 
 完整的本地扫描索引见 [`skills.json`](skills.json)，其中包含仅限本地使用的条目。它不是公开安装白名单，白名单是 [`scripts/publishable-skills.json`](scripts/publishable-skills.json)。
 
-写作、学术研究、AI 生图和部分通用工具类的 39 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
+写作、学术研究、AI 生图和部分通用工具类的 39 个 skill 已归档，只保留在维护者本地，不再随仓库上传；旧内容仍可在提交 `97be62b` 的历史中查看。
 
 ### 识别、检索与指令
 
@@ -241,7 +241,6 @@ skills/<skill-name>/references/
 skills/<skill-name>/scripts/
 skills/<skill-name>/assets/
 prompts/<prompt-name>.md
-archive/<skill-name>/SKILL.archived.md
 ```
 
-仓库级脚本在 `scripts/` 下，提示词模板在 `prompts/` 下，不再分发的 skill 在 `archive/` 下，`skills.json` 是供扫描器使用的根索引。
+仓库级脚本在 `scripts/` 下，提示词模板在 `prompts/` 下，`skills.json` 是供扫描器使用的根索引。

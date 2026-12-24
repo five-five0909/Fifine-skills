@@ -12,7 +12,7 @@
 │       ├── SKILL.md       ← 必需：供 AI 阅读的 skill 定义
 │       ├── agents/openai.yaml
 │       └── references/ scripts/ assets/（按需）
-├── archive/               ← 已归档的 skill，不安装、不分发
+├── archive/               ← 已归档的 skill，仅本地保留，已被 .gitignore 忽略
 ├── scripts/
 │   └── postinstall.js     ← npm postinstall：把 skill 分发到 AI 工具目录
 ├── skills.json            ← 供扫描器使用的根索引
@@ -49,7 +49,9 @@ description: 显示在 skill 选择器中的一行描述。触发词：/skill-na
 
 ## 归档 skill
 
-`archive/{skill-name}/` 存放不再分发的 skill，入口文件改名为 `SKILL.archived.md`，防止递归扫描仓库的安装器发现它。归档时要同时从 `skills.json`、`scripts/publishable-skills.json`、`scripts/postinstall.js` 的后备列表、README 和 AGENTS.md 中移除对应条目，并更新 `archive/README.md`。恢复步骤见 [`archive/README.md`](archive/README.md)。
+`archive/{skill-name}/` 存放不再分发的 skill，入口文件改名为 `SKILL.archived.md`，防止递归扫描仓库的安装器发现它。归档时要同时从 `skills.json`、`scripts/publishable-skills.json`、`scripts/postinstall.js` 的后备列表、README 和 AGENTS.md 中移除对应条目，并更新本地的 `archive/README.md`（清单和恢复步骤都在里面）。
+
+`archive/` 已加入 `.gitignore`，不上传。归档时用普通的 `mv`，不要用 `git mv`（会把文件重新加入 Git），也不要运行 `git clean -x`（会删掉本地归档）。97be62b 之前归档的内容可从历史取回：`git archive 97be62b archive | tar -x`。
 
 ---
 

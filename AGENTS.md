@@ -110,7 +110,7 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 ## 已归档的 skill
 
-写作、学术研究、AI 生图和部分通用工具类的 39 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
+写作、学术研究、AI 生图和部分通用工具类的 39 个 skill 已归档，不再安装，也不参与路由。`archive/` 只保留在维护者本地，已加入 `.gitignore`；新克隆的仓库里没有它，旧内容可在提交 `97be62b` 的历史中查看。清单、许可限制和恢复步骤在本地的 `archive/README.md`。
 
 归档目录中的入口文件一律叫 `SKILL.archived.md`。不要在 `archive/` 下放 `SKILL.md`，否则递归扫描仓库的安装器会重新发现它；校验器会拒绝这种情况。
 

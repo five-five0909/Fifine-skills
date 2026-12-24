@@ -27,3 +27,5 @@ skills/fifine-ppt-typography-designer/PPT推荐字体/**/*.ttc
 skills/fifine-ppt-typography-designer/PPT推荐字体/**/*.TTC
 skills/fifine-ppt-typography-designer/PPT推荐字体/**/*.otc
 skills/fifine-ppt-typography-designer/PPT推荐字体/**/*.OTC
+# 已归档的 skill 只留在本地，不上传。
+/archive/
