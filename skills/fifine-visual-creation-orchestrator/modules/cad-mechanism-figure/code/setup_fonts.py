@@ -1,5 +1,5 @@
-"""准备绘图用的字体。字体有版权，不随 skill 分发；本脚本只在本机建立链接或缓存。
-查找顺序：命令行给的目录 → Windows → 用户字体目录 → 系统字体目录。先找原字体，找不到再用开源替代。
+"""准备绘图用的字体：在缓存目录里建立链接。
+查找顺序：命令行给的目录 → 本模块自带的 fonts/ → Windows → 用户字体目录 → 系统字体目录。先找原字体，找不到再用开源替代。
 字体放在 ~/.cache/cad-mechanism-figure/fonts，可用环境变量 CADFIG_FONTS 改。
 用法：python setup_fonts.py [字体目录…]"""
 import os, shutil, sys
@@ -24,7 +24,7 @@ def pick():
 
 
 def main(extra):
-    where = [*map(Path, extra), Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts', Path('/mnt/c/Windows/Fonts'), Path.home() / '.fonts', Path.home() / '.local/share/fonts',
+    where = [*map(Path, extra), Path(__file__).resolve().parents[1] / 'fonts', Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts', Path('/mnt/c/Windows/Fonts'), Path.home() / '.fonts', Path.home() / '.local/share/fonts',
              Path('/usr/share/fonts'), Path('/usr/local/share/fonts'), Path('/Library/Fonts'), Path.home() / 'Library/Fonts', Path('/System/Library/Fonts')]
     have = {}
     for d in where:

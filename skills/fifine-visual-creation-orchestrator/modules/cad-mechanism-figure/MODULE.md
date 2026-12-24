@@ -19,10 +19,10 @@ C="{SKILL_DIR}/modules/cad-mechanism-figure/code"
 ```bash
 python3 -m venv ~/.cache/cad-mechanism-figure/venv
 ~/.cache/cad-mechanism-figure/venv/bin/python -m pip install -r "$C/requirements.txt"
-~/.cache/cad-mechanism-figure/venv/bin/python "$C/setup_fonts.py"     # 链接本机字体；自动用开源字体补缺
+~/.cache/cad-mechanism-figure/venv/bin/python "$C/setup_fonts.py"     # 链接自带字体；缺了再找本机的或用开源字体
 ```
 
-**装不上或没有权限时，停下来告诉用户缺什么、要运行哪条命令，不要改用 matplotlib、Graphviz 或生图模型代替**：那样没有 DXF，风格和检查也都不对。`setup_fonts.py` 报缺字体时，按提示安装，或把含字体的目录作为参数再运行一次。字体有版权，不要复制进项目或仓库。
+**装不上或没有权限时，停下来告诉用户缺什么、要运行哪条命令，不要改用 matplotlib、Graphviz 或生图模型代替**：那样没有 DXF，风格和检查也都不对。`setup_fonts.py` 报缺字体时，按提示安装，或把含字体的目录作为参数再运行一次。所需字体已随本模块放在 `fonts/`，使用条件见 `fonts/README.md`。
 
 ## 步骤
 

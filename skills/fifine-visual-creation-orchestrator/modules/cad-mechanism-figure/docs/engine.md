@@ -43,7 +43,7 @@ Times 和 Arial 没有 `⊗ ⊕ ∈` 等字符，直接写会变成空白，检�
 
 ## 字体
 
-原字体是宋体、黑体、Times New Roman（`nature` 为 Arial 加黑体）。缺少时 `setup_fonts.py` 自动用 Noto Serif/Sans CJK SC 和 Liberation Serif/Sans 代替，它们的字宽与原字体相同，排版不会错位；交付时说明实际用了哪种字体。用 Noto 字体时终端可能出现几行 `MuPDF error: format error`，来自取字体子集的过程，实测不影响成图。Debian、Ubuntu 可装 `fonts-noto-cjk` 和 `fonts-liberation`。
+原字体是宋体、黑体、Times New Roman（`nature` 为 Arial 加黑体），随本模块放在 `fonts/`。缺少时 `setup_fonts.py` 自动用 Noto Serif/Sans CJK SC 和 Liberation Serif/Sans 代替，它们的字宽与原字体相同，排版不会错位；交付时说明实际用了哪种字体。用 Noto 字体时终端可能出现几行 `MuPDF error: format error`，来自取字体子集的过程，实测不影响成图。Debian、Ubuntu 可装 `fonts-noto-cjk` 和 `fonts-liberation`。
 
 ## STEP
 
