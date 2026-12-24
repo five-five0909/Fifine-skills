@@ -51,7 +51,7 @@ description: 显示在 skill 选择器中的一行描述。触发词：/skill-na
 
 `archive/{skill-name}/` 存放不再分发的 skill，入口文件改名为 `SKILL.archived.md`，防止递归扫描仓库的安装器发现它。归档时要同时从 `skills.json`、`scripts/publishable-skills.json`、`scripts/postinstall.js` 的后备列表、README 和 AGENTS.md 中移除对应条目，并更新本地的 `archive/README.md`（清单和恢复步骤都在里面）。
 
-`archive/` 已加入 `.gitignore`，不上传。归档时用普通的 `mv`，不要用 `git mv`（会把文件重新加入 Git），也不要运行 `git clean -x`（会删掉本地归档）。97be62b 之前归档的内容可从历史取回：`git archive 97be62b archive | tar -x`。
+`archive/` 已加入 `.gitignore`，不上传。归档时用普通的 `mv`，不要用 `git mv`（会把文件重新加入 Git），也不要运行 `git clean -x`（会删掉本地归档）。提交历史里也没有这些内容，误删后只能从本地备份恢复，备份位置见本地的 `archive/README.md`。
 
 ---
 
