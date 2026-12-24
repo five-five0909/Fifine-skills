@@ -66,7 +66,6 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 | pstack-ketchup-video | 用字幕短视频让用户跟上进度 |
 | pstack-maintain-formal-verification-skill | 让形式化验证与代码保持一致 |
 | pstack-maintain-verification-skill | 维护验证 skill 与功能地图 |
-| pstack-make-bot-ui | 制作通过 webhook 唤醒 bot 的页面 |
 | pstack-no-comments | 清理注释并修复其掩盖的问题 |
 | pstack-no-prose | 用代码和检查替换 agent 文档 |
 | pstack-poteto-help | pstack 使用指引与 skill 选择 |
@@ -106,13 +105,12 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 | pstack-tdd | 先写失败的测试再修 bug |
 | pstack-teach | 把一项工作讲明白 |
 | pstack-technical-writing | 分层的技术写作标准 |
-| pstack-typescript-best-practices | TypeScript 类型与边界规则 |
 | pstack-unslop | 去除文字中的 AI 痕迹 |
 | pstack-why | 依据提交与 PR 记录解释原因 |
 
 ## 已归档的 skill
 
-写作、学术研究、AI 生图和部分通用工具类的 37 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
+写作、学术研究、AI 生图和部分通用工具类的 39 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
 
 归档目录中的入口文件一律叫 `SKILL.archived.md`。不要在 `archive/` 下放 `SKILL.md`，否则递归扫描仓库的安装器会重新发现它；校验器会拒绝这种情况。
 

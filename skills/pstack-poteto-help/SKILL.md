@@ -81,7 +81,6 @@ pstack 为 Cursor 而建，在 Claude Code 中也能使用。[Claude Code 适配
 | 以云端 agent 的形式对切片做并行检查，或让 worker 竞速 | [`/pstack-swarm`](../pstack-swarm/SKILL.md) |
 | 让不同的模型评审一个 diff 并尝试击破它 | [`/pstack-interrogate`](../pstack-interrogate/SKILL.md) |
 | 有便宜的本地测试时，以测试先行的方式修 bug | [`/pstack-tdd`](../pstack-tdd/SKILL.md) |
-| 对 `.ts` 或 `.tsx` 工作应用 TypeScript 规则 | [`/pstack-typescript-best-practices`](../pstack-typescript-best-practices/SKILL.md) |
 | 在评审之前去除注释，由没有写过这些注释的评审者来做 | [`/pstack-no-comments`](../pstack-no-comments/SKILL.md) |
 | 清除行文中的 AI 痕迹 | [`/pstack-unslop`](../pstack-unslop/SKILL.md) |
 | 按标准撰写文档、RFC、README、PR 描述或提交信息 | [`/pstack-technical-writing`](../pstack-technical-writing/SKILL.md) |
@@ -99,7 +98,6 @@ pstack 为 Cursor 而建，在 Claude Code 中也能使用。[Claude Code 适配
 | 把一项完成的任务教会我们的东西变成对 skill 的编辑 | [`/pstack-reflect`](../pstack-reflect/SKILL.md) |
 | 让 agent 不再在这个仓库里重复同样的错误 | [`/pstack-correct`](../pstack-correct/SKILL.md) |
 | 审计面向 agent 的文字，用代码和检查替换可强制执行的规则，并通过盲测消融修剪其余部分 | [`/pstack-no-prose`](../pstack-no-prose/SKILL.md) |
-| 构建一个按钮能通过 webhook 唤醒 Grok Bot 的页面 | [`/pstack-make-bot-ui`](../pstack-make-bot-ui/SKILL.md) |
 | 在 pstack 中找到方向 | `/pstack-poteto-help` |
 
 如果同级有某个 `pstack-*` skill 目录不在表中，就阅读它的 frontmatter，并按描述路由。`pstack-principle-*` 目录见下面的“原则”。

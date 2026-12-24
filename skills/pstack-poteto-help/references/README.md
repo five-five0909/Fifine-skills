@@ -138,7 +138,6 @@ npm install github:five-five0909/Fifine-skills
 | [`/pstack-swarm`](../../pstack-swarm/SKILL.md) | 你想让 N 个 worker 并行处理不同切片或竞速，然后得到一份汇总报告。 |
 | [`/pstack-interrogate`](../../pstack-interrogate/SKILL.md) | 你有一个 diff，想让不同的模型尝试击破它，只保留经运行证明的发现。 |
 | [`/pstack-automate-me`](../../pstack-automate-me/SKILL.md) | 你想要自己的 `-mode` skill，依据你真实的工作方式起草。 |
-| [`/pstack-make-bot-ui`](../../pstack-make-bot-ui/SKILL.md) | 你想要一个页面或仪表盘，其按钮能通过 webhook 唤醒 Grok Bot，包括发送密钥的交接和 Tailscale。 |
 | [`/pstack-setup`](../../pstack-setup/SKILL.md) | 你想为每个角色选择 pstack 使用的模型。它检测你的模型并写入配置规则。 |
 | [`/pstack-reflect`](../../pstack-reflect/SKILL.md) | 一项长任务落地了，你想把做法记录为对 skill 的编辑。 |
 | [`/pstack-correct`](../../pstack-correct/SKILL.md) | 你总在纠正 agent 的同样错误。它从历史中挖掘错误类别，在可行的最高层级修复每一类（先是架构，然后是类型、lint 和 CI，然后是测试，文档放最后），并维护一张表，把每条规则与强制执行它的东西配对。 |
@@ -147,7 +146,6 @@ npm install github:five-five0909/Fifine-skills
 | [`/pstack-tdd`](../../pstack-tdd/SKILL.md) | 你在修 bug，且有便宜的本地测试路径。先写失败的测试，再修复。 |
 | [`/pstack-benchmark-checklist`](../../pstack-benchmark-checklist/SKILL.md) | 你运行了基准测试，或测得了加速或回退。在你汇报或依据它行动之前审查这个数字（瓶颈、调优、错误、重复运行、端到端相关性）。 |
 | [`/pstack-no-comments`](../../pstack-no-comments/SKILL.md) | 在评审之前去除注释；启动 Comment Sicko，修复被采纳的发现，并为声称存在的约束提供编码方案。 |
-| [`/pstack-typescript-best-practices`](../../pstack-typescript-best-practices/SKILL.md) | 你在读取或编辑 TypeScript。它把“类型系统纪律”原则落实为语法。 |
 | [`/pstack-figure-it-out`](../../pstack-figure-it-out/SKILL.md) | 没有合适的自带 playbook。为任务设计一份严谨、可审计的 playbook。 |
 | [`/pstack-show-me-your-work`](../../pstack-show-me-your-work/SKILL.md) | 你想要一条可评审的决策轨迹。把决策记录到可以提交的 TSV 中。 |
 | [`/pstack-create-verification-skill`](../../pstack-create-verification-skill/SKILL.md) | 你的项目没有脚本化手段证明应用行为。它生成带功能地图的项目本地验证 skill，适用于任何语言或平台。 |

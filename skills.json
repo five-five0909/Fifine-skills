@@ -109,11 +109,6 @@
       "description": "定期维护，让项目的验证 skill 和功能地图保持真实：每个功能并行派一个源码阅读者，用一个真实会话驱动每个功能，最多产出一个只含已证实修正的 PR。触发词：/pstack-maintain-verification-skill、“审计验证 skill”。"
     },
     {
-      "name": "pstack-make-bot-ui",
-      "path": "skills/pstack-make-bot-ui",
-      "description": "构建通过 webhook 唤醒 Grok Bot 的自定义 UI（页面、仪表盘、按钮）时使用；也适用于需要用户提供 webhook 发送密钥，或要在 Tailscale 上开放该 UI 的场景。触发词：/pstack-make-bot-ui、机器人界面、webhook 唤醒。"
-    },
-    {
       "name": "pstack-no-comments",
       "path": "skills/pstack-no-comments",
       "description": "启动 Comment Sicko（注释憎恶者），修复被采纳的发现，并为声称存在的约束提供编码方案。触发词：/pstack-no-comments、清理注释、删注释、no comments。"
@@ -307,11 +302,6 @@
       "name": "pstack-technical-writing",
       "path": "skills/pstack-technical-writing",
       "description": "分层的技术写作标准：Diátaxis 结构、Google 开发者风格的句子、STE 指令规则、Global English 句法。撰写或评审文档、RFC、README、PR 描述或提交信息时使用。触发词：/pstack-technical-writing、技术写作、写文档。"
-    },
-    {
-      "name": "pstack-typescript-best-practices",
-      "path": "skills/pstack-typescript-best-practices",
-      "description": "TypeScript 最佳实践。读取或编辑任何 .ts 或 .tsx 文件时使用。触发词：/pstack-typescript-best-practices、TypeScript 规范。"
     },
     {
       "name": "pstack-unslop",

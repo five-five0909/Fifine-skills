@@ -11,5 +11,3 @@ disable-model-invocation: true
 - **给语义原始类型加品牌。** 如果两个参数的原始类型相同但含义不同，就给它们各自的类型。在创建时校验一次。
 - **外部数据在解析之前没有类型。** JSON、RPC 载荷、CLI 参数、配置、环境变量和数据库行，都要在边界处经过返回类型化模型的解析函数。
 - **从权威 schema 派生类型。** 如果某个形状归 schema 文件所有，就从它派生类型，而不是手写一份平行的类型。
-
-TypeScript 语法见 **pstack-typescript-best-practices** skill。

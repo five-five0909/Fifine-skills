@@ -50,10 +50,6 @@
 
 在上下文中，这就够了。[`/pstack-tdd`](../../../pstack-tdd/SKILL.md) 写出因预期原因而失败的最小测试，然后修复，然后重跑测试。如果测试需要大范围搭建框架或脆弱的 mock，skill 会说明，并改用最接近的可执行检查。在真实命令是更强证据的地方，不要强行写测试。
 
-## 按名称加载 TypeScript 规则
-
-[`pstack-typescript-best-practices`](../../../pstack-typescript-best-practices/SKILL.md) 把类型系统原则变成具体的规则：可辨识联合、边界处的 `unknown`、穷尽变体、从 schema 派生的类型。它不会自动加载，所以任务涉及 `.ts` 或 `.tsx` 文件时，输入 `/pstack-typescript-best-practices`。
-
 ## 提交之前先清理
 
 [开 PR playbook](../../../pstack-poteto-mode/playbooks/opening-a-pr.md) 在每次提交之前对 diff 运行 `/deslop`，pstack-poteto-mode 则对 PR 描述和提交正文应用 [`/pstack-unslop`](../../../pstack-unslop/SKILL.md)。`/deslop` 随 `cursor-team-kit` 插件提供，不在 pstack 中。如果没有它，就用平实的话要求同样的结果：移除旁白式注释、没有依据的防护、死掉的兼容路径和无关的编辑。

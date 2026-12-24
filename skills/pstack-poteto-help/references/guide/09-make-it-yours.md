@@ -101,10 +101,6 @@ skill 不是你发布的唯一文字。对于文档、RFC、README、PR 描述�
 
 接受结论之前，亲自阅读每一份输出。如果你不同意评委，先怀疑评分标准，再怀疑自己的判断。
 
-## 用 `/pstack-make-bot-ui` 构建 bot UI
-
-有一个视情况使用的 skill 面向 Grok Bot 用户。[`/pstack-make-bot-ui`](../../../pstack-make-bot-ui/SKILL.md) 构建一个小页面，其按钮通过 webhook routine 唤醒 bot。例如，你可以滑动浏览评审队列，让每次滑动都要求 bot 处理那一项。webhook 的发送密钥保存在你机器上的服务器里，所以密钥绝不会到达浏览器或聊天。该 skill 还讲解如何在 Tailscale 上开放页面。
-
 **陷阱：** 不要因为某个 skill 表现不好就在任务中途编辑它。在它自己的 PR 里修好，让任务继续。与功能工作缠在一起发布的 skill 编辑，评审看不见，也无法评测。
 
 下一页：[做法与陷阱](./10-recipes-and-pitfalls.md)。

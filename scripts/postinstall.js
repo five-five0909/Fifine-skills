@@ -131,7 +131,6 @@ function readPublishableSkills() {
     "pstack-ketchup-video",
     "pstack-maintain-formal-verification-skill",
     "pstack-maintain-verification-skill",
-    "pstack-make-bot-ui",
     "pstack-no-comments",
     "pstack-no-prose",
     "pstack-poteto-help",
@@ -171,7 +170,6 @@ function readPublishableSkills() {
     "pstack-tdd",
     "pstack-teach",
     "pstack-technical-writing",
-    "pstack-typescript-best-practices",
     "pstack-unslop",
     "pstack-why"
   ];

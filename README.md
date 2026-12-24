@@ -58,7 +58,7 @@ npm install github:five-five0909/Fifine-skills
 
 完整的本地扫描索引见 [`skills.json`](skills.json)，其中包含仅限本地使用的条目。它不是公开安装白名单，白名单是 [`scripts/publishable-skills.json`](scripts/publishable-skills.json)。
 
-写作、学术研究、AI 生图和部分通用工具类的 37 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
+写作、学术研究、AI 生图和部分通用工具类的 39 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
 
 ### 识别、检索与指令
 
@@ -72,7 +72,7 @@ npm install github:five-five0909/Fifine-skills
 
 ### pstack：严谨的工程工作流（中文版）
 
-pstack 是 Lauren Tan（poteto）为 Cursor 编写的一套工程 skill，MIT 许可。本仓库收录了 v0.15.51（提交 `559923e`）全部 60 个 skill 的简体中文版：36 个工作流 skill 和 24 条工程原则。
+pstack 是 Lauren Tan（poteto）为 Cursor 编写的一套工程 skill，MIT 许可。本仓库收录了 v0.15.51（提交 `559923e`）中 58 个 skill 的简体中文版：34 个工作流 skill 和 24 条工程原则；另有 2 个已归档。
 
 从这里开始：
 
@@ -91,7 +91,7 @@ pstack 是 Lauren Tan（poteto）为 Cursor 编写的一套工程 skill，MIT �
 - **脚本。** `pstack-poteto-mode` 的 PR 观察器需要 Bun，首次运行会在 skill 目录内安装依赖，所以请在安装后的副本中运行，不要在本源码仓库中运行。`pstack-statechart` 需要 Node 22.18+/23.6+、Bun 或 Deno，检查 TLA+ 时会用 mise 安装 TLC 和 Java。脚本与上游逐字节一致，输出为英文。
 
 <details>
-<summary>36 个工作流 skill</summary>
+<summary>34 个工作流 skill</summary>
 
 | Skill | 作用 |
 |---|---|
@@ -112,7 +112,6 @@ pstack 是 Lauren Tan（poteto）为 Cursor 编写的一套工程 skill，MIT �
 | [`pstack-ketchup-video`](skills/pstack-ketchup-video/SKILL.md) | 用字幕短视频让用户跟上进度 |
 | [`pstack-maintain-formal-verification-skill`](skills/pstack-maintain-formal-verification-skill/SKILL.md) | 让形式化验证与代码保持一致 |
 | [`pstack-maintain-verification-skill`](skills/pstack-maintain-verification-skill/SKILL.md) | 维护验证 skill 与功能地图 |
-| [`pstack-make-bot-ui`](skills/pstack-make-bot-ui/SKILL.md) | 制作通过 webhook 唤醒 bot 的页面 |
 | [`pstack-no-comments`](skills/pstack-no-comments/SKILL.md) | 清理注释并修复其掩盖的问题 |
 | [`pstack-no-prose`](skills/pstack-no-prose/SKILL.md) | 用代码和检查替换 agent 文档 |
 | [`pstack-poteto-help`](skills/pstack-poteto-help/SKILL.md) | pstack 使用指引与 skill 选择 |
@@ -128,7 +127,6 @@ pstack 是 Lauren Tan（poteto）为 Cursor 编写的一套工程 skill，MIT �
 | [`pstack-tdd`](skills/pstack-tdd/SKILL.md) | 先写失败的测试再修 bug |
 | [`pstack-teach`](skills/pstack-teach/SKILL.md) | 把一项工作讲明白 |
 | [`pstack-technical-writing`](skills/pstack-technical-writing/SKILL.md) | 分层的技术写作标准 |
-| [`pstack-typescript-best-practices`](skills/pstack-typescript-best-practices/SKILL.md) | TypeScript 类型与边界规则 |
 | [`pstack-unslop`](skills/pstack-unslop/SKILL.md) | 去除文字中的 AI 痕迹 |
 | [`pstack-why`](skills/pstack-why/SKILL.md) | 依据提交与 PR 记录解释原因 |
 
