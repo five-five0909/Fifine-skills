@@ -455,8 +455,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -466,8 +467,8 @@
         "误差线须注明是标准差、标准误还是置信区间，以及对应的 n"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -543,8 +544,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -554,8 +556,8 @@
         "注明每个 baseline 的结果是自行复现还是引自原论文"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -633,8 +635,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -643,8 +646,8 @@
         "点图允许不从 0 起轴，但必须标清刻度范围，避免微小差异被放大解读"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -720,8 +723,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -730,8 +734,8 @@
         "棒身从 0 引出；若从基准线引出，须标明基准线的数值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -809,8 +813,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -819,8 +824,8 @@
         "两端必须对应同一任务、同一评测协议，未能配对的任务要列出而不是静默删除"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -897,8 +902,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -907,8 +913,8 @@
         "两端须使用同一刻度；若只高亮部分线条，应说明选择标准并保留其余线条"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -986,8 +992,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -997,8 +1004,8 @@
         "标出缺失的方法与数据集组合，不得按末位填充"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1078,8 +1085,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1089,8 +1097,8 @@
         "横线相连只表示未检出显著差异，图注不得写成性能相同"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1170,8 +1178,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1181,8 +1190,8 @@
         "给出合并估计时说明固定或随机效应模型，并报告异质性"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1260,8 +1269,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1271,8 +1281,8 @@
         "标明落在对角线上下及线上的任务数，不得省略落败任务"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1348,8 +1358,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1359,8 +1370,8 @@
         "横轴须写明是 step、epoch 还是样本数；batch size 不同的方法不能直接按 step 对齐"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1436,8 +1447,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1447,8 +1459,8 @@
         "不得把测试集指标当作验证曲线用于模型选择"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1524,8 +1536,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1534,8 +1547,8 @@
         "训练与验证须使用同一指标定义和同一根轴，并说明训练指标是滑动平均还是整集重算"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1608,8 +1621,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1619,8 +1633,8 @@
         "若与损失叠加成双 Y 轴，须分别标注刻度，不得靠调轴范围制造同步变化"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1695,8 +1709,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1706,8 +1721,8 @@
         "跨越多个数量级时使用对数轴，并标出 NaN 或溢出的步"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1784,8 +1799,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1795,8 +1811,8 @@
         "若按梯度均值归一化，应写明公式"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1870,8 +1886,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1881,8 +1898,8 @@
         "对比图须使用相同的坐标范围和等值线级别"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -1956,8 +1973,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -1967,8 +1985,8 @@
         "背景等高线是切片上的损失，不是轨迹点的真实损失，须在图注中说明"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2044,8 +2062,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2055,8 +2074,8 @@
         "未达标的运行须标为删失，不得剔除后再求均值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2132,8 +2151,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2142,8 +2162,8 @@
         "列出全部已评测的检查点；若按测试集挑出最佳点，须明确说明存在选择偏差"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2219,8 +2239,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2230,8 +2251,8 @@
         "截断坐标轴会夸大模块贡献，柱子必须从 0 开始或改画差值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2305,8 +2326,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2316,8 +2338,8 @@
         "色标范围若不从 0 开始，应在色条上写明并在格内标数值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2393,8 +2415,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2404,8 +2427,8 @@
         "纵轴范围不得放宽到掩盖敏感性，须与种子间波动对照"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2482,8 +2505,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2493,8 +2517,8 @@
         "最优格落在网格边缘时应说明搜索范围可能不足"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2568,8 +2592,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2579,8 +2604,8 @@
         "报告拟合方法和拟合优度，视角不得遮挡不利区域"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2654,8 +2679,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2664,8 +2690,8 @@
         "注明插值方法和等值线级别，并标出实测点位置，不得外推到采样范围之外"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2741,8 +2767,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2752,8 +2779,8 @@
         "说明响应尺度：在对数变换前后，交互可能出现或消失"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2828,8 +2855,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2838,8 +2866,8 @@
         "列出每个因素的上下界及取值依据，并标明基准值中心线"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -2915,8 +2943,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -2926,8 +2955,8 @@
         "说明边际均值是原始均值还是模型调整后的均值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3001,8 +3030,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3012,8 +3042,8 @@
         "若只显示筛选后的试验，须给出筛选条件和总试验数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3089,8 +3119,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3100,8 +3131,8 @@
         "前沿点之间的连线不代表可达配置，应使用阶梯线或仅标点"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3177,8 +3208,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3188,8 +3220,8 @@
         "说明是否减去不可约误差项，它会改变斜率"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3264,8 +3296,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3275,8 +3308,8 @@
         "最优点落在扫描范围之外时，不得作为实证结论"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3351,8 +3384,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3362,8 +3396,8 @@
         "显存溢出的长度须明确标注，不得让曲线无声中断"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3437,8 +3471,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3448,8 +3483,8 @@
         "GPU 异步执行须先同步再计时，并剔除预热轮次"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3523,8 +3558,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3534,8 +3570,8 @@
         "实测值与理论外推须用不同线型，并标出设备显存上限"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3610,8 +3646,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3621,8 +3658,8 @@
         "两轴均用对数刻度，运算强度须注明按哪一级存储计算"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3696,8 +3733,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3707,8 +3745,8 @@
         "跨任务汇总加速比使用几何平均，不用算术平均"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3784,8 +3822,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3795,8 +3834,8 @@
         "以多卡为效率基准时须写明，不得默认为单卡"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3872,8 +3911,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3883,8 +3923,8 @@
         "统一输入分辨率，以及 FLOPs 与 MACs 的计数口径"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -3961,8 +4001,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -3971,8 +4012,8 @@
         "注明须线定义（如 1.5 倍 IQR 或最值）和每组 n，离群点不得删除"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4048,8 +4089,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4058,8 +4100,8 @@
         "说明核带宽和是否在数据极值处截断，并注明各小提琴按等面积、等宽还是样本量缩放"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4137,8 +4179,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4148,8 +4191,8 @@
         "三层须来自同一批样本；若散点做了下采样，应注明比例"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4228,8 +4271,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4238,8 +4282,8 @@
         "每个点须写明代表种子、折还是样本，避免把伪重复当作独立实验"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4314,8 +4358,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4324,8 +4369,8 @@
         "各行共用同一带宽规则和横轴范围，说明密度是逐行归一化还是全局归一化"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4405,8 +4450,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4416,8 +4462,8 @@
         "嵌套或相关样本须按簇重采样，不能把同一对话或患者的样本当作独立"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4492,8 +4538,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4502,8 +4549,8 @@
         "对数横轴须注明，并说明零值如何处理；画成平滑曲线会掩盖真实阶梯"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4578,8 +4625,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4588,8 +4636,8 @@
         "注明参考分布及参数是否由同一数据估计，并尽量附上置信带"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4664,8 +4712,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4675,8 +4724,8 @@
         "可信区间不得写成频率学派的置信区间"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4756,8 +4805,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4766,8 +4816,8 @@
         "写明差值的减法方向，画出零线，并报告成功配对与被剔除的数量"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4840,8 +4890,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4851,8 +4902,8 @@
         "明确标注哪一轴是真实类别，软件间的默认方向不同"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -4926,8 +4977,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -4937,8 +4989,8 @@
         "画出随机对角线，若只展示低 FPR 区间，应注明是部分 AUC"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5013,8 +5065,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5024,8 +5077,8 @@
         "点间不得线性插值计算面积，并说明采用平均精度还是梯形面积"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5100,8 +5153,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5111,8 +5165,8 @@
         "标出等错误率点或任务约定的工作点"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5188,8 +5242,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5198,8 +5253,8 @@
         "写明增益变换所用的正类比例，并说明负增益点是否被裁掉"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5272,8 +5327,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5282,8 +5338,8 @@
         "画出随机排序和完美排序两条参考线，并说明同分样本如何排序"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5357,8 +5413,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5368,8 +5425,8 @@
         "评估集若经过重采样，须换算回真实正例率"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5446,8 +5503,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5457,8 +5515,8 @@
         "候选集若经过采样，须注明采样负例数，其结果与全库排序不可比"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5534,8 +5592,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5544,8 +5603,8 @@
         "标出所选阈值，并说明它在验证集上确定，不得在测试集上挑最优"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5618,8 +5677,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5629,8 +5689,8 @@
         "标明分数是 logit 还是概率：sigmoid 饱和会让分布堆在两端"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5705,8 +5765,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5716,8 +5777,8 @@
         "相关系数高不等于一致，应同时报告 MAE 或 RMSE"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5791,8 +5852,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5802,8 +5864,8 @@
         "平滑趋势线注明方法与跨度"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5878,8 +5940,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5889,8 +5952,8 @@
         "裁剪长尾时须标明被截去的样本数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -5965,8 +6028,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -5976,8 +6040,8 @@
         "超界点只能标记并核查，不得据此直接删样本后重报结果"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6055,8 +6119,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6066,8 +6131,8 @@
         "每个对象多次测量时须使用考虑对象内相关的界限公式"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6142,8 +6207,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6153,8 +6219,8 @@
         "若按目标值分箱，应给出各箱边界与样本数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6232,8 +6298,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6243,8 +6310,8 @@
         "标出预测起点，不得让起点之后的真实值参与建模"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6324,8 +6391,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6334,8 +6402,8 @@
         "标出名义覆盖率参考线，说明宽度的归一化方式；不得只突出窄区间而淡化覆盖不足"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6410,8 +6478,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6421,8 +6490,8 @@
         "重叠的多步预测存在自相关，须在图注中说明，否则波动带过窄"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6501,8 +6570,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6512,8 +6582,8 @@
         "须同时给出区间宽度或集合大小，避免靠过宽区间取得覆盖率"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6589,8 +6659,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6600,8 +6671,8 @@
         "说明评估的是最大类置信度还是逐类概率；温度缩放不得在测试集上拟合"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6678,8 +6749,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6689,8 +6761,8 @@
         "保留符号以区分过度自信与不够自信，若取绝对值须注明"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6768,8 +6840,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6779,8 +6852,8 @@
         "低覆盖率端样本很少，应截断或加区间，并注明样本数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6858,8 +6931,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6868,8 +6942,8 @@
         "此处覆盖率指被接受样本的比例，须与预测区间的覆盖率区分并写明定义"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -6946,8 +7020,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -6957,8 +7032,8 @@
         "报告秩相关及其区间；使用对数轴或透明度处理重叠时须注明"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7033,8 +7108,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7044,8 +7120,8 @@
         "说明分数方向（越大越像分布内或分布外），检测器不得用所展示的 OOD 集调参"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7125,8 +7201,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7136,8 +7213,8 @@
         "训练若使用过同类损坏作为增广，须明确标注"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7216,8 +7293,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7226,8 +7304,8 @@
         "说明色值是绝对性能还是相对干净数据的下降，多个方法共用同一色标"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7308,8 +7386,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7319,8 +7398,8 @@
         "预算足够大时准确率仍不下降，提示可能存在梯度掩蔽，应核查"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7398,8 +7477,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7409,8 +7489,8 @@
         "样本不足而未展示的子群须列明"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7485,8 +7565,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7496,8 +7577,8 @@
         "对数轴下的柱长不能按比例比较，须明确标注"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7572,8 +7653,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7583,8 +7665,8 @@
         "对数纵轴无法显示样本数为 0 的类别，须单独说明"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7661,8 +7743,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7671,8 +7754,8 @@
         "说明行的排序规则与是否抽样；用 0 或 -1 编码的缺失须先还原"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7748,8 +7831,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7759,8 +7843,8 @@
         "各块面积或长度须与样本数成比例，否则标明仅为示意"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7836,8 +7920,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7847,8 +7932,8 @@
         "行应归一到 1，并标明行为干净标签、列为噪声标签"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -7924,8 +8009,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -7935,8 +8021,8 @@
         "色标上限不应由对角线自相似值决定，抽样展示须注明抽样方式"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8013,8 +8099,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8024,8 +8111,8 @@
         "在大量特征中只展示偏移最大的几个时，须说明筛选依据"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8100,8 +8187,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8111,8 +8199,8 @@
         "给出降维方法、关键参数和每域抽样数，并说明绘制顺序"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8188,8 +8276,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8199,8 +8288,8 @@
         "在小样本端放大优势时，须同时展示全量数据结果"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8276,8 +8365,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8287,8 +8377,8 @@
         "标出改变标签语义的失败增强，不得只展示效果好的样例"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8360,8 +8450,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8370,8 +8461,8 @@
         "注明 SHAP 解释器类型、背景数据集，以及贡献值所在的输出空间（log-odds 或概率）"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8444,8 +8535,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8454,8 +8546,8 @@
         "写明展示了前几个特征，以及其余特征的贡献是合并还是省略"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8528,8 +8620,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8539,8 +8632,8 @@
         "说明该样本的选取方式，避免只挑有利个例"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8613,8 +8706,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8623,8 +8717,8 @@
         "标出特征取值稀疏的区间，不对这些区间的趋势下结论"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8696,8 +8790,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8706,8 +8801,8 @@
         "在横轴用 rug 或直方图标出训练数据的实际取值密度"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8780,8 +8875,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8790,8 +8886,8 @@
         "若做了抽样或中心化（c-ICE），注明抽样规则和锚定点"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8866,8 +8962,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -8876,8 +8973,8 @@
         "注明在训练集还是留出集上打乱、重复打乱次数和所用指标"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -8953,6 +9050,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -8962,8 +9060,8 @@
         "注明基线、积分步数和目标类别，并检查完备性：归因之和应等于输出差"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9038,8 +9136,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9048,8 +9147,8 @@
         "注明光谱预处理（SNV、导数、平滑等），因为它会改变归因峰的位置"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9124,8 +9223,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9134,8 +9234,8 @@
         "检查反事实样本是否落在数据分布内，并报告改动的特征数与距离"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9208,8 +9308,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9218,8 +9319,8 @@
         "坐标轴标出各主成分的解释方差比例，并说明是否做过标准化"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9294,8 +9395,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9305,8 +9407,8 @@
         "对比多个模型时使用相同的样本子集和超参数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9381,8 +9483,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9391,8 +9494,8 @@
         "注明 n_neighbors、min_dist、距离度量和随机种子"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9464,8 +9567,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9474,8 +9578,8 @@
         "注明核函数（线性或 RBF）、样本数，以及是否使用去偏估计"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9550,8 +9654,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9560,8 +9665,8 @@
         "注明距离度量和行列排序依据，比较两个矩阵时只用不含对角线的上三角"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9636,8 +9741,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9646,8 +9752,8 @@
         "注明层号、头号，以及是单头、平均还是最大值聚合"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9722,6 +9828,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -9731,8 +9838,8 @@
         "注明残差项处理方式和多头融合方式（平均、最大或丢弃低值）"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9809,8 +9916,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9819,8 +9927,8 @@
         "给出随机初始化模型或 control task 的探针基线"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9894,8 +10002,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -9904,8 +10013,8 @@
         "说明是激活函数前还是后的值，以及死神经元和零值占比"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -9980,6 +10089,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -9989,8 +10099,8 @@
         "注明修补方向（去噪或加噪）、扰动方式，以及效应的归一化公式"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -10000,16 +10110,25 @@
     {
       "id": "fig-111",
       "category_id": "architecture",
-      "name": "Overall Architecture Diagram",
+      "name": "Method Overview / Overall Architecture Diagram",
       "aliases": [
         "架构图",
         "模型总体架构图",
         "网络结构图",
         "方法框架图",
-        "overall framework"
+        "overall framework",
+        "方法总览图",
+        "机理图",
+        "机制图",
+        "方法机理图",
+        "技术路线图",
+        "mechanism figure",
+        "method overview"
       ],
       "scientific_questions": [
-        "论文整体模型架构"
+        "论文整体模型架构",
+        "方法为什么有效、怎样起作用",
+        "研究内容之间的递进关系"
       ],
       "evidence_roles": [
         "architecture",
@@ -10055,10 +10174,11 @@
         "supporting",
         "control"
       ],
-      "recommended_backend": "graphviz-svg",
-      "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "recommended_backend": "cad-ezdxf",
+      "fallback_backend": "graphviz-svg",
+      "default_spec_owner": "cad-mechanism-figure",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10068,8 +10188,8 @@
         "区分原创模块与沿用的已有模块，不把现成主干画成自己的贡献"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "dxf",
         "png"
       ],
       "related_figure_ids": [
@@ -10138,6 +10258,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10147,8 +10268,8 @@
         "逐条核对张量维度在每个算子前后能对上，与代码实际 shape 一致"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -10214,10 +10335,11 @@
         "supporting",
         "control"
       ],
-      "recommended_backend": "graphviz-svg",
-      "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "recommended_backend": "cad-ezdxf",
+      "fallback_backend": "graphviz-svg",
+      "default_spec_owner": "cad-mechanism-figure",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10227,8 +10349,8 @@
         "归一化、激活、残差的先后顺序须与代码一致"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "dxf",
         "png"
       ],
       "related_figure_ids": [
@@ -10298,6 +10420,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10307,8 +10430,8 @@
         "标清每条跳连从哪一级到哪一级，以及融合方式是拼接还是相加"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -10374,10 +10497,11 @@
         "supporting",
         "control"
       ],
-      "recommended_backend": "graphviz-svg",
-      "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "recommended_backend": "cad-ezdxf",
+      "fallback_backend": "graphviz-svg",
+      "default_spec_owner": "cad-mechanism-figure",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10387,8 +10511,8 @@
         "各层的下采样倍率与方块的相对大小须对应真实配置"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "dxf",
         "png"
       ],
       "related_figure_ids": [
@@ -10454,10 +10578,11 @@
         "supporting",
         "control"
       ],
-      "recommended_backend": "graphviz-svg",
-      "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "recommended_backend": "cad-ezdxf",
+      "fallback_backend": "graphviz-svg",
+      "default_spec_owner": "cad-mechanism-figure",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10467,8 +10592,8 @@
         "Q、K、V 分别来自哪个模态必须与实现一致，双向交互要画成两条通路"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "dxf",
         "png"
       ],
       "related_figure_ids": [
@@ -10535,10 +10660,11 @@
         "supporting",
         "control"
       ],
-      "recommended_backend": "graphviz-svg",
-      "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "recommended_backend": "cad-ezdxf",
+      "fallback_backend": "graphviz-svg",
+      "default_spec_owner": "cad-mechanism-figure",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10548,8 +10674,8 @@
         "扫描方向的数量和路径与代码一致，不能画出未实现的扫描方向"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "dxf",
         "png"
       ],
       "related_figure_ids": [
@@ -10619,6 +10745,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10628,8 +10755,8 @@
         "标出训练/测试划分发生在哪一步，避免图中暗含数据泄漏"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -10699,6 +10826,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10708,8 +10836,8 @@
         "推理侧不得出现只有训练时才能拿到的标签、教师模型或未来信息"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -10776,10 +10904,11 @@
         "supporting",
         "control"
       ],
-      "recommended_backend": "graphviz-svg",
-      "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "recommended_backend": "cad-ezdxf",
+      "fallback_backend": "graphviz-svg",
+      "default_spec_owner": "cad-mechanism-figure",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -10789,8 +10918,8 @@
         "梯度截断（stop-gradient）的位置和各项权重须与训练代码一致"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "dxf",
         "png"
       ],
       "related_figure_ids": [
@@ -10865,8 +10994,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -10875,8 +11005,8 @@
         "实测点与外推段用不同线型区分，并给出拟合区间和指数的置信区间"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -10950,8 +11080,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -10960,8 +11091,8 @@
         "MoE 模型注明用的是总参数量还是激活参数量"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11036,8 +11167,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11046,8 +11178,8 @@
         "说明示例的抽取与排序方式，并给出不同示例集之间的波动"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11121,8 +11253,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11131,8 +11264,8 @@
         "注明用的是无偏估计还是直接取前 k 个，以及每题样本数 n 和采样温度"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11206,8 +11339,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11216,8 +11350,8 @@
         "标出每个模型的官方窗口上限，长度统一用同一种分词器计数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11291,8 +11425,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11301,8 +11436,8 @@
         "不同位置须用同一批题目，仅移动关键信息，其余内容保持不变"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11377,8 +11512,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11387,8 +11523,8 @@
         "注明每格的重复次数，避免把单次命中画成 100%"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11463,8 +11599,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11473,8 +11610,8 @@
         "多样性与质量用双轴时标明各自范围，不靠拉伸坐标制造交叉点"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11549,8 +11686,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11559,8 +11697,8 @@
         "预算须计入验证器、奖励模型和被丢弃样本的开销"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11634,8 +11772,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11644,8 +11783,8 @@
         "说明提示词变体的来源和数量，不隐去表现最差的变体"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11721,8 +11860,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11731,8 +11871,8 @@
         "写明平局的计分规则，并检查 A 对 B 与 B 对 A 的胜率能否互补"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11805,8 +11945,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11816,8 +11957,8 @@
         "检查并说明裁判模型的位置偏好和长度偏好"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11893,8 +12034,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11903,8 +12045,8 @@
         "每条标出总对比数，平局不得并入胜场"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -11981,8 +12123,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -11991,8 +12134,8 @@
         "注明事实核查的来源与时间点，以及拒答如何计分"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12066,8 +12209,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12076,8 +12220,8 @@
         "注明置信度的取得方式（token 概率、采样一致性或口头自报）"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12153,8 +12297,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12163,8 +12308,8 @@
         "说明拒答的判定方法（关键词或裁判模型）及其误判率"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12241,8 +12386,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12251,8 +12397,8 @@
         "注明攻击成功的判定标准、查询次数预算和模型版本日期"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12330,8 +12476,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12340,8 +12487,8 @@
         "每格标出样本量，小样本子群单独标记，不要合并后隐去"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12418,8 +12565,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12428,8 +12576,8 @@
         "没有证据支持的语句须如实标出，不能只画对得上的部分"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12503,8 +12651,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12513,8 +12662,8 @@
         "说明置信度来源与分箱方式，并给出每个箱的样本数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12583,6 +12732,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -12592,8 +12742,8 @@
         "离线建索引与在线查询分开画，不混成一条时间线"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12665,10 +12815,11 @@
       ],
       "recommended_backend": "r",
       "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12677,8 +12828,8 @@
         "注明未标注文档的处理方式，以及每个查询的相关文档数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12748,10 +12899,11 @@
       ],
       "recommended_backend": "r",
       "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12760,8 +12912,8 @@
         "说明负样本的构成与抽样比例"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12831,10 +12983,11 @@
       ],
       "recommended_backend": "r",
       "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12843,8 +12996,8 @@
         "未检索到目标文档的查询须单列成一档，不能直接丢弃"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -12917,10 +13070,11 @@
       ],
       "recommended_backend": "r-complexheatmap",
       "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -12929,8 +13083,8 @@
         "说明各格是固定检索条数还是固定上下文 token 预算"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13003,10 +13157,11 @@
       ],
       "recommended_backend": "r",
       "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -13015,8 +13170,8 @@
         "用目标模型自己的分词器计数，并写明是否包含输出预留"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13088,6 +13243,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -13097,8 +13253,8 @@
         "区分“引用了”和“确实支持”两种边，编造的文献须标记出来"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13169,6 +13325,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -13178,8 +13335,8 @@
         "画出失败、重试和终止条件，不能只画成功路径"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13250,6 +13407,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -13259,8 +13417,8 @@
         "使用真实日志，保留失败和重试的调用；若有删减须标明"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13332,10 +13490,11 @@
       ],
       "recommended_backend": "r",
       "fallback_backend": "python",
-      "default_spec_owner": "tech-diagrams",
+      "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -13344,8 +13503,8 @@
         "说明每个预算是独立重跑还是由长轨迹截断得到"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13417,8 +13576,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -13428,8 +13588,8 @@
         "各方法使用同一裁剪区域和同一显示窗宽"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13503,6 +13663,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -13512,8 +13673,8 @@
         "注明置信度阈值和 NMS 设置，各方法使用相同阈值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13587,6 +13748,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -13596,8 +13758,8 @@
         "掩码须用最近邻缩放，不做平滑或手工修边"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13671,6 +13833,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -13681,8 +13844,8 @@
         "若放大了误差（如 ×5），须在图上写明倍数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13756,6 +13919,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -13765,8 +13929,8 @@
         "说明通道的挑选方式，以及归一化是逐通道还是全层统一"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13843,6 +14007,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -13852,8 +14017,8 @@
         "注明目标层和目标类别，并同时给出模型预测错误的样例"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -13928,8 +14093,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -13938,8 +14104,8 @@
         "写明尺寸分组阈值以及各组的目标数量"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14012,6 +14178,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -14021,8 +14188,8 @@
         "注明插值方式（线性或球面），中间帧不得剔除质量差的"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14094,6 +14261,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -14103,8 +14271,8 @@
         "注明显示的是带噪样本 x_t 还是预测的干净图 x_0，以及时间步间隔"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14179,8 +14347,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14189,8 +14358,8 @@
         "说明展示的是原始余弦值还是经 softmax 或温度缩放后的值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14264,8 +14433,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14274,8 +14444,8 @@
         "标出训练截止点，并说明是一步滚动预测还是多步预测"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14349,8 +14519,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14359,8 +14530,8 @@
         "说明多步策略（递归、直接或一次输出），各步长使用同一组起点"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14433,8 +14604,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14443,8 +14615,8 @@
         "注明分解方法、周期长度，以及是加法还是乘法模型"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14517,8 +14689,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14527,8 +14700,8 @@
         "给出白噪声置信界，并注明样本长度和差分阶数"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14602,8 +14775,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14612,8 +14786,8 @@
         "注明采样率、窗函数、段长与重叠，以及纵轴单位（如 dB/Hz）"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14687,8 +14861,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14697,8 +14872,8 @@
         "注明窗长、步长或母小波，小波图要标出边缘影响锥（COI）"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14773,8 +14948,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14783,8 +14959,8 @@
         "说明做了哪些预处理（SNV、MSC、导数、平滑）以及剔除了哪些噪声波段"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14856,8 +15032,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -14866,8 +15043,8 @@
         "注明相关系数类型和样本数，坐标用真实波长并标出剔除的波段"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -14939,6 +15116,7 @@
       "fallback_backend": "python",
       "default_spec_owner": "tech-diagrams",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_SYSTEMS",
         "NATURE_CLASSIC"
       ],
@@ -14948,8 +15126,8 @@
         "注明布局算法，若只画了抽样子图须说明抽样方式和比例"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15023,8 +15201,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15033,8 +15212,8 @@
         "区分“没有边”与“权重接近零”，并说明节点排序方法"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15107,8 +15286,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15118,8 +15298,8 @@
         "失败和超时的请求须计入，或单独报告比例"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15194,8 +15374,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15204,8 +15385,8 @@
         "分位数从原始请求或可合并直方图计算，不能对分位数取平均"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15279,8 +15460,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15289,8 +15471,8 @@
         "同时给出各并发下的错误率和延迟，不只报超载后仍上升的吞吐"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15362,6 +15544,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -15371,8 +15554,8 @@
         "注明采样频率、时长与类型（on-CPU 或 off-CPU），并保留无法解析的符号帧"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15446,8 +15629,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15456,8 +15640,8 @@
         "说明选的是典型请求还是尾部请求，并标出没有被埋点覆盖的空档"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15531,6 +15715,7 @@
       "fallback_backend": "r",
       "default_spec_owner": "academic-figure-skill",
       "style_profiles": [
+        "ACCESSIBLE",
         "NATURE_CLASSIC",
         "NATURE_IMAGING"
       ],
@@ -15540,8 +15725,8 @@
         "注明截取的是第几个迭代，并排除预热和编译阶段"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15615,8 +15800,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15625,8 +15811,8 @@
         "说明能耗是实测、计数器读数还是模型估算，并交代空闲功耗如何处理"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15698,8 +15884,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15708,8 +15895,8 @@
         "注明采样间隔和平滑窗口，各资源的满载基准要写清"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15783,8 +15970,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15793,8 +15981,8 @@
         "标出故障注入、检测到和恢复完成三个时刻，并写明“恢复”的判定阈值"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [
@@ -15871,8 +16059,9 @@
       "fallback_backend": "python",
       "default_spec_owner": "nature-figure",
       "style_profiles": [
-        "NMI_PASTEL",
-        "CNS_RESTRAINED"
+        "ACCESSIBLE",
+        "CNS_RESTRAINED",
+        "NMI_PASTEL"
       ],
       "integrity_checks": [
         "map every mark to source data",
@@ -15882,8 +16071,8 @@
         "区间按随机化单位（如用户）计算，不把同一用户的多次请求当作独立样本"
       ],
       "output_formats": [
-        "svg",
         "pdf",
+        "svg",
         "png"
       ],
       "related_figure_ids": [

@@ -9,9 +9,9 @@ from collections import Counter
 from pathlib import Path
 
 REGISTRY_PATH = Path(__file__).resolve().parent.parent / "references" / "figure-registry.json"
-ROUTES = {"nature-figure", "academic-figure-skill", "scientific-figure-making", "stem-illustration", "tech-diagrams", "generative-ui", "baoyu-image-gen"}
-BACKENDS = {"r", "r-complexheatmap", "python", "graphviz-svg", "either", "not_applicable"}
-STYLES = {"NMI_PASTEL", "NATURE_CLASSIC", "CNS_RESTRAINED", "NATURE_IMAGING", "NATURE_MATERIAL", "NATURE_CLINICAL", "NATURE_GENOMICS", "NATURE_SYSTEMS"}
+ROUTES = {"nature-figure", "academic-figure-skill", "scientific-figure-making", "tech-diagrams", "cad-mechanism-figure"}  # modules/ 下的模块名
+BACKENDS = {"r", "r-complexheatmap", "python", "graphviz-svg", "cad-ezdxf", "either", "not_applicable"}
+STYLES = {"ACCESSIBLE", "NMI_PASTEL", "NATURE_CLASSIC", "CNS_RESTRAINED", "NATURE_IMAGING", "NATURE_MATERIAL", "NATURE_CLINICAL", "NATURE_GENOMICS", "NATURE_SYSTEMS"}
 REQUIRED_FIELDS = {"id", "category_id", "name", "aliases", "scientific_questions", "evidence_roles", "data_requirements", "statistical_requirements", "best_when", "avoid_when", "required_encodings", "panel_roles", "recommended_backend", "fallback_backend", "default_spec_owner", "style_profiles", "integrity_checks", "output_formats", "related_figure_ids"}
 
 

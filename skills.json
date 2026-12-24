@@ -19,44 +19,9 @@
       "description": "当用户想把一条指令改写成更强的执行 prompt，再交给另一个模型或工作流时使用，尤其适合重视遵循度和精确性的情况。触发词：/fifine-prompt-amplifier、amplify prompt、强化指令、rewrite instruction。"
     },
     {
-      "name": "generative-ui",
-      "path": "skills/generative-ui",
-      "description": "生成式 UI，用于创建交互式可视化内容、HTML widget、SVG 图示、Chart.js 数据可视化、UI 原型和生成艺术。触发词：generative UI、interactive visual、HTML widget、SVG diagram、Chart.js、data visualization、UI mockup、generative art。"
-    },
-    {
-      "name": "scientific-figure-making",
-      "path": "skills/scientific-figure-making",
-      "description": "为学术论文、幻灯片和报告制作发表级 matplotlib 图表，包括柱状图、趋势图、散点图、热图和多 panel 布局。触发词：scientific figure、publication-ready figure、matplotlib、bar、trend、scatter plot、heatmap、multi-panel、科研绘图、论文图表、柱状图、趋势图、散点图、热图。"
-    },
-    {
-      "name": "baoyu-image-gen",
-      "path": "skills/baoyu-image-gen",
-      "description": "AI 图像生成（AI image generation），支持 OpenAI GPT Image、Azure OpenAI、Google、OpenRouter、DashScope、Z.AI GLM-Image、MiniMax、Jimeng、Seedream、Replicate 和 Agnes API。"
-    },
-    {
-      "name": "stem-illustration",
-      "path": "skills/stem-illustration",
-      "description": "STEM 领域 AI 图像生成 Skill。面向科研、教育、工程场景，生成信号通路、实验流程、机制图、细胞结构、概念信息图、学术海报、架构图等示意图。"
-    },
-    {
-      "name": "tech-diagrams",
-      "path": "skills/tech-diagrams",
-      "description": "生成专业技术图，涵盖架构图、C4 模型、网络图、数据流图、时序图、用例图和云厂商风格的可视化图示。触发词：/tech-diagrams、technical diagram、architecture diagram、C4 model、network diagram、data flow、sequence diagram、use case、cloud-style、技术图、架构图、网络图、数据流图、时序图、用例图。"
-    },
-    {
-      "name": "academic-figure-skill",
-      "path": "skills/academic-figure-skill",
-      "description": "为 Nature/Cell/Science 等期刊制作学术级科研图（scientific figure）。用户要求为论文投稿创建（create）、润色（polish）、审查（review）或导出（export）科研图时使用。触发词：scientific figure、manuscript figure、figure for Nature/Cell/Science、manuscript submission、科研图、论文配图、投稿图。不适用于：交互式仪表盘 interactive dashboard（Plotly/Bokeh/Altair）、无发表意图的探索性数据分析（exploratory data analysis）、数学函数图（math function plots）、饼图/3D 图（pie/3D charts）、PowerPoint 幻灯片，或以 Illustrator/Figma 为主的设计。涉及统计检验、数据清洗、文献综述或代码调试的请求一律跳过，这些不是作图任务。"
-    },
-    {
-      "name": "nature-figure",
-      "path": "skills/nature-figure",
-      "description": "面向 Nature 及其他高影响力期刊的投稿级图工作流，支持 Python 或 R。用于创建、修改、审查或润色论文图、多 panel 科学图，或为 Nature 系列及其他高影响力期刊输出可直接投稿的 SVG/PDF/TIFF。触发词：Nature style、publication figure、paper figure、SCI figure、manuscript figure、multi-panel figure、R plotting template、high-quality scientific plot。"
-    },
-    {
       "name": "fifine-visual-creation-orchestrator",
       "path": "skills/fifine-visual-creation-orchestrator",
-      "description": "以科学问题为驱动的论文配图规划与编排 skill，面向投往 NeurIPS、ICML、ICLR、ACL、CVPR、AAAI、Nature Machine Intelligence、TPAMI、JMLR 和 Nature 系列期刊的 AI、machine learning、deep learning、LLM、RAG、Agent、computer vision 与系统论文。用于从 18 类、180 种类型的图注册表中选型，设计 Nature/NMI 多 panel 证据链，选择 R/Python/Graphviz/交互式/生成式后端，并把执行委派给已安装的可视化 skill，不编造实证证据。触发词：figure planner、multi-panel figure、论文配图、科研绘图、多 panel 图。"
+      "description": "画图、改图、审图、导出图的统一入口，用于论文、报告和 PPT 里的静态图。包括数据图（柱状图、折线图、散点图、箱线图、热图、ROC、Recall@k、消融、校准曲线等）、多 panel 主图、机制图、机理图、方法框架图、技术路线图、系统架构图、流程图、时序图。只要用户要给实验数据配图、说“画个图放论文里”、要讲清方法为什么有效、规划 Figure 1、改绘图脚本的字号或配色，或要投 Nature、NMI、NeurIPS、CVPR 等，就用它，即使没说用哪种图。用 ggplot2、ComplexHeatmap、matplotlib、Graphviz 和 CAD（ezdxf）产出可编辑矢量图，可导出 DXF，不用 AI 生图。不适用于浏览器交互图表、仪表盘、照片级或手绘式插画、图形摘要插画和数据清洗。触发词：/fifine-visual-creation-orchestrator、论文配图、科研绘图、画图、作图、柱状图、热图、机制图、机理图、方法框架图、方法总览图、技术路线图、CAD 画图、架构图、流程图、多 panel 图、投稿图、paper figure、scientific figure、mechanism figure、method overview、architecture diagram、plot、chart、matplotlib、ggplot2。"
     },
     {
       "name": "pstack-architect",

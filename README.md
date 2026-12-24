@@ -48,7 +48,7 @@ npm install github:five-five0909/Fifine-skills
 
 - `fifine-trans-criptase`：语义/混合检索会话与代码所需的 embedding 端点、密钥和模型。
 - `fifine-paddleocr-vl`：OCR 解析所需的 AI Studio token。
-- `baoyu-image-gen`、`stem-illustration`、`tech-diagrams`：对应图像服务的 API 密钥或云凭据。
+- `fifine-visual-creation-orchestrator`：平时不需要；只有点名要用 Gemini 生成云架构展示图时，才需要 Google API 密钥或云凭据。
 
 把 [`examples/fifine-skills-secrets.env.example`](examples/fifine-skills-secrets.env.example) 复制到 `~/.config/fifine-skills/secrets.env`，填入所用 skill 需要的真实值，并把文件权限保持为 `600`。该文件有意放在仓库之外：**绝不要在这里提交真实的密钥或 token**。`fifine-trans-criptase` 另有一份 [`docs/environment.md`](skills/fifine-trans-criptase/docs/environment.md)，列出完整的变量、优先级规则、已核实的服务信息和代理设置。
 
@@ -58,7 +58,7 @@ npm install github:five-five0909/Fifine-skills
 
 完整的本地扫描索引见 [`skills.json`](skills.json)，其中包含仅限本地使用的条目。它不是公开安装白名单，白名单是 [`scripts/publishable-skills.json`](scripts/publishable-skills.json)。
 
-写作、学术研究和部分通用工具类的 34 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
+写作、学术研究、AI 生图和部分通用工具类的 37 个 skill 已归档，安装时不会出现，见[归档说明](archive/README.md)。
 
 ### 识别、检索与指令
 
@@ -68,7 +68,7 @@ npm install github:five-five0909/Fifine-skills
 
 ### 图表与视觉
 
-- `fifine-visual-creation-orchestrator` 是面向 NeurIPS/ICML/ICLR/ACL/CVPR 和 Nature 系列的 AI 论文 Figure Planner。它把科学问题映射到 18 类 180 种图型的注册表，规划 Nature/NMI 多 panel 证据链，并按图型在 R、Python、Graphviz/SVG、交互式、专业工具或运行时提供的生成引擎之间选择。已有的视觉 skill 仍负责投稿图、STEM 插图、架构图、交互式可视化和基于服务商的图像生成。
+- `fifine-visual-creation-orchestrator` 是唯一的画图入口，负责论文数据图、多 panel 主图、机理图、方法框架图、技术路线图、架构图、流程图、时序图和 PPT 图表。它从 18 类 180 种图里帮你选型，用 ggplot2、ComplexHeatmap、matplotlib 或 Graphviz 画成可编辑的 PDF/SVG；机理图用 CAD 图元画，另外给出可在 CAD 软件里继续改的 DXF。它会按 Nature 官方要求检查尺寸、字号和字体。原来的 `nature-figure`、`academic-figure-skill`、`scientific-figure-making`、`tech-diagrams` 已并入它的 `modules/`，不再单独安装；旧配置里写这些名称时会自动装上它。不含 AI 插画和网页交互图表。
 
 ### pstack：严谨的工程工作流（中文版）
 
@@ -172,7 +172,7 @@ pstack 是 Lauren Tan（poteto）为 Cursor 编写的一套工程 skill，MIT �
 
 ```json
 {
-  "include": ["fifine-visual-creation-orchestrator", "nature-figure", "tech-diagrams"],
+  "include": ["fifine-visual-creation-orchestrator", "fifine-paddleocr-vl"],
   "targets": ["claude", "codex", "agents"]
 }
 ```

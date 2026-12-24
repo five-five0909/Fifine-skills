@@ -1,5 +1,0 @@
-interface:
-  display_name: "scientific-figure-making"
-  short_description: "制作发表级 matplotlib 科学图表。"
-  icon: "chart-bar"
-  brand_color: "#2563EB"

@@ -1,0 +1,5 @@
+ezdxf==1.4.5
+pymupdf==2.3
+numpy==2.5.5
+pillow==13.0.0
+fonttools==4.69.1

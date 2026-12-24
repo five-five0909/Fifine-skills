@@ -1,5 +1,5 @@
 interface:
   display_name: "fifine-visual-creation-orchestrator"
-  short_description: "从研究问题出发，规划 Nature 级别的 AI 论文配图。"
+  short_description: "画图统一入口：论文数据图、多 panel 主图、机理图、架构图和 PPT 图表，输出可编辑矢量图。"
   icon: "palette"
   brand_color: "#9333EA"

@@ -27,7 +27,7 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 ```json
 {
-  "include": ["fifine-paddleocr-vl", "tech-diagrams"],
+  "include": ["fifine-paddleocr-vl", "fifine-visual-creation-orchestrator"],
   "targets": ["claude", "codex"]
 }
 ```
@@ -41,14 +41,7 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 | fifine-paddleocr-vl | 调用 PaddleOCR 官方 API 识别 PDF/图片/扫描件，先让用户选择 PaddleOCR-VL-1.8、PP-OCRv6 或 PP-StructureV3，输出 Markdown 或逐行文字 |
 | fifine-prompt-amplifier | 指令强化工具 |
 | fifine-trans-criptase | 会话续接与本地代码/文档检索工具 |
-| generative-ui | 生成交互式 HTML/SVG widget、Chart.js 图表、UI mockup 与生成艺术 |
-| scientific-figure-making | 面向论文、报告和幻灯片的 matplotlib 出版级科学图表制作 |
-| baoyu-image-gen | 多 provider AI 生图，支持文生图、参考图、比例和批量生成 |
-| stem-illustration | 面向科研、教育、工程的 STEM 机制图、流程图、信息图和教学插图生成 |
-| tech-diagrams | 生成系统架构、C4、网络、数据流、序列等专业技术图 |
-| academic-figure-skill | 面向 Nature/Cell/Science 风格投稿的学术图表规划、润色、QA 与导出 |
-| nature-figure | 面向 Nature/高影响力期刊的 Python/R 投稿级科学图表工作流 |
-| fifine-visual-creation-orchestrator | 面向 AI/计算机顶会与 Nature 投稿的科研 Figure Planner：按科学问题从 18 类 180 图型中选图，规划多 panel 证据链、Nature/NMI 风格、后端与专业 skill |
+| fifine-visual-creation-orchestrator | 唯一的画图入口：论文数据图、多 panel 主图、机理图、方法框架图、技术路线图、架构图、流程图、时序图和 PPT 图表，输出可编辑矢量图 |
 
 ### pstack 系列（中文版）
 
@@ -119,7 +112,7 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 
 ## 已归档的 skill
 
-写作、学术研究和部分通用工具类的 34 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
+写作、学术研究、AI 生图和部分通用工具类的 37 个 skill 已移到 `archive/`，不再安装，也不参与路由。清单、许可限制和恢复步骤见 [`archive/README.md`](archive/README.md)。
 
 归档目录中的入口文件一律叫 `SKILL.archived.md`。不要在 `archive/` 下放 `SKILL.md`，否则递归扫描仓库的安装器会重新发现它；校验器会拒绝这种情况。
 
@@ -135,14 +128,7 @@ pstack 系列是例外：它忠实翻译自 Cursor 插件，保留 Cursor 的工
 |----------|-------|
 | OCR、文字识别、解析扫描件/图片/PDF 为 Markdown | fifine-paddleocr-vl |
 | 强化/改写一条 AI 指令 | fifine-prompt-amplifier |
-| 需要交互式可视化、HTML/SVG widget、Chart.js 图表、UI mockup 或生成艺术 | generative-ui |
-| 需要 matplotlib 论文图、报告图、热图、多 panel 或出版级科学图表 | scientific-figure-making |
-| 需要通用 AI 生图、参考图生图、批量生图或多 provider 图片生成 | baoyu-image-gen |
-| 需要科研机制图、实验流程图、STEM 教学插图、学术海报或概念信息图 | stem-illustration |
-| 需要系统架构图、C4、网络图、数据流、序列图或云架构技术图 | tech-diagrams |
-| 需要 Nature/Cell/Science 风格学术图表规划、润色、QA 或投稿导出 | academic-figure-skill |
-| 需要 Python 或 R 制作、审查、润色 Nature/高影响力期刊投稿级科学图表 | nature-figure |
-| AI/ML/DL/LLM/RAG/Agent/CV/系统论文需要按科学问题选 Figure Type、规划 Nature/NMI 多 panel、选择 R/Python/Graphviz/专业图 skill | fifine-visual-creation-orchestrator |
+| 需要画图、改图、审图或导出图：数据图、热图、多 panel、机制图、机理图、方法框架图、技术路线图、架构图、流程图、时序图、PPT 图表 | fifine-visual-creation-orchestrator |
 | 需要严谨完成编程任务：修 bug、功能、重构、性能、PR 照看与发布、通宵运行 | pstack-poteto-mode |
 | 不知道该用哪个 pstack skill，或想学习它的用法 | pstack-poteto-help |
 | 配置 pstack 各角色的模型与推理预算 | pstack-setup |

@@ -78,8 +78,24 @@ const legacySkillNames = Object.freeze({
   "multiple-translation": "fifine-translation-multiple-kanban",
   "user-scoop": "fifine-session-memory-curator",
   "fifine-user-scoop": "fifine-session-memory-curator",
-  "session-memory-curator": "fifine-session-memory-curator"
+  "session-memory-curator": "fifine-session-memory-curator",
+  // Drawing skills that are now internal modules of the orchestrator.
+  "nature-figure": "fifine-visual-creation-orchestrator",
+  "academic-figure-skill": "fifine-visual-creation-orchestrator",
+  "scientific-figure-making": "fifine-visual-creation-orchestrator",
+  "tech-diagrams": "fifine-visual-creation-orchestrator"
 });
+
+// Folders an earlier install may have left behind. They are reported, never deleted.
+const retiredSkills = Object.freeze([
+  "nature-figure",
+  "academic-figure-skill",
+  "scientific-figure-making",
+  "tech-diagrams",
+  "stem-illustration",
+  "baoyu-image-gen",
+  "generative-ui"
+]);
 
 function readJson(filePath, fallback) {
   if (!fs.existsSync(filePath)) {
@@ -97,13 +113,6 @@ function readPublishableSkills() {
     "fifine-trans-criptase",
     "fifine-paddleocr-vl",
     "fifine-prompt-amplifier",
-    "generative-ui",
-    "scientific-figure-making",
-    "baoyu-image-gen",
-    "stem-illustration",
-    "tech-diagrams",
-    "academic-figure-skill",
-    "nature-figure",
     "fifine-visual-creation-orchestrator",
     "pstack-architect",
     "pstack-arena",
@@ -259,6 +268,15 @@ function main() {
       copyDir(src, dest);
       console.log(`  ${skill} -> ${target.dir}/${skill}`);
     }
+  }
+
+  const leftovers = targets.flatMap((target) =>
+    retiredSkills
+      .filter((name) => fs.existsSync(path.join(projectRoot, target.dir, name)))
+      .map((name) => `${target.dir}/${name}`)
+  );
+  if (leftovers.length > 0) {
+    console.log(`[fifine-skills] No longer shipped; delete these folders if you did not add them yourself: ${leftovers.join(", ")}`);
   }
 
   console.log("[fifine-skills] Done.");

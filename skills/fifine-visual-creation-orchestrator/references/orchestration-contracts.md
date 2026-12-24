@@ -1,157 +1,97 @@
-# AI 论文配图编排契约
+# 选图推荐与多 panel 契约
 
-选择图类型、规划多 panel 图、选择后端或检查 Nature/NMI 投稿质量时，加载本参考。
+规划多 panel 图、用 `recommend` 推荐图型，或审查证据是否完整时加载。尺寸、配色、后端和导出见 `figure-standard.md`。
 
-## 科学问题契约
+## 用 `recommend` 按数据条件推荐
 
-渲染之前先确立：
+在 skill 目录之外写请求 JSON（`--input-json -` 表示从 stdin 读取）：
 
-- 投稿目标和图在稿件中的用途，
-- 科学问题和一句话的图论断，
-- 可用的证据、源数据和源素材，
-- 分析单位、分组、配对、随机种子/折和不确定性，
-- 交付物属于实证、概念、交互式还是混合类型，
-- 用户指定的图表或后端（如有）。
+```json
+{
+  "scientific_question": "我们的模型在哪些类别上容易混淆？",
+  "evidence_roles": ["classification"],
+  "available_data": {"labels": true, "probabilities": true, "embeddings": false},
+  "target_venue": "NeurIPS"
+}
+```
 
-如果给了数据但没有问题，先问清读者应从图中得到什么。只要求导出以及明确的外观编辑请求，可以跳过这道门槛。
+```bash
+python3 "{SKILL_DIR}/scripts/figure_registry.py" recommend --input-json "<request.json>" --limit 3
+```
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `scientific_question` | 是 | 非空字符串，中英文均可；排序主要由它决定 |
+| `evidence_roles` | 否 | 类别 ID（用 `categories` 命令查看），或 `quantitative_evidence`、`qualitative_evidence`、`mechanism_analysis`、`method_explanation` |
+| `available_data` | 否 | 键只能是 `probabilities`、`labels`、`embeddings`、`gradients`、`images`、`timestamps`、`pairing_ids`、`seeds_or_folds` |
+| `target_venue` | 否 | 只用于分数相同时决定先后 |
+
+`available_data` 的键有三种状态：`true` 是确认有；`false` 是确认没有，硬性需要它的图会被拒绝，原因在 `rejected_examples`；不写表示不清楚，图会降权并列入 `data_to_confirm`，定稿前逐项确认，不要自行假定。
+
+`optional_data_missing` 是有更好、没有也能画的数据。字段名、键名或类型写错时，脚本会列出可用值并以退出码 2 结束。
+
+其他命令：`categories` 列出 18 个类别；`search --category reliability --backend r` 按条件浏览（此时 `search_score` 为 0，不代表推荐顺序）；过滤条件还有 `--evidence-role`、`--data-feature`、`--route`；`validate` 检查注册表。结果中的 `default_spec_owner` 是 `modules/` 下的模块名。
 
 ## 候选排序
 
-按以下顺序给兼容的注册表条目排序：
-
-1. 是否直接回答科学问题，
-2. 与可用数据和实验设计的兼容性，
-3. 证据的强度与诚实程度，
-4. 审稿人是否易于解读，
-5. 在 panel 叙事中的互补性，
-6. 与 Nature/NMI 投稿目标和风格的契合度，
-7. 实现成本。
-
-如果用户要求的图表所依赖的假设得不到支持，则拒绝使用。说明不兼容之处，并给出最接近的有效替代方案。
-
-## 后端策略
-
-当 R 和 Python 同样忠实时，优先使用 R：
-
-- `ggplot2` / `ggdist`：对比、分布、不确定性、校准、回归、鲁棒性和扩展性；
-- `ComplexHeatmap`：带注释的热图和大型矩阵；
-- `patchwork` / `cowplot`：精确的 Nature/NMI 多 panel 构图。
-
-有具体理由时使用 Python：
-
-- PyTorch/TensorFlow 张量，或仅有 Python 的分析流水线，
-- 像素级 CV 构图、Grad-CAM、特征图、掩码、扩散轨迹，
-- 自定义 matplotlib 几何图形，或下游的 matplotlib 契约。
-
-精确的架构图、计算图、RAG/Agent 图、工具轨迹图和部署图使用 Graphviz/TikZ/SVG。浏览器中的交互式输出使用 `generative-ui`。
-
-如果没有真正的模态或素材理由，不要在同一张静态图中混用 R 和 Python。如果 R 路径同样可行却选了 Python，要记录理由。
-
-## 下游主责归属
-
-- `nature-figure`：严格单一后端的 Nature 工作流与图契约。
-- `academic-figure-skill`：多 panel 规划、生产素材、统计、构图和正式 QA。
-- `scientific-figure-making`：已知类型的 matplotlib 发表级绘图与统一风格。
-- `stem-illustration`：科学机制、图形摘要和 STEM 示意图的语义。
-- `tech-diagrams`：模型架构、软件、云、系统、RAG/Agent、部署和工具流的语义。
-- `generative-ui`：交互式 HTML/SVG/Chart.js/UI。
-- `baoyu-image-gen`：服务商执行层面的回退，不是实证结果的语义主责。
-
-最终的图恰好由一个构图主责 skill 掌控。只有 panel 的模态确实不同时，才允许使用专项制作者，例如一个示意图 panel 加若干定量结果 panel。
-
-## 生成式引擎策略
-
-只有确实需要生成式像素时，才把运行时暴露的 `magpie-image` 工具作为首选引擎：概念插画、图形摘要、封面、艺术素材和非证据性的示意元素。
-
-- 使用运行时实际暴露的工具名称和 schema。
-- 绝不猜测其命令、参数、模型、端点或 MCP 配置。
-- 如果没有暴露，使用语义主责 skill 支持的渲染器，然后在适当时使用 `baoyu-image-gen`。
-- 绝不用生成式引擎生成或编造基准结果、混淆矩阵、统计图、热图、显微镜证据、印迹图、凝胶图或任何定量结果。
-
-## Nature/NMI 风格配置
-
-### NMI_PASTEL
-
-ML/AI 定量论文和方法族对比的默认配置。复用 `nature-figure/references/api.md` 中的 `PALETTE_NMI_PASTEL`：低饱和度的蓝紫、灰蓝和柔粉色系。相关的不同规模模型共用一个色相族；绿色/红色只用于表示有方向的变化量。
-
-### NATURE_CLASSIC
-
-一般 Nature 系列工作的默认配置。以中性色为主的编辑风格：一个信号色族、一种克制的强调色、白色背景、深灰文字、小号的小写 panel 标签；证据权重不同时，采用不对称的主视觉/支撑构图。
-
-### CNS_RESTRAINED
-
-复用 `academic-figure-skill/references/color-palettes.md`：语义化的蓝、红、绿、橙、紫、灰；2–4 种主色加一种强调色；印刷安全，并为色盲读者提供冗余编码。
-
-### NATURE_IMAGING
-
-仅用于真实的成像图版。图像区域内使用黑色，背景信息用灰度，通道用青/品红/白，裁剪、叠加和比例尺保持一致。绝不编造显微镜图像。
-
-### NATURE_MATERIAL / NATURE_CLINICAL / NATURE_GENOMICS
-
-复用 `nature-figure/references/api.md` 中对应的配置，分别用于材料、纵向临床 panel 和基因组学/组学展示。
-
-### NATURE_SYSTEMS
-
-使用克制的平涂填充、极简图标、明确的信任/模块边界、精确的标签，以及与定量 panel 共用的语义色。避免云服务营销式渐变、发光、厚重阴影和装饰性 3D。
-
-## 全局视觉规则
-
-- 使用 2–4 种主色，加一种小面积强调色。
-- 同一种语义色在所有 panel 中含义相同。
-- 红色只用于最强结果、风险或有方向的标注。
-- 红/绿不能是唯一的关键编码；要加上形状、线型、直接标签、分面或排序。
-- 最终成品不得使用 ggplot 默认色相、matplotlib `tab10`/`tab20`、Excel 默认配色、`jet` 和彩虹配色。
-- 除真实成像配置外，默认使用白色背景、深灰文字和充足留白，不使用装饰性发光、厚阴影或不必要的渐变。
-- 生成式 prompt 必须包含配色的 hex 值、背景、强调色占比、字体排印意图和禁用效果；只写“Nature style”是不够的。
+1. 能否直接回答用户的问题
+2. 与现有数据、实验设计是否匹配
+3. 证据是否有力、诚实
+4. 审稿人是否容易看懂
+5. 在多 panel 叙事中是否互补
+6. 实现成本
 
 ## 多 panel 契约
 
-规划：
+整张图写清：一句话论断、原型、主 panel、阅读顺序、最终尺寸和后端。每个 panel 写清：
 
-- `figure_claim`、`figure_archetype`、`hero_panel`、`narrative_order`，
-- `shared_semantics`、`style_profile`、`composition_owner`，
-- `specialist_producers`、`final_backend`、`export_contract`。
+- 标签和注册表 ID；
+- 独有的子问题；
+- 数据来源和选这种图的理由；
+- 重要性：主视觉、支撑或对照；
+- 使用的模块。
 
-每个 panel 记录：
+常见的 AI 论文顺序是：方法或设置 → 主要结果 → 训练、表征或机制分析 → 消融 → 鲁棒性、OOD、不确定性 → 效率、部署。只取论断真正需要的部分。
 
-- 标签和注册表 ID，
-- 独有的子问题和证据角色，
-- 源数据和选择理由，
-- 被否决的替代方案，
-- 重要性（主视觉/支撑/对照），
-- 语义主责 skill、渲染器或引擎、风格和完整性检查。
+出现以下任一情况就删掉这个 panel：与另一个回答同一个问题；能从另一个推导出来；只是同一组数值换了画法；删掉后论断不受影响。
 
-常见的 AI 论文叙事是：方法/设置 → 主要结果 → 机制/训练/表征 → 消融 → 鲁棒性/OOD/不确定性 → 效率/扩展性/部署。只有与实际论断相符时才使用。Nature 系列期刊的正文图优先采用一个主视觉 panel 加从属证据；只有证据权重相等时才使用等分网格。
+一张图只有一套配色、字体和坐标约定。数据 panel 与结构图 panel 混排时，各自导出 PDF，再用矢量方式合并，不转成位图。
 
-如果某个 panel 重复了另一个 panel 的问题、可由另一个 panel 推导出来、只是把相同数值换了样式，或删掉后不会削弱论断，就把它移除。
+## 证据完整性
 
-## 证据完整性契约
+对每个数据 panel：
 
-对每个实证 panel：
+- 每个图形标记都能对应到源数据；
+- 保留用户声明的全部运行、种子、折、类别、数据集和方法；
+- 写明样本单位、`n`、中心值、区间、检验和多重比较校正；
+- 说明缺失或失败的运行，以及如何汇总；
+- 区分训练、验证、测试和外部数据集；
+- 需要比较的 panel 用可比的坐标范围。
 
-- 把每个图形标记对应到源数据，
-- 保留已声明的运行、随机种子、折、类别、数据集和方法，
-- 定义样本单位、`n`、中心值、区间、检验方法，以及适用时的校正方法，
-- 说明缺失/失败的运行和聚合规则，
-- 区分训练/验证/测试集和外部数据集，
-- 可比较的坐标轴和刻度要如实呈现。
+AI 论文专项：
 
-AI/CS 专项检查：
-
-- 基准图说明任务和指标的聚合方式；
-- 训练曲线区分原始观测与平滑结果；
+- 基准图说明任务和指标的汇总方式；
+- 训练曲线区分原始值和平滑值；
 - 消融不声称超出干预本身的因果关系；
-- 扩展性图把观测范围与拟合外推分开；
-- 校准需要概率和标签；
-- OOD 图定义 ID/OOD 数据集和分数方向；
-- t-SNE/UMAP 的几何形态不能证明高维空间中的可分性；
-- 注意力并不自动等于因果解释；
-- LLM 评测说明裁判/评分者协议；
-- RAG/Agent 图把系统结构与实测性能分开；
-- 系统图定义硬件、批大小、并发、延迟、吞吐量、能耗和成本条件。
+- 扩展性图区分实测范围和外推；
+- 校准图需要概率和标签；
+- OOD 图写明 ID/OOD 数据集和分数方向；
+- t-SNE、UMAP 的形状不能证明高维可分；
+- 注意力不等于因果解释；
+- LLM 评测说明裁判或评分者协议；
+- 系统图写明硬件、批大小、并发和延迟条件。
 
-概念性/生成式 panel 不得编造模型组件、生物学机制、检索阶段、因果箭头或实验证据。渲染后核验所有标签。
+结构图不得编造模块、连接或因果箭头。渲染后逐个核对标签。
 
-## 导出契约
+## 可选风格
 
-用于 Nature/NMI 投稿时，文字和线条图优先采用可编辑的 SVG/PDF 母版。另附 300 dpi PNG 预览图；只有图像内容或期刊投稿要求时，才使用 TIFF 或其他栅格格式。整张图的字体、panel 标签、线宽、颜色语义和物理尺寸保持一致。
+默认是 `ACCESSIBLE`，即 `figure-standard.md` 第 4 节。用户点名要求其他风格时才换，色值在 `modules/nature-figure/references/api.md`：
+
+| 名称 | 用在 |
+|---|---|
+| `NMI_PASTEL` | 低饱和的方法族对比。色盲下难分辨，必须加直接标签 |
+| `NATURE_CLASSIC` | 中性色为主，加一种信号色和一种强调色 |
+| `CNS_RESTRAINED` | 2–4 种主色加一种强调色，用标准配色的前几种即可 |
+| `NATURE_IMAGING` | 真实成像图：图像区黑底，通道用青、品红、白 |
+| `NATURE_MATERIAL`、`NATURE_CLINICAL`、`NATURE_GENOMICS` | 材料、纵向临床、组学 |
+| `NATURE_SYSTEMS` | 系统结构图：浅色平涂、清楚的模块边界，无渐变和阴影 |
