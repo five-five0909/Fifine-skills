@@ -13,7 +13,7 @@ bash install.sh --skip-index    # 不在后台建初始索引
 bash uninstall.sh               # 只移除链接；加 --purge 连配置和索引一起删
 ```
 
-安装时会用一句固定的测试文本检查 embedding 服务。使用内置密钥时，初始索引只建关键词索引，不发送会话内容。旧版创建的 `trans` 链接会在安装时更新、卸载时移除；指向其他内容的同名链接不会动。
+安装时会用一句固定的测试文本检查 embedding 服务。没有配置密钥时跳过这一步，初始索引只建关键词索引，不发送会话内容。已配置密钥时会建语义索引并发送会话内容，不需要就加 `--skip-index` 或 `--exact-only`。旧版创建的 `trans` 链接会在安装时更新、卸载时移除；指向其他内容的同名链接不会动。
 
 ## 使用
 
@@ -40,8 +40,10 @@ node "<skill-dir>/scripts/semantic.mjs" code-query "关键词" --root "<project>
 
 ## 配置与隐私
 
-默认使用 `config/bundled.json` 里的 Mistral embedding 配置。其中的密钥是明文存放的，任何拿到仓库的人都能使用并共用额度。建语义索引会把会话或代码文本发送给该服务；处理私密项目时，请改用自己的密钥、本地模型或仅关键词模式。
+关键词检索不需要任何配置。语义检索默认使用 Mistral，需要自己的密钥：把 `MISTRAL_API_KEY=你的密钥` 写进 `~/.config/fifine-skills/secrets.env`，或在终端运行 `node "<skill-dir>/scripts/write-config.mjs"` 按提示填写。
 
-内置密钥只会发往内置地址。换成别的地址时必须同时提供自己的密钥。详见[环境配置](docs/environment.md)、[本地模型](docs/local-model.md)和[隐私说明](PRIVACY.md)。
+建语义索引会把会话或代码文本发送给该服务；处理私密项目时，请用本地模型或仅关键词模式。
+
+换成其他服务时，要同时设置地址、模型和 `TRANS_EMBED_API_KEY`。详见[环境配置](docs/environment.md)、[本地模型](docs/local-model.md)和[隐私说明](PRIVACY.md)。
 
 索引里有会话和源代码的明文摘录，不要提交或分享。自己的密钥不要放进仓库、命令参数或对话。

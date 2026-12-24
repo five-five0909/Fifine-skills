@@ -1,11 +1,17 @@
 # 环境配置
 
-不做任何配置时，使用随包发布的 `config/bundled.json`（Mistral，`mistral-embed`）。其中的密钥是明文存放的，任何拿到仓库的人都能使用并共用额度。
+本 skill 不附带密钥。没有配置密钥时，关键词检索照常可用，语义检索不可用。
+
+`config/bundled.json` 提供默认的地址和模型（Mistral，`mistral-embed`），所以最少只需要一个 Mistral 密钥：在 [Mistral 控制台](https://console.mistral.ai/api-keys)创建，然后写进 `~/.config/fifine-skills/secrets.env`（权限设为 `600`）：
+
+```env
+MISTRAL_API_KEY=你的密钥
+```
 
 ## 1. 常用操作
 
 ```bash
-node scripts/write-config.mjs --provider api      # 使用内置服务
+node scripts/write-config.mjs --provider api      # 使用默认的 Mistral 服务，需自备密钥
 node scripts/write-config.mjs --provider none     # 仅关键词，不联网
 node scripts/write-config.mjs --baseUrl https://example.com/v1 --apiKey <key> --model <model>
 node scripts/write-config.mjs                     # 终端里交互配置
@@ -20,12 +26,11 @@ node scripts/semantic.mjs code-config-check       # 查看当前生效的配置�
 2. 第一个存在的配置文件：`~/.config/fifine-skills/trans-criptase.json`、安装目录的 `config/config.json`、旧版 `embed-config.json`。只读其中一个，不会互相合并。
 3. 前两步都没写的字段，沿用 `config/bundled.json`。
 
-密钥按这个顺序取第一个有值的：`TRANS_EMBED_API_KEY`、配置文件里 `apiKeyEnv` 指定的环境变量、配置文件里的 `apiKey`、`MISTRAL_API_KEY`（仅当地址是 `https://api.mistral.ai`）、内置密钥。
+密钥按这个顺序取第一个有值的：`TRANS_EMBED_API_KEY`、配置文件里 `apiKeyEnv` 指定的环境变量、配置文件里的 `apiKey`、`MISTRAL_API_KEY`（仅当地址是 `https://api.mistral.ai`）。都没有时按缺少密钥处理并提示。
 
 固定规则：
 
-- 内置密钥只发往内置地址。改了地址又没有自己的密钥，按缺少密钥处理并提示。
-- 配置文件里写了 `apiKey`（包括空字符串）或 `apiKeyEnv`，就表示要用自己的密钥，没有值时不会改用内置密钥。
+- `MISTRAL_API_KEY` 只发往 `https://api.mistral.ai`；`TRANS_EMBED_API_KEY` 会发往当前配置的地址。
 - 配置文件或 `TRANS_EMBED_PROVIDER` 任一处为 `none` 就不联网，其他环境变量不能重新打开。
 - 配置文件有语法错误时会指出是哪个文件，修好之前不联网。
 
@@ -51,8 +56,9 @@ node scripts/semantic.mjs code-config-check       # 查看当前生效的配置�
 | 变量 | 作用 |
 | --- | --- |
 | `TRANS_EMBED_PROVIDER` | `api`（默认）、`local`（本地模型）、`none`（仅关键词） |
-| `TRANS_EMBED_BASE_URL` | OpenAI 兼容端点，**必须以 `/v1` 结尾**；换成非内置地址时要同时提供密钥 |
-| `TRANS_EMBED_API_KEY` | 自己的密钥 |
+| `TRANS_EMBED_BASE_URL` | OpenAI 兼容端点，**必须以 `/v1` 结尾**；换成其他服务时要同时设置 `TRANS_EMBED_API_KEY` |
+| `TRANS_EMBED_API_KEY` | 当前 embedding 服务的密钥 |
+| `MISTRAL_API_KEY` | Mistral 密钥，仅在地址是 `https://api.mistral.ai` 时使用 |
 | `TRANS_EMBED_MODEL` | 嵌入模型名，不能是聊天或代码模型 |
 | `TRANS_RERANK_MODEL` | 精排模型，默认不精排；Mistral 没有精排模型 |
 | `TRANS_LOCAL_EMBEDDER` | 本地嵌入器路径，默认 `embedder/embedder.mjs` |

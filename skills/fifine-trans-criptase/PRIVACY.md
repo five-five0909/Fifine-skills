@@ -2,7 +2,7 @@
 
 本页说明 `fifine-trans-criptase` 读取哪些数据、存在哪里、发给谁。
 
-**默认会联网。** 本 skill 内置了 Mistral 的 embedding 地址和密钥，不做任何配置时，建语义索引会把会话或代码文本发送到 `https://api.mistral.ai/v1`。内置密钥明文存放在 `config/bundled.json`，任何拿到仓库的人都能使用并共用额度，对应的 Mistral 账户由仓库发布者管理。
+**没有配置密钥就不会发送会话或代码。** 本 skill 不附带密钥。配置自己的密钥后，建语义索引会把会话或代码文本发送到你设置的地址，默认是 Mistral 的 `https://api.mistral.ai/v1`。
 
 ## 读取什么
 
@@ -14,7 +14,7 @@
 ## 存储什么
 
 - 会话索引（默认在 skill 目录的 `index/`）和代码索引（默认在 `data/code-index/`）：明文切块，语义索引另有向量数据。
-- 你的配置：`~/.config/fifine-skills/trans-criptase.json`，可能包含你自己的 API key，明文保存，权限为 600。
+- 你的配置：`~/.config/fifine-skills/trans-criptase.json`，可能包含你自己的 API key，明文保存，权限为 600。私有 env 文件由你自己创建，请把权限设为 600。
 
 索引只存在本机。会话索引不会自动过期，直到你删除；代码索引在下次更新时会移除已删除或被忽略的文件。
 
@@ -22,8 +22,8 @@
 
 | 模式 | 发送的内容 |
 | --- | --- |
-| 内置配置（默认） | 见下方列表，发给 Mistral |
-| 自己配置的远程服务 | 同样的内容，发给你填写的地址 |
+| 未配置密钥（默认） | 无 |
+| 配置了密钥 | 见下方列表，发给 Mistral 或你填写的地址 |
 | 本地模型 | 无 |
 | 仅关键词（`provider: "none"`） | 无 |
 
@@ -40,7 +40,7 @@
 ## 如何不联网
 
 - 单次：建索引加 `--no-embed`，会话检索加 `--exact`，代码检索加 `--mode exact`。
-- 长期：安装时加 `--exact-only`，或运行 `node scripts/write-config.mjs --provider none`。之后任何环境变量都不会重新打开联网，也不会用到内置密钥。
+- 长期：安装时加 `--exact-only`，或运行 `node scripts/write-config.mjs --provider none`。之后任何环境变量都不会重新打开联网。
 - 需要语义检索又不想外发：按 `docs/local-model.md` 使用本地模型。
 
 ## 查看与删除

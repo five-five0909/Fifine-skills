@@ -10,9 +10,10 @@ argument-hint: "[会话 ID 或前缀]"
 
 ## 联网前先征得同意
 
-默认使用随包发布的 Mistral embedding 配置，密钥是公开共享的。
+语义检索默认用 Mistral 的 embedding 服务，需要用户自己的密钥；没有密钥时只能用关键词检索。
 
-- 首次对某个项目建语义索引（`index` 或 `code-index` 不带 `--no-embed`）之前，先告诉用户：会话或代码文本会发送给 Mistral，用的是公开共享的内置密钥。取得同意再运行；用户同意过就不再问。
+- 提示缺少 API key 时，请用户自己把 `MISTRAL_API_KEY=...` 写进 `~/.config/fifine-skills/secrets.env`，或在自己的终端运行 `node "<skill-dir>/scripts/write-config.mjs"` 填写。不要让用户把密钥发到对话里。用户不想配置就用关键词检索。
+- 首次对某个项目建语义索引（`index` 或 `code-index` 不带 `--no-embed`）之前，先告诉用户：会话或代码文本会发送给 Mistral（或用户配置的地址），使用用户自己的额度。取得同意再运行；用户同意过就不再问。
 - 建好语义索引后，`search`、`query`、`code-query` 会发送查询文本，`search` 还会发送新增的会话内容。
 - 用户不想联网：建索引加 `--no-embed`，检索加 `--exact`（会话）或 `--mode exact`（代码）。想彻底关闭，运行 `node "<skill-dir>/scripts/write-config.mjs" --provider none`。
 

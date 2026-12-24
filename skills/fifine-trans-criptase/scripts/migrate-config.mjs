@@ -12,7 +12,7 @@ const argv = process.argv.slice(2)
 const dryRun = argv.includes('--dry-run')
 const yes = argv.includes('--yes')
 
-// 只搬旧文件里真正写了的字段（undefined 不会写入 JSON），其余继续沿用内置配置。
+// 只搬旧文件里真正写了的字段（undefined 不会写入 JSON），其余继续沿用默认配置。
 function toSharedSchema(legacy) {
     const { provider, baseUrl, apiKey, model, rerankModel, batchSize, maxChars, stride } = legacy
     return {

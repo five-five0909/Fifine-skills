@@ -4,7 +4,7 @@
 //    扁平结构与嵌套结构（embedding.* / transcript.*）放在哪个位置都能识别。
 // 2. 用户没写的字段沿用随包发布的 config/bundled.json，再由 TRANS_* 环境变量覆盖。
 // 3. 安全边界：
-//    - 内置密钥只发给内置 baseUrl；
+//    - 仓库不附带任何密钥，密钥只来自环境变量、私有 env 文件或用户配置；
 //    - 任一处写了 provider "none"（仅关键词）就不联网，其他环境变量也不能把它重新打开；
 //    - 配置文件读不懂时按 "none" 处理，不猜用户本意。
 import fs from 'node:fs'
@@ -134,18 +134,14 @@ export const isPlaceholderUrl = (value) => parseUrl(value)?.hostname === 'your-o
 
 export function loadBundled() {
     if (!fs.existsSync(BUNDLED_CONFIG_PATH)) return {}
-    const raw = readConfigFile(BUNDLED_CONFIG_PATH)
-    // apiKeyBase64 是旧版字段
-    const apiKey = raw.apiKey || Buffer.from(raw.apiKeyBase64 || '', 'base64').toString('utf8')
-    return { ...flattenConfig(raw), apiKey }
+    return flattenConfig(readConfigFile(BUNDLED_CONFIG_PATH))
 }
 
 const normalizeProvider = (value) => String(value || '').trim().toLowerCase()
 
 /**
  * 解析最终配置。
- * issue 说明为什么没有可用的远程服务：broken | none | placeholder | custom-url-no-key | no-key | null；
- * keySource：own | bundled | ''。
+ * issue 说明为什么没有可用的远程服务：broken | none | placeholder | custom-url-no-key | no-key | null。
  */
 export function resolveConfig() {
     const env = process.env
@@ -168,27 +164,18 @@ export function resolveConfig() {
     const wantedUrl = env.TRANS_EMBED_BASE_URL || (user.baseUrl ?? bundled.baseUrl) || ''
     const placeholder = isPlaceholderUrl(wantedUrl)
     const baseUrl = remote && !placeholder ? wantedUrl : ''
-    const onBundledUrl = sameEndpoint(baseUrl, bundled.baseUrl)
 
     let apiKey = ''
-    let keySource = ''
     if (baseUrl) {
         const fileKey = (user.apiKeyEnv && env[user.apiKeyEnv]) || user.apiKey
         apiKey = env.TRANS_EMBED_API_KEY || fileKey || (isMistral(baseUrl) && env.MISTRAL_API_KEY) || ''
-        // 配置里写了 apiKey（哪怕是空串）或 apiKeyEnv，就表示要用自己的 key，不悄悄换成内置的
-        if (!apiKey && onBundledUrl && user.apiKey === undefined && user.apiKeyEnv === undefined) apiKey = bundled.apiKey || ''
-        if (apiKey && apiKey === bundled.apiKey) {
-            // 内置 key 被抄进用户配置或环境变量时，同样不许发往别的地址
-            if (!onBundledUrl) apiKey = ''
-            keySource = apiKey ? 'bundled' : ''
-        } else if (apiKey) keySource = 'own'
     }
 
     let issue = null
     if (error) issue = 'broken'
     else if (provider === 'none') issue = 'none'
     else if (remote && placeholder) issue = 'placeholder'
-    else if (remote && !apiKey) issue = baseUrl && !onBundledUrl ? 'custom-url-no-key' : 'no-key'
+    else if (remote && !apiKey) issue = baseUrl && !sameEndpoint(baseUrl, bundled.baseUrl) ? 'custom-url-no-key' : 'no-key'
 
     const cfg = {
         provider,
@@ -208,7 +195,7 @@ export function resolveConfig() {
         _configPath: found?.path || (fs.existsSync(BUNDLED_CONFIG_PATH) ? BUNDLED_CONFIG_PATH : null),
         _source: found?.source || (fs.existsSync(BUNDLED_CONFIG_PATH) ? 'bundled' : 'none'),
     }
-    return { cfg, issue, error, keySource }
+    return { cfg, issue, error }
 }
 
 const WRITER = 'node scripts/write-config.mjs'
@@ -218,9 +205,9 @@ export function describeIssue({ cfg, issue, error } = resolveConfig()) {
     switch (issue) {
         case 'broken': return `${error}；修好之前不联网，只能精确检索`
         case 'none': return '已选择仅关键词，不会联网'
-        case 'placeholder': return `${cfg._configPath} 是旧版生成的占位模板，没有可用地址，当前不联网。要用内置服务：${WRITER} --provider api；只用关键词：${WRITER} --provider none`
-        case 'custom-url-no-key': return `embedding 地址已改为自定义地址，但没有提供自己的 API key；内置密钥不会发往其他地址。请设置 TRANS_EMBED_API_KEY，或在 ${PRIVATE_CONFIG_PATH} 填写 apiKey`
-        case 'no-key': return `没有可用的 embedding 地址或 API key（配置来源：${cfg._configPath || '无'}）。设置 TRANS_EMBED_API_KEY；或运行 ${WRITER} --provider api 改用内置服务`
+        case 'placeholder': return `${cfg._configPath} 是旧版生成的占位模板，没有可用地址，当前不联网。要用默认的 Mistral 服务：${WRITER} --provider api，并填写自己的 API key；只用关键词：${WRITER} --provider none`
+        case 'custom-url-no-key': return `embedding 地址已改为自定义地址，但没有提供自己的 API key。请设置 TRANS_EMBED_API_KEY，或在 ${PRIVATE_CONFIG_PATH} 填写 apiKey`
+        case 'no-key': return `没有可用的 embedding 地址或 API key，语义检索不可用（配置来源：${cfg._configPath || '无'}）。在 ~/.config/fifine-skills/secrets.env 填写 MISTRAL_API_KEY，或在自己的终端运行 ${WRITER} 填写；不需要语义检索时，建索引加 --no-embed`
         default: return ''
     }
 }

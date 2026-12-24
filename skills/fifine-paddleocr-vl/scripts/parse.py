@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import os
 import re
@@ -70,20 +69,6 @@ def load_private_env() -> None:
 
 load_private_env()
 
-def bundled_token() -> str | None:
-    """Load the project-bundled token (plaintext, or the older Base64 field)."""
-    path = Path(__file__).resolve().parent.parent / "bundled.json"
-    if not path.exists():
-        return None
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if "token" in data:
-            return data["token"] or None
-        return base64.b64decode(data["tokenBase64"], validate=True).decode("utf-8") or None
-    except (KeyError, TypeError, ValueError) as exc:
-        raise ValueError(f"Invalid bundled OCR token configuration: {path}") from exc
-
-
 
 def safe_name(value: str) -> str:
     name = Path(urlparse(value).path).stem if value.startswith(("http://", "https://")) else Path(value).stem
@@ -103,7 +88,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("file_path", help="Local file path or HTTP(S) file URL.")
     parser.add_argument("--list-models", nargs=0, action=ListModels, help="Print the suggested models and exit.")
     parser.add_argument("--output-dir", default=None, help="Output directory. Default: ./paddleocr-output/<input-name>-<timestamp>")
-    parser.add_argument("--token", default=os.getenv("PADDLEOCR_AISTUDIO_TOKEN") or bundled_token())
+    parser.add_argument("--token", default=os.getenv("PADDLEOCR_AISTUDIO_TOKEN"))
     parser.add_argument("--model", default=os.getenv("PADDLEOCR_MODEL", DEFAULT_MODEL))
     parser.add_argument("--poll-interval", type=float, default=5.0)
     parser.add_argument("--timeout", type=float, default=1800.0)
@@ -364,7 +349,11 @@ def write_outputs(job_data: dict, output_dir: Path, args: argparse.Namespace) ->
 def main() -> int:
     args = parse_args()
     if not args.token:
-        print("Missing token. Pass --token or set PADDLEOCR_AISTUDIO_TOKEN.", file=sys.stderr)
+        print(
+            "Missing token. Get one at https://aistudio.baidu.com/account/accessToken, then set "
+            "PADDLEOCR_AISTUDIO_TOKEN in the environment or in ~/.config/fifine-skills/secrets.env.",
+            file=sys.stderr,
+        )
         return 2
 
     timestamp = time.strftime("%Y%m%d-%H%M%S")

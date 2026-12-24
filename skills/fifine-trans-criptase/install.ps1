@@ -4,7 +4,7 @@ fifine-trans-criptase 安装器：Claude Code + Codex CLI（与 install.sh 行�
 不复制文件，只在各客户端的 skills 目录创建指向本目录的链接。
 
 用法：
-  .\install.ps1                                     # 两个客户端都装，使用内置 embedding 配置
+  .\install.ps1                                     # 两个客户端都装，默认用 Mistral，密钥需自己配置
   .\install.ps1 -Clients claude
   .\install.ps1 -BaseUrl https://api.mistral.ai/v1 -ApiKey sk-xxx -Model mistral-embed
   .\install.ps1 -Provider local -Model Xenova/bge-small-zh-v1.5 -LocalDtype q8
@@ -64,7 +64,7 @@ function New-SkillLink {
     Write-Host "  ✓ 创建链接: $target -> $skillDir" -ForegroundColor Green
 }
 
-# 1. 配置：没有自定义参数时不写文件，直接用内置配置
+# 1. 配置：没有自定义参数时不写文件，直接用默认配置
 $cfgArgs = @()
 if ($ExactOnly) {
     $cfgArgs = @('--provider', 'none')

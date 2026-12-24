@@ -73,19 +73,18 @@ python <skill-dir>/scripts/parse.py "<文件路径或 URL>" --model PaddleOCR-VL
 
 ## Token
 
-按以下顺序查找，先找到的生效：
+本 skill 不附带 token，需要用户自己提供。按以下顺序查找，先找到的生效：
 
 1. `--token TOKEN`，仅本次运行。
 2. 环境变量 `PADDLEOCR_AISTUDIO_TOKEN`。
 3. 本地 env 文件：`FIFINE_SKILLS_ENV` 指向的文件、`~/.config/fifine-skills/secrets.env`、`~/.config/fifine-skills/fifine-paddleocr-vl.env`。
-4. 随附的 `bundled.json`。
 
 ```env
 PADDLEOCR_AISTUDIO_TOKEN=your-ai-studio-token
 PADDLEOCR_MODEL=PaddleOCR-VL-1.8
 ```
 
-自己的 token 在 [AI Studio 访问令牌页面](https://aistudio.baidu.com/account/accessToken)获取。随附的 token 是明文：任何拿到仓库或已发布包的人都能使用它，并共用它的额度。
+在 [AI Studio 访问令牌页面](https://aistudio.baidu.com/account/accessToken)获取 token。脚本提示 `Missing token` 时，请用户自己把 token 写进环境变量或上面的 env 文件（权限设为 `600`），不要让用户把 token 发到对话里，也不要写进仓库。
 
 ## 出错时
 
@@ -93,7 +92,7 @@ PADDLEOCR_MODEL=PaddleOCR-VL-1.8
 
 | 错误码 | 含义 | 处理 |
 | --- | --- | --- |
-| `401` | token 无效 | 换用有效的 token |
+| `401` | token 无效或已撤销 | 请用户换用有效的 token |
 | `10003` / `10006` | 文件太大 / 页数超限 | 拆分文件 |
 | `10004` / `10005` | 格式不支持 / 内容无法解析 | 检查文件，或转成 PDF、PNG |
 | `10007` | 模型不存在 | 联网核对模型名，再让用户选 |

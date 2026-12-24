@@ -73,14 +73,14 @@ export async function bootstrap({ project = resolveProjectRoot(), startIndex = t
         // 通用 agent 目录供其他客户端发现 Skill。
         checks.agentsSkill = ensureSkillLink(path.join(home, '.agents', 'skills', SKILL_NAME))
     }
-    const { cfg, keySource } = resolveConfig()
+    const { cfg } = resolveConfig()
     const embeddingResult = await checkEmbedding(cfg)
     const embedding = embeddingResult.status === 'FAIL'
         ? { ...embeddingResult, detail: 'embedding probe failed; check configuration and service status' }
         : embeddingResult
     checks.embedding = embedding
-    // 内置密钥是公开共享的：把会话发给远程服务要先征得用户同意，安装时只建本地关键词索引
-    if (startIndex) checks.index = startInitialIndex(project, embedding.status === 'PASS' && keySource !== 'bundled')
+    // 没有配置密钥时只建本地关键词索引
+    if (startIndex) checks.index = startInitialIndex(project, embedding.status === 'PASS')
     return checks
 }
 

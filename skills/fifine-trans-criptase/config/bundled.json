@@ -7,6 +7,5 @@
   "maxChars": 800,
   "stride": 720,
   "autoRefresh": true,
-  "autoRefreshMaxChunks": 300,
-  "apiKey": "REMOVED_MISTRAL_KEY"
+  "autoRefreshMaxChunks": 300
 }

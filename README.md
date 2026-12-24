@@ -46,8 +46,8 @@ npm install github:five-five0909/Fifine-skills
 
 有几个 skill 只在使用在线 API 功能时才需要凭据或外部服务配置，例如：
 
-- `fifine-trans-criptase`：语义/混合检索会话与代码所需的 embedding 端点、密钥和模型。
-- `fifine-paddleocr-vl`：OCR 解析所需的 AI Studio token。
+- `fifine-trans-criptase`：语义/混合检索会话与代码需要密钥，默认服务只需填写 `MISTRAL_API_KEY`；关键词检索不需要。
+- `fifine-paddleocr-vl`：OCR 解析必须有 AI Studio token（`PADDLEOCR_AISTUDIO_TOKEN`）。
 - `fifine-visual-creation-orchestrator`：平时不需要；只有点名要用 Gemini 生成云架构展示图时，才需要 Google API 密钥或云凭据。
 
 把 [`examples/fifine-skills-secrets.env.example`](examples/fifine-skills-secrets.env.example) 复制到 `~/.config/fifine-skills/secrets.env`，填入所用 skill 需要的真实值，并把文件权限保持为 `600`。该文件有意放在仓库之外：**绝不要在这里提交真实的密钥或 token**。`fifine-trans-criptase` 另有一份 [`docs/environment.md`](skills/fifine-trans-criptase/docs/environment.md)，列出完整的变量、优先级规则、已核实的服务信息和代理设置。

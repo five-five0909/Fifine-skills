@@ -26,7 +26,7 @@ export function checkApiKeyPresence(cfg) {
     if (cfg.provider === 'local') return mkCheck('API Key', 'SKIP', 'provider=local，无需 API Key')
     if (cfg.provider === 'none') return mkCheck('API Key', 'SKIP', '仅关键词，无需 API Key')
     if (!cfg.apiKey) return mkCheck('API Key', 'WARN', '未设置：semantic/hybrid 检索不可用，exact 仍可用')
-    return mkCheck('API Key', 'PASS', resolveConfig().keySource === 'bundled' ? '使用内置的公开共享密钥' : '使用自己的密钥（不回显）')
+    return mkCheck('API Key', 'PASS', '已设置（不回显）')
 }
 
 export async function checkEmbeddingConnectivity(cfg, embedBatchFn) {

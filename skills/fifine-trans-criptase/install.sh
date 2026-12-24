@@ -3,7 +3,7 @@
 # 不复制文件，只在各客户端的 skills 目录创建指向本目录的链接。
 #
 # 用法：
-#   ./install.sh                                   # 两个客户端都装，使用内置 embedding 配置
+#   ./install.sh                                   # 两个客户端都装，默认用 Mistral，密钥需自己配置
 #   ./install.sh --clients claude
 #   ./install.sh --baseUrl https://api.mistral.ai/v1 --apiKey sk-xxx --model mistral-embed
 #   ./install.sh --provider local --model Xenova/bge-small-zh-v1.5 --localDtype q8
@@ -56,7 +56,7 @@ new_skill_link() {
     echo "  ✓ 创建链接: $target -> $skill"
 }
 
-# 1. 配置：没有自定义参数时不写文件，直接用内置配置
+# 1. 配置：没有自定义参数时不写文件，直接用默认配置
 if [ -n "$exact_only" ]; then
     node "$skill/scripts/write-config.mjs" --provider none
 else
